@@ -1,0 +1,17 @@
+{
+ "own_brand": "レピール まめ鉄",
+ "url": "lepeelorganics.jp",
+ "own": true,
+ "own_products": {
+  "include": [
+   "まめ鉄",
+   "豆鉄",
+   "鉄"
+  ],
+  "exclude": [
+   "葉酸"
+  ],
+  "names_for_combo": []
+ },
+ "category": "iron-supplement"
+}

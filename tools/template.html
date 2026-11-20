@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--ink:#1d2433;--sub:#5b6474;--line:#e3e6ec;--bg:#f6f7f9;--card:#fff;--acc:#0f7b6c;--acc-soft:#e3f2ef;--own:#e0742b;--own-soft:#fdeee3;--bar:#9fb3c8;--warn:#8a5a00;--warn-soft:#fff5dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+header.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.kicker{font-size:12px;letter-spacing:.08em;color:var(--acc);font-weight:700}
+h1{font-size:28px;margin:2px 0 4px;line-height:1.3}
+.meta{font-size:13px;color:var(--sub)}
+.meta a{color:var(--sub)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--sub)}
+.step b{color:var(--ink)}
+.step.done::before{content:"✓ ";color:var(--acc);font-weight:700}
+.step.warn{background:var(--warn-soft);border-color:#f0dca8;color:var(--warn)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:22px}
+.panel h2{font-size:16px;margin:0 0 12px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.menu h3{font-size:12px;color:var(--sub);margin:0 0 6px;font-weight:600}
+.chip{display:flex;gap:8px;align-items:baseline;font-size:13px;padding:5px 8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.chip:hover{background:var(--acc-soft)}
+.chip .n{font-weight:700;color:var(--acc);min-width:30px}
+.chip.off{color:#9aa1ad}.chip.off .n{color:#b9bec7}.chip.off:hover{background:none}
+.chip.off::after{content:"未回答";font-size:11px;margin-left:auto;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.add{margin-top:12px;font-size:13px;color:var(--sub);background:var(--bg);border-radius:8px;padding:8px 12px}
+.summary li{margin:0 0 8px;list-style:none;display:flex;gap:10px}
+.summary ul{padding:0;margin:0}
+.summary .n{font-weight:700;color:var(--acc);min-width:34px;font-size:13px;padding-top:1px}
+.summary a{color:inherit;text-decoration:none}.summary a:hover{text-decoration:underline}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 12px}
+.toolbar h2{margin:0;font-size:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font:inherit;font-size:13px;color:var(--sub);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.group-title{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.06em;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden;scroll-margin-top:16px}
+.card .body{padding:20px 22px}
+.qline{font-size:13px;color:var(--sub);display:flex;gap:8px;align-items:center}
+.qline .n{background:var(--acc);color:#fff;border-radius:6px;padding:0 7px;font-weight:700;font-size:12px}
+.headline{font-size:20px;font-weight:700;line-height:1.5;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.headline{font-size:18px}}
+.points h4,.ev h4{font-size:12px;color:var(--sub);margin:0 0 6px;font-weight:600}
+.points ul{margin:0;padding-left:1.1em}.points li{margin-bottom:6px;font-size:14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .lbl{font-size:12px;fill:var(--ink)}
+.chart .val{font-size:12px;fill:var(--sub);font-variant-numeric:tabular-nums}
+.chart .tag{font-size:11px;font-weight:700}
+.legend{font-size:11.5px;color:var(--sub);margin-top:6px;line-height:1.6}
+.axis{font-size:12px;color:var(--ink);font-weight:600;margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.quotes{display:flex;flex-direction:column;gap:10px}
+.quote{border-left:3px solid var(--bar);padding:4px 0 4px 12px;font-size:13.5px}
+.quote.own{border-color:var(--own)}
+.quote b{display:block;font-size:12px;color:var(--sub)}
+.na{background:var(--bg);border-radius:10px;padding:18px;font-size:14px;color:var(--sub);text-align:center}
+details.ev{border-top:1px dashed var(--line);background:#fafbfc}
+details.ev summary{cursor:pointer;padding:11px 22px;font-size:13px;color:var(--acc);font-weight:600;list-style:none}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary::before{content:"▸ ";}
+details.ev[open] summary::before{content:"▾ ";}
+.evbody{padding:4px 22px 20px;font-size:13px}
+.evbody table{border-collapse:collapse;width:100%;margin:4px 0 14px;font-size:12.5px}
+.evbody th,.evbody td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.evbody th{color:var(--sub);font-weight:600;background:#f1f3f6}
+.evbody td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.evbody tr.own td{background:var(--own-soft)}
+.tablewrap{overflow-x:auto}
+.evmeta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;color:var(--sub);font-size:12.5px;margin-top:6px}
+.evmeta dt{font-weight:600}.evmeta dd{margin:0}
+.evbody h4{font-size:12px;color:var(--sub);margin:6px 0 4px}.evlist{margin:0 0 12px;padding-left:1.1em}.evlist li{margin-bottom:3px}
+.note{color:var(--sub);font-size:12.5px;margin:0 0 8px}
+footer{margin-top:40px;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script id="report" type="application/json">__DATA__</script>
+<script>
+(function(){
+const R=JSON.parse(document.getElementById('report').textContent);
+const app=document.getElementById('app');
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const svgEl=(t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const num=s=>{if(s==null)return NaN;const m=String(s).replace(/[,，％%回語件]/g,'').match(/^[+-]?\d+(\.\d+)?$/);return m?parseFloat(m[0]):NaN};
+const strip=s=>String(s).replace(/\*\*/g,'');
+const isOwn=s=>/\*\*/.test(s)||/^自社/.test(s);
+const qn=id=>'Q'+id.replace('q','');
+const items=R.items, answered=new Set(items.map(i=>i.id));
+
+/* header */
+const h=el('header','top');const hl=el('div');
+hl.append(el('div','kicker','お客さまの関心でわかること'),el('h1',null,R.service));
+const meta=el('div','meta');meta.append('カテゴリ：'+R.category+'　｜　LP：');
+if(/^https?:/.test(R.lp)){const a=el('a',null,R.lp);a.href=R.lp;a.target='_blank';a.rel='noopener';meta.append(a)}else meta.append(R.lp);
+hl.append(meta);h.append(hl);
+const hr=el('div','meta');hr.append('データ：ListeningMind（'+(R.data_date||'')+' 時点）');h.append(hr);app.append(h);
+
+/* flow */
+const flow=el('div','flow');
+const s1=el('div','step done');s1.append('① LP　',el('b',null,R.lp.replace(/^https?:\/\//,'').replace(/\/$/,'')));
+const s2=el('div','step done');s2.append('② サービス名の確認　',el('b',null,R.service));
+const s3=el('div','step done');s3.append('③ 問い　',el('b',null,items.length+' / '+Object.keys(R.all_questions).length+'問'));
+const s4=el('div','step '+(/確認済/.test(R.dict_status)?'done':'warn'),'カテゴリ辞書：'+R.dict_status);
+flow.append(s1,s2,s3,s4);app.append(flow);
+
+/* menu */
+const groups=[];items.forEach(i=>{if(!groups.includes(i.group))groups.push(i.group)});
+const pm=el('section','panel');pm.append(el('h2',null,'問いのメニュー'));
+const menu=el('div','menu');
+const gmap={};items.forEach(i=>{(gmap[i.group]=gmap[i.group]||[]).push(i.id)});
+const rest=Object.keys(R.all_questions).filter(k=>!answered.has(k));
+const cols=groups.map(g=>[g,gmap[g]]);if(rest.length)cols.push(['まだ聞いていない問い',rest]);
+cols.forEach(([g,ids])=>{const c=el('div');c.append(el('h3',null,g));
+ ids.forEach(id=>{const a=el('a','chip'+(answered.has(id)?'':' off'));a.append(el('span','n',qn(id)),el('span',null,R.all_questions[id]));if(answered.has(id))a.href='#'+id;c.append(a)});menu.append(c)});
+pm.append(menu);
+pm.append(el('div','add','問いを足すとき：チャットで「Q7も追加して」のように送ると、答えと根拠がこのページに加わります。'));
+app.append(pm);
+
+/* summary */
+const ps=el('section','panel summary');ps.append(el('h2',null,'ひとことで'));
+const ul=el('ul');items.forEach(i=>{const li=el('li');const a=el('a',null,i.headline);a.href='#'+i.id;li.append(el('span','n',qn(i.id)),a);ul.append(li)});
+ps.append(ul);app.append(ps);
+
+/* toolbar */
+const tb=el('div','toolbar');tb.append(el('h2',null,'答えと根拠'));
+const seg=el('div','seg');const b1=el('button','on','答えだけ'),b2=el('button',null,'根拠も見る');
+seg.append(b1,b2);tb.append(seg);app.append(tb);
+const allDetails=[];
+b1.onclick=()=>{b1.className='on';b2.className='';allDetails.forEach(d=>d.open=false)};
+b2.onclick=()=>{b2.className='on';b1.className='';allDetails.forEach(d=>d.open=true)};
+
+/* charts */
+const fmt=v=>Math.round(v).toLocaleString('ja-JP');
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x)));for(const k of [1,1.5,2,2.5,3,4,5,6,8,10]){if(k*p>=x)return k*p}return 10*p}
+function scale(m){if(m<=0)return{top:1,step:1};const st=niceStep(m/4);return{top:Math.ceil(m/st-1e-9)*st,step:st}}
+function scaleFixed(m){for(const st of [1,2,5,10,20,25,50,100]){if(m%st===0&&m/st<=6)return{top:m,step:st}}return scale(m)}
+function wrapChart(spec,svg){const box=el('div');if(spec&&spec.axis)box.append(el('div','axis',spec.axis));box.append(svg);if(spec&&spec.denom)box.append(el('div','legend',spec.denom));return box}
+function monthChart(t,spec){
+ spec=spec||{};const months=t.header.slice(1),vals=t.rows[0].slice(1).map(num),W=CW,H=230,P={l:52,r:8,t:24,b:26};
+ const raw=vals.slice(),isIdx=/平均/.test(t.rows[0][0]);if(spec.index){const m0=Math.max(...raw);vals.forEach((v,i)=>vals[i]=v/m0*100)}
+ const mx=Math.max(...vals),avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+ const sc=spec.index?scaleFixed(100):scale(mx),top=sc.top,ih=H-P.t-P.b,bw=(W-P.l-P.r)/vals.length,Y=v=>P.t+ih*(1-v/top);
+ const s=svgEl('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'月ごとの推移'});
+ for(let v=0;v<=top+1e-9;v+=sc.step){const y=Y(v);s.append(svgEl('line',{x1:P.l,x2:W-P.r,y1:y,y2:y,stroke:'#eceff3'}));const tx=svgEl('text',{x:P.l-6,y:y+4,'text-anchor':'end',class:'val'});tx.textContent=fmt(v);s.append(tx)}
+ vals.forEach((v,i)=>{const x=P.l+i*bw+bw*.15,y=Y(v);
+  const r=svgEl('rect',{x,y,width:bw*.7,height:Y(0)-y,rx:3,fill:v===mx?'var(--acc)':'var(--bar)'});const ti=svgEl('title');ti.textContent=months[i]+'：'+fmt(raw[i])+(spec.unit||'');r.append(ti);s.append(r);
+  const m=svgEl('text',{x:x+bw*.35,y:H-8,'text-anchor':'middle',class:'val'});m.textContent=parseInt(months[i].slice(3))+'月';s.append(m);
+  });
+ const ay=Y(isIdx?100:avg);s.append(svgEl('line',{x1:P.l,x2:W-P.r,y1:ay,y2:ay,stroke:'#7d8796','stroke-dasharray':'4 3'}));
+ return wrapChart(spec,s)}
+function barChart(t,spec){
+ spec=spec||{};const hd=t.header;let vi=-1,ci=-1,ti=-1;
+ const pi=hd.findIndex(x=>/前の12/.test(x)),ni=hd.findIndex(x=>/直近12/.test(x));
+ if(pi>0&&ni>0){vi=ni;ci=pi}
+ else if(spec.col)vi=hd.findIndex(x=>x.includes(spec.col));
+ if(vi<0)vi=hd.findIndex((x,i)=>i>0&&!t.rows.some(r=>isNaN(num(r[i]))));
+ ti=hd.findIndex((x,i)=>i>0&&i!==vi&&/前年比|増減/.test(x));
+ if(vi<0)return null;
+ let base=t.rows;
+ if(spec.merge){base=Object.entries(spec.merge).map(([k,ws])=>{const rs=t.rows.filter(r=>ws.includes(strip(r[0])));return t.header.map((h,i)=>i===0?k:((i===vi||i===ci)?String(rs.reduce((a,r)=>a+(num(r[i])||0),0)):''))}).sort((x,y)=>num(y[vi])-num(x[vi]))}
+ if(spec.delta&&ci>0){base=base.map(r=>r.map((c,i)=>i===vi?String(num(r[vi])-num(r[ci])):c)).sort((x,y)=>num(y[vi])-num(x[vi]));ci=-1}
+ const src=(spec.exclude?base.filter(r=>!spec.exclude.includes(strip(r[0]))):base).filter(r=>num(r[vi])>0||isOwn(r[0]));
+ if(spec.sort)src.sort((x,y)=>num(y[vi])-num(x[vi]));
+ let top8=src.slice(0,8);const ownr=src.find(r=>isOwn(r[0]));if(ownr&&!top8.includes(ownr))top8=top8.slice(0,7).concat([ownr]);
+ const rows=top8,raw=rows.map(r=>num(r[vi])),rawc=ci>0?rows.map(r=>num(r[ci])):null,m0=Math.max(...raw,...(rawc||[0]))||1,nz=v=>spec.index?v/m0*100:v,vals=raw.map(nz),cmp=rawc?rawc.map(nz):null;
+ const sc=spec.index?scaleFixed(100):spec.max?scaleFixed(spec.max):scale(Math.max(...vals,...(cmp||[0]))),top=sc.top,W=CW,rh=cmp?50:44,P={l:2,r:8,b:22},labs=rows.map((r,i)=>{let l=fmt(raw[i])+(spec.unit||'');if(rawc)l=fmt(rawc[i])+' → '+l;return l}),room=16,bwMax=W-P.l-P.r-room,H=rows.length*rh+P.b+4,X=v=>P.l+bwMax*v/top;
+ const s=svgEl('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':hd[vi]});
+ for(let v=0;v<=top+1e-9;v+=sc.step){const x=X(v),k=v;s.append(svgEl('line',{x1:x,x2:x,y1:0,y2:H-P.b,stroke:'#eceff3'}));const tx=svgEl('text',{x,y:H-6,'text-anchor':k===0?'start':'middle',class:'val'});tx.textContent=fmt(v);s.append(tx)}
+ rows.forEach((r,i)=>{const y=i*rh,own=isOwn(r[0]);
+  const L=svgEl('text',{x:P.l,y:y+15,class:'lbl','font-weight':own?700:400,fill:own?'var(--own)':'var(--ink)'});L.textContent=(spec.labels&&spec.labels[strip(r[0])])||strip(r[0]);s.append(L);
+  const by=y+21,endX=X(vals[i]);
+  if(cmp){s.append(svgEl('rect',{x:P.l,y:by,width:Math.max(X(cmp[i])-P.l,1),height:8,rx:2,fill:'#d5dbe3'}))}
+  const rc=svgEl('rect',{x:P.l,y:cmp?by+10:by,width:Math.max(endX-P.l,1),height:cmp?12:16,rx:3,fill:own?'var(--own)':(i===0?'var(--acc)':'var(--bar)')});
+  const t2=svgEl('title');t2.textContent=strip(r[0])+'：'+labs[i]+(ti>0&&r[ti]?'　前年比'+r[ti]:'');rc.append(t2);s.append(rc);
+  });
+ if(src.length>rows.length)spec=Object.assign({},spec,{denom:(spec.denom||'')+'　表示は上位'+rows.length+'件（全件は根拠に）。'});
+ return wrapChart(spec,s)}
+function quoteChart(t,spec){const q=el('div','quotes');t.rows.slice(0,5).forEach(r=>{const d=el('div','quote'+(isOwn(r[0])?' own':''));d.append(el('b',null,strip(r[0])),el('span',null,(r[2].split(' ／ ').sort((a,b)=>b.length-a.length)[0])||'（紹介なし）'));q.append(d)});return wrapChart(spec,q)}
+function chartFor(it){
+ const t=it.tables[(it.chart&&it.chart.table)||0]||it.tables[0];if(!t)return el('div','na','このデータでは答えられない問い');
+ if(/^\d\d-\d\d$/.test(t.header[1]||''))return monthChart(t,it.chart);
+ if(/書かれ方/.test(t.header[2]||''))return quoteChart(t,it.chart);
+ return barChart(t,it.chart)||el('div','na','図にできるデータなし')}
+
+/* cards */
+const CW=Math.round(Math.min(520,Math.max(300,(app.clientWidth||520)-44)));
+let curG=null;
+items.forEach(it=>{
+ if(it.group!==curG){curG=it.group;app.append(el('div','group-title',curG))}
+ const c=el('article','card');c.id=it.id;const b=el('div','body');
+ const ql=el('div','qline');ql.append(el('span','n',qn(it.id)),el('span',null,it.title));b.append(ql,el('div','headline',it.headline));
+ const g=el('div','grid');const ch=el('div','chart');const cv=chartFor(it);if(cv)ch.append(cv);
+ const pt=el('div','points');pt.append(el('h4',null,'わかったこと'));const u=el('ul');
+ (it.points||it.bullets).forEach(x=>u.append(el('li',null,x)));pt.append(u);
+ g.append(ch,pt);b.append(g);c.append(b);
+ const d=el('details','ev');d.append(el('summary',null,'根拠を見る（実際の数値と言葉）'));const eb=el('div','evbody');
+ if(it.bullets.length){eb.append(el('h4',null,'実際の数値'));const bu=el('ul','evlist');it.bullets.filter(x=>!/^下の表は/.test(x)).forEach(x=>bu.append(el('li',null,x)));eb.append(bu)}
+ it.tables.forEach(t=>{const w=el('div','tablewrap'),tb=el('table'),th=el('tr');t.header.forEach(x=>th.append(el('th',null,x)));tb.append(th);
+  t.rows.forEach(r=>{const tr=el('tr',isOwn(r[0])?'own':'');r.forEach(x=>{const td=el('td',isNaN(num(x))?'':'num',strip(x));tr.append(td)});tb.append(tr)});w.append(tb);eb.append(w)});
+ it.notes.forEach(n=>eb.append(el('p','note',n)));
+ const dl=el('dl','evmeta');[['読むときの注意',it.note],['集計の方法',it.evidence],['データの取得',it.calls],['データの時点',R.data_date]].forEach(([k,v])=>{if(v){dl.append(el('dt',null,k),el('dd',null,v))}});
+ eb.append(dl);d.append(eb);c.append(d);allDetails.push(d);app.append(c)});
+
+const f=el('footer',null,'関心の大きさは、Googleで調べられた回数（ListeningMind）をもとにした指標です。人数や売上ではありません。');app.append(f);
+})();
+</script>
+</body>
+</html>
