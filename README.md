@@ -24,6 +24,7 @@ work/              作業用（コミットしない）
 - **dict.json には LM の数値を入れない。** 定義だけにしておけば、定義は自社の資産として扱える。
 - 定義を変えたら、reviews/ に「いつ・誰が・何を決めたか」を残す。
 - ページを作る：`python3 tools/run_page.py <案件>` → `work/<案件>/index.html`
+- 辞書の道具：`python3 tools/dictionary.py`（find／new／compose／add／from-lmq／metric／status）。作業の決まりは CLAUDE.md
 
 ## 育て方
 
