@@ -456,7 +456,7 @@ def combos():
     terms=DICT.get('combo_terms') or ['危険','副作用','安全','怪しい','詐欺','口コミ','評判','効果','効果 なし','効果 いつから','解約できない','定期','値段','高い','最安','クーポン','飲み方','何歳から','子供','下痢','便秘']
     print(json.dumps(list(dict.fromkeys([b+' '+t for b in bases for t in terms]))[:100],ensure_ascii=False))
 def spec():
-    print(';'.join(f"{k}={'|'.join(v['words'])}" for k,v in DICT['brands'].items()))
+    print(';'.join(f"{k}={'|'.join(v['words'])}" for k,v in DICT['brands'].items() if v.get('words')))   # 数える語のないブランド（名前だけ登録）は比べない
 def rivals():
     print(';'.join('|'.join([k]+v['names']) for k,v in DICT['brands'].items() if not v.get('own')))
 
