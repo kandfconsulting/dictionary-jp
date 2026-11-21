@@ -10,7 +10,7 @@
    PICTURE: まとめの表と、絞り込める全件の表
    COLOUR and TYPE: 調査ツールと同じ緑と自社のオレンジ
    LAYOUT: 結果の切り替え → 見出しとExcel → まとめ → 全件 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#14181d);--card:light-dark(#fff,#1d232a);--ink:light-dark(#1d2433,#e8ebf0);--sub:light-dark(#5b6474,#a3acb9);--line:light-dark(#e3e6ec,#2f3742);--acc:light-dark(#0f7b6c,#4cc3b0);--acc-soft:light-dark(#e3f2ef,#1d3a36);--own:light-dark(#c75f17,#f0995a);--own-soft:light-dark(#fdeee3,#3a2a1e);--band:light-dark(#0f3d38,#0c2b28)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#14181d);--card:light-dark(#fff,#1d232a);--ink:light-dark(#1d2433,#e8ebf0);--sub:light-dark(#5b6474,#a3acb9);--line:light-dark(#e3e6ec,#2f3742);--acc:light-dark(#0f7b6c,#4cc3b0);--acc-soft:light-dark(#e3f2ef,#1d3a36);--own:light-dark(#c75f17,#f0995a);--own-soft:light-dark(#fdeee3,#3a2a1e);--band:light-dark(#0f3d38,#0c2b28);--bar:light-dark(#9fb3c8,#5f7489)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
@@ -48,6 +48,19 @@ td.long{min-width:320px;white-space:pre-wrap}
 .more{margin:10px 0;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 14px;min-height:42px;cursor:pointer}
 .list a{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .list a span{color:var(--sub);font-size:13px;white-space:nowrap}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.qa .hl{font-size:20px;font-weight:700;line-height:1.5;margin:0 0 14px}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:760px){.qgrid{grid-template-columns:1fr}.qa .hl{font-size:18px}}
+.qa h4{font-size:12px;color:var(--sub);margin:0 0 6px;font-weight:600}
+.qa ul{margin:0;padding-left:1.1em}.qa li{margin-bottom:6px;font-size:14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .lbl{font-size:12px;fill:var(--ink)}.chart .val{font-size:12px;fill:var(--sub);font-variant-numeric:tabular-nums}
+.axis{font-size:12px;font-weight:600;margin-bottom:6px}.legend{font-size:11.5px;color:var(--sub);margin-top:6px}
+.quotes{display:flex;flex-direction:column;gap:10px}.quote{border-left:3px solid #9fb3c8;padding:4px 0 4px 12px;font-size:13.5px}.quote.own{border-color:var(--own)}.quote b{display:block;font-size:12px;color:var(--sub)}
+.na{background:var(--bg);border-radius:10px;padding:18px;font-size:14px;color:var(--sub);text-align:center}
+.ev h3{font-size:15px;margin:18px 0 6px}.ev .box{margin-bottom:12px}.ev p{font-size:13px;color:var(--sub);margin:4px 0}
+.evmeta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;color:var(--sub);font-size:12.5px}.evmeta dt{font-weight:600}.evmeta dd{margin:0}
 footer{margin-top:28px;font-size:12px;color:var(--sub)}
 @media(max-width:600px){table{font-size:12.5px}td.long{min-width:240px}}
 </style>
@@ -69,11 +82,39 @@ function setMsg(t){const m=document.getElementById('msg');if(m)m.textContent=t}
 pick.innerHTML='<option value="">結果の一覧</option>'+D.results.map(r=>`<option value="${r.id}">${esc(r.name)}｜${esc(r.word)}（${r.date}）</option>`).join('');
 pick.onchange=()=>{location.hash=pick.value?'#'+pick.value:'';if(!pick.value)show()};
 function table(head,rows,own){return `<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${own(r)?'own':''}">${r.map((c,i)=>`<td class="${isNum(c)?'num':(head[i]==='AIOの本文'?'long':'')}">${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+
+const QC=(()=>{const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+ const svgEl=(t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ const num=s=>{if(s==null)return NaN;const m=String(s).replace(/[,，％%回語件]/g,'').match(/^[+-]?\d+(\.\d+)?$/);return m?parseFloat(m[0]):NaN};
+ const strip=s=>String(s).replace(/\*\*/g,'');const isOwn=s=>/\*\*/.test(s)||/^自社/.test(s);
+ const CW=Math.round(Math.min(520,Math.max(300,(document.getElementById('app').clientWidth||520)-60)));
+ /*__CHARTS__*/
+ return {chartFor,strip,isOwn}})();
+function showQ(R){const it=R.item;const tbl=t=>table(t.header,t.rows.map(r=>r.map(c=>{const v=QC.strip(c);return /^[+-]?[\d,]+(\.\d+)?$/.test(v)?Number(v.replace(/,/g,'')):v})),r=>QC.isOwn(String(r[0])))
+ app.innerHTML=`<div class="head"><div><div class="k">${esc(R.name)}｜${esc(it.group||'')}</div><h1>${esc(R.word)}</h1><div class="meta">${esc(D.service)}｜データの時点 ${esc(R.date)}｜ListeningMind ${esc(it.calls||'')}</div></div>
+ <div><button class="dlb" id="dlb">Excelでダウンロード</button><div class="msg" id="msg"></div></div></div>
+ <section class="qa"><p class="hl">${esc(it.headline||'')}</p><div class="qgrid"><div class="chart" id="qchart"></div><div><h4>わかったこと</h4><ul>${(it.points||it.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></section>
+ <section class="ev"><h3>根拠（実際の数値と言葉）</h3>${it.bullets&&it.bullets.length?`<div class="sum"><ul>${it.bullets.filter(x=>!/^下の表は/.test(x)).map(x=>`<li>${esc(QC.strip(x))}</li>`).join('')}</ul></div>`:''}
+ ${(it.tables||[]).map(t=>`<div class="box"><div class="scroll">${tbl(t)}</div></div>`).join('')}
+ ${(it.notes||[]).map(n=>`<p>${esc(n)}</p>`).join('')}
+ <dl class="evmeta">${[['読むときの注意',it.note],['集計の方法',it.evidence],['データの取得',it.calls],['データの時点',R.date]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>
+ <footer><a href="index.html" style="color:var(--acc)">← 調査ツールに戻る</a><br>関心の大きさは、Googleで調べられた回数（ListeningMind）をもとにした指標です。人数や売上ではありません。</footer>`;
+ try{const c=QC.chartFor(it);if(c)document.getElementById('qchart').append(c)}catch(e){document.getElementById('qchart').textContent='図を描けませんでした。根拠の表をご覧ください。'}
+ const sheets=[['結果',[['問い',R.word],['答え',it.headline||''],...(it.points||[]).map(x=>['わかったこと',x])]],...(it.tables||[]).map((t,i)=>['根拠'+(i+1),[t.header,...t.rows.map(r=>r.map(QC.strip))]]),['この結果について',R.meta]];
+ bindDl(R,sheets)}
+function bindDl(R,sheets){const b=document.getElementById('dlb');
+ b.onclick=async()=>{if(!dl){setMsg('この画面ではダウンロードできません。claude.aiでページを開いてください。');return}
+  try{setMsg('Excelを作っています…');const X=await loadX();const wb=X.utils.book_new();
+   sheets.forEach(([name,aoa])=>X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(aoa),name.replace(/[\\/?*\[\]:「」]/g,'').slice(0,28)));
+   const buf=X.write(wb,{bookType:'xlsx',type:'array'});
+   await dl.save({filename:`${R.name}_${R.word}_${R.date}.xlsx`.replace(/[\\/:*?"<>|、，]/g,'_').slice(0,120),data:new Blob([buf])});setMsg('保存しました。')}
+  catch(e){setMsg(e&&e.code==='declined'?'保存を取りやめました。':'保存できませんでした（'+(e&&e.code||'エラー')+'）。')}}}
 function list(){app.innerHTML='<div class="k">調査結果</div><h1>結果の一覧</h1><div class="list">'+(D.results.length?D.results.map(r=>`<a href="#${r.id}"><b>${esc(r.name)}｜${esc(r.word)}</b><span>${r.date}｜${r.count.toLocaleString()}件</span></a>`).join(''):'<p>まだ結果はありません。</p>')+'</div>'}
 async function show(){
  const id=location.hash.slice(1);pick.value=D.results.some(r=>r.id===id)?id:'';
  if(!pick.value)return list();
  let R;try{R=await (await fetch('results/'+id+'.json')).json()}catch(e){app.innerHTML='<p>結果を読み込めませんでした。</p>';return}
+ if(R.kind==='q')return showQ(R);
  const ownCol=R.head.findIndex(h=>/自社・競合|自社の名前/.test(h));
  const own=r=>ownCol>=0&&(r[ownCol]==='自社'||r[ownCol]==='出る');
  app.innerHTML=`<div class="head"><div><div class="k">${esc(R.name)}</div><h1>${esc(R.word)}</h1><div class="meta">${esc(D.service)}｜取得日 ${R.date}｜${esc(R.meta.find(m=>m[0]==='データの取得')[1])}</div></div>
@@ -88,14 +129,7 @@ async function show(){
  const draw=()=>{const t=q.value.trim().toLowerCase();const rs=t?R.rows.filter(r=>r.some(c=>String(c).toLowerCase().includes(t))):R.rows;
   main.innerHTML=table(R.head,rs.slice(0,lim),own);cnt.textContent=(t?rs.length.toLocaleString()+'件が一致｜':'')+'表示 '+Math.min(lim,rs.length).toLocaleString()+'件';more.hidden=rs.length<=lim};
  q.oninput=()=>{lim=300;draw()};more.onclick=()=>{lim+=500;draw()};draw();
- const b=document.getElementById('dlb');if(dl===null&&!window.claude){b.disabled=true;setMsg('この画面ではダウンロードできません。')}
- b.onclick=async()=>{if(!dl){setMsg('ダウンロードの準備中です。少し待ってもう一度押してください。');return}
-  try{setMsg('Excelを作っています…');const X=await loadX();const wb=X.utils.book_new();
-   const add=(name,aoa)=>X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(aoa),name.replace(/[\\/?*\[\]:「」]/g,'').slice(0,28));
-   add('結果',[R.head,...R.rows]);R.sides.forEach(s=>add(s.title,[s.head,...s.rows]));add('この結果について',R.meta);
-   const buf=X.write(wb,{bookType:'xlsx',type:'array'});
-   await dl.save({filename:`${R.name}_${R.word}_${R.date}.xlsx`.replace(/[\\/:*?"<>|]/g,'_'),data:new Blob([buf])});setMsg('保存しました。')}
-  catch(e){setMsg(e&&e.code==='declined'?'保存を取りやめました。':'保存できませんでした（'+(e&&e.code||'エラー')+'）。')}};
+ bindDl(R,[['結果',[R.head,...R.rows]],...R.sides.map(x=>[x.title,[x.head,...x.rows]]),['この結果について',R.meta]]);
 }
 addEventListener('hashchange',show);show();
 }

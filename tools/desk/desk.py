@@ -27,11 +27,25 @@ TITLES = {"q1": "関心は伸びているか、縮んでいるか", "q11": "こ�
           "q7": "買う場所への関心", "q15": "自社の名前と一緒の、利用中の手続き・解約への関心", "q3": "競合と比べて、どれくらい注目されているか",
           "q12": "自社はどんなことと一緒に関心を持たれているか（手続きを含む全体）", "q5": "GoogleのAIの答えに、自社は出てくるか",
           "q10": "AIは何を根拠に答えているか", "q13": "AIは自社と競合をどう紹介しているか"}
-# 問いのメニュー（①消費者は何に困り、何を求めているか ②自社・競合はどう認識されているか）
+# 問いのメニュー。番号はメニューの並び順（Q1〜Q13）。依頼の文「Q<番号>」は、右の内部の問い（lmq.py の q〇）で答える。
 MENU = [
-    ['① 消費者は何に困り、何を求めているか', ['q11', 'q1', 'q2', 'q6', 'q14', 'q4', 'q7']],
-    ['② 自社・競合はどう認識されているか', ['q3', 'q12', 'q15', 'q5', 'q13', 'q10']],
+    ['① 消費者は何に困り、何を求めているか', [
+        ['q11', '「〇〇」そのものへの関心と、会社名から探す関心が、ほぼ同じ大きさで並ぶ。'],
+        ['q1', '1年で見ると前の年より大きい。ただし直近の月は、前の年の同じ月を下回った。'],
+        ['q2', '「〇〇 比較」と、ある会社への関心が最も伸びている。'],
+        ['q6', '3〜4月と8月に高まり、6月は落ち着く。'],
+        ['q14', '「おすすめ」「どこがいい」など、選び方の言葉がよく使われている。'],
+        ['q4', '自社と一緒に最も気にされているのは料金。次いで口コミとデメリット。'],
+        ['q7', '通販サイトで買うことへの関心が最も大きく、店で買うことはその半分ほど。']]],
+    ['② 自社・競合はどう認識されているか', [
+        ['q3', '最も注目されているのはA社。自社は3番手で、前の年より注目が高まっている。'],
+        ['q12', '自社は、手続きのしやすさと一緒に関心を持たれていることが最も多い。'],
+        ['q15', '利用中の手続きへの関心が大きく、解約への関心は小さい。'],
+        ['q5', '自社はAIの答えに出てくるが、A社の半分ほどにとどまる。'],
+        ['q13', 'AIはA社を「窓口で精算できる」点で紹介し、自社は一覧の中の1社として出ることが多い。'],
+        ['q10', 'AIの答えの根拠は、各社の公式サイトが最も多く、次いで比較サイト。']]],
 ]
+NUM = {q: i for i, q in enumerate([q for _, qs in MENU for q, _ in qs], 1)}
 
 
 def P(proj): return f'{R}/projects/{proj}'
@@ -168,21 +182,50 @@ def build(proj):
         out = dict(r, name=KINDS[r['kind']]['name'], head=head, rows=rows, summary=summ, sides=sides, meta=meta, count=len(rows))
         js(f'{W}/results/{r["id"]}.json', out)
         lst.append({k: out[k] for k in ('id', 'kind', 'name', 'word', 'date', 'count')})
+    cfg = C['cfg']
+    items = answers(proj) if cfg.get('questions') else []
+    for it in sorted(items, key=lambda x: NUM.get(x['id'], 99)):
+        no = NUM.get(it['id'])
+        if not no: continue
+        it['title'] = TITLES[it['id']].replace('〇〇', core_word(C))
+        it['group'] = next(g for g, qs in MENU if any(q == it['id'] for q, _ in qs))
+        meta = [['問い', f'Q{no} {it["title"]}'], ['答え', it.get('headline', '')], ['案件', cfg.get('service', proj)],
+                ['データの時点', it.get('data_date', '')], ['データの取得', 'ListeningMind ' + it.get('calls', '')],
+                ['出典', '関心の大きさは、Googleで調べられた回数（ListeningMind）をもとにした指標。人数や売上ではない。']]
+        rows = len(it['tables'][0]['rows']) if it.get('tables') else 0
+        out = {'id': 'ans-' + it['id'], 'kind': 'q', 'name': f'Q{no}', 'word': it['title'], 'date': it.get('data_date', ''),
+               'count': rows, 'item': it, 'meta': meta}
+        js(f'{W}/results/{out["id"]}.json', out)
+        lst.append({k: out[k] for k in ('id', 'kind', 'name', 'word', 'date', 'count')})
     js(f'{W}/results/index.json', lst)
-    cfg = C['cfg']; answered = {q['id']: q.get('headline', '') for q in cfg.get('questions', [])}
-    titles = dict(TITLES, **{q['id']: q['title'] for q in cfg.get('questions', []) if q.get('title')})
-    core = C['dict'].get('page', {}).get('q14', {}).get('core') or C['category'].replace('サプリ', '')
-    menu = [[g, [{'id': q, 'title': titles[q].replace('〇〇', core), 'headline': answered.get(q, ''), 'na': q in cfg.get('na', [])} for q in ids]] for g, ids in MENU]
-    rep = cfg.get('artifact', {}).get('url', '')
+    done = {x['id'][4:] for x in lst if x['kind'] == 'q'}
+    menu = [[g, [{'no': NUM[q], 'id': q, 'title': TITLES[q].replace('〇〇', core_word(C)), 'example': ex.replace('〇〇', C['seed']),
+                  'answered': q in done, 'na': q in cfg.get('na', [])} for q, ex in qs]] for g, qs in MENU]
     data = {'proj': proj, 'service': cfg.get('service', C['own']), 'lp': cfg.get('lp', ''), 'category': C['category'],
             'own': C['own'], 'rivals': C['rivals'], 'seed': C['seed'], 'dict_status': cfg.get('dict_status', ''),
-            'report': rep, 'kinds': KINDS, 'results': lst, 'menu': menu,
+            'kinds': KINDS, 'results': lst, 'menu': menu,
             'data_date': (C['dict'].get('cache') or {}).get('fetched', '')}
     s = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    tp = open(f'{R}/tools/template.html').read()   # 図の描き方は関心レポートの原本から取る
+    charts = tp[tp.index('/* charts */'):tp.index('/* cards */')]
     for f in ('index.html', 'results.html'):
-        t = open(f'{HERE}/{f}').read().replace('__DATA__', s).replace('__TITLE__', data['service'])
+        t = open(f'{HERE}/{f}').read().replace('__DATA__', s).replace('__TITLE__', data['service']).replace('/*__CHARTS__*/', charts)
         open(f'{W}/{f}', 'w').write(t)
     print(W, len(lst), '件の結果')
+
+
+def core_word(C):
+    return C['dict'].get('page', {}).get('q14', {}).get('core') or C['category'].replace('サプリ', '')
+
+
+def answers(proj):
+    """お客さまの関心レポートと同じ集計（run_page.py）を動かし、問いごとの答え・図の設定・根拠を取り出す"""
+    import subprocess
+    subprocess.run(['python3', f'{R}/tools/run_page.py', proj], check=True, capture_output=True)
+    h = open(f'{R}/work/{proj}/index.html').read()
+    rep = json.loads(re.search(r'<script id="report" type="application/json">(.*?)</script>', h, re.S).group(1))
+    for it in rep['items']: it['data_date'] = rep.get('data_date', '')
+    return rep['items']
 
 
 def words(proj):

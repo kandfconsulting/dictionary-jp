@@ -52,8 +52,10 @@ h2 .no{background:var(--acc);color:#fff;border-radius:7px;padding:0 9px;font-siz
 .q .n{font-weight:700;color:var(--acc);font-size:13px;padding-top:1px}
 .q .t{font-size:14px;font-weight:600}
 .q .h{grid-column:2;font-size:13px;color:var(--sub)}
-.q .h.yes::before{content:"答え：";color:var(--acc);font-weight:600}
-.q.na{opacity:.55}
+.q .h b{color:var(--acc);font-weight:600}
+.qrow{border-bottom:1px solid var(--line)}.qrow .q{border-bottom:0}
+.ans{display:inline-block;margin:0 0 8px 56px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none;padding:4px 0}.ans:hover{text-decoration:underline}
+.qrow.na{opacity:.55}
 .rep{grid-column:1/-1;margin-top:2px;font-size:13px}.rep a{color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;max-width:min(560px,92vw);box-shadow:0 6px 24px #0003;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1;pointer-events:auto}
@@ -70,7 +72,7 @@ footer{margin-top:34px;font-size:12px;color:var(--sub)}
  <div class="words" id="words"></div>
  <div class="tools" id="tools"></div>
  <h2><span class="no">2</span>問いのメニュー</h2>
- <p class="lead">問いを押すと依頼の文がコピーされます。調べる語は、この案件のカテゴリ・自社・競合を使います。</p>
+ <p class="lead">問いを押すと依頼の文がコピーされます。調べる語は、この案件のカテゴリ・自社・競合を使います。「答えの例」は、どんな形の答えが出るかの例です（実際の答えではありません）。答えた問いは「答えと根拠を見る」から開きます。</p>
  <div class="menu" id="menu"></div>
  <footer>検索数・関連語・検索の流れ・AIOは ListeningMind のデータです。取得データは社外に共有しないでください。新しい案件は、チャットで「【LM調査】開始 LPのURL サービス名」と送ると作れます。</footer>
 </main>
@@ -105,9 +107,8 @@ function drawTools(){
   <div class="res"><h4>調査結果</h4>${rs.length?rs.map(r=>`<a href="results.html#${r.id}" target="_blank" rel="noopener"><b>${esc(r.word)}</b><span>${r.date}｜${r.count.toLocaleString()}件</span></a>`).join(''):'<div class="none">まだありません</div>'}</div></article>`}).join('')}
 drawTools();
 
-$('menu').innerHTML=D.menu.map(([g,qs])=>`<section class="grp"><h3>${esc(g)}</h3>${qs.map(q=>{const n='Q'+q.id.slice(1);
- return `<button class="q ${q.na?'na':''}" data-copy="${esc(tag+n)}"><span class="n">${n}</span><span class="t">${esc(q.title)}</span><span class="h ${q.headline?'yes':''}">${q.na?'このカテゴリでは対象外':esc(q.headline||'まだ答えていません')}</span></button>`}).join('')}</section>`).join('')
- +(D.report?`<div class="rep">答えた問いの根拠は <a href="${esc(D.report)}">お客さまの関心レポート</a> にあります。</div>`:'');
+$('menu').innerHTML=D.menu.map(([g,qs])=>`<section class="grp"><h3>${esc(g)}</h3>${qs.map(q=>{const n='Q'+q.no;
+ return `<div class="qrow ${q.na?'na':''}"><button class="q" data-copy="${esc(tag+n)}"><span class="n">${n}</span><span class="t">${esc(q.title)}</span><span class="h">${q.na?'このカテゴリでは対象外':'<b>答えの例：</b>'+esc(q.example)}</span></button>${q.answered?`<a class="ans" href="results.html#ans-${q.id}" target="_blank" rel="noopener">答えと根拠を見る →</a>`:''}</div>`}).join('')}</section>`).join('');
 
 let tm;
 function toast(html){const t=$('toast');t.innerHTML=html;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
