@@ -6,7 +6,7 @@ q3 <keyword_info> <自社表示名> <spec>      q4 <keyword_info(ads_metrics)> <
 q5 <ai_overview> <自社名|別名> <URLの先頭> <競合名|別名;...>
 q6 <keyword_info> [語|語...]  q7 <keyword_info(ads_metrics)>  q8/q9 <keyword_info(all)> [語数=30]
 q10/q13 <ai_overview>  q11 <keyword_info> [intent_list]  q12/q15 <keyword_info>  q14 <keyword_info> [...]
-q17 <keyword_info（各社の名前の関連語）> [比べる最低回数=1000]  q18 <path_finder（自社の名前）>  q19 <path_finder（カテゴリ語）> [載せる最低本数=3]  q20 <関連語リスト> <keyword_info|keyword_info...>
+q17 <keyword_info（各社の名前の関連語）> [比べる最低回数=1000]  q18 <path_finder（自社の名前）>  q19 <path_finder（カテゴリ語）> [載せる最低本数=3]  q20/q21 <関連語リスト> <keyword_info|keyword_info...>
 補助: filter combos spec rivals store-words cache-words build-cache
 結果は Markdown（問い→答え3行→表→根拠）で標準出力に出す。"""
 import json,sys,re,collections,os
@@ -598,5 +598,32 @@ def q20(plist,pkis,minw=10,minv=1000):
     if small: print(f"\n根拠の言葉が{minw}語未満か、月{f(float(minv))}回未満のため載せなかった目的：{'、'.join(small)}")
     foot("intent_finder（カテゴリ語の関連語）を辞書の job_personas の言葉で分け → keyword_info（検索数が分かる語だけ数える）。回数は直近12ヶ月の月平均で、同じ検索数の言い換えは1つにまとめた。年齢・性別などの属性は検索データからはわからないため書かない。")
 
+def q21(plist,pkis):
+    """〇〇に関する悩みや不安は何か（会社名・申し込む場所を除いた関連語を、辞書の不安の分け方に当てる）"""
+    kw=load(plist); recs=[]
+    for p in pkis.split('|'): recs+=load(p)
+    V={x['keyword']:x for x in recs if x.get('monthly_volume')}
+    st=[t for ts in (DICT.get('stores') or {}).values() for t in ts]
+    exr=DICT.get('anxiety_exclude_rx')
+    def prev12(x):
+        mv=x.get('monthly_volume') or []; return sum(m.get('total',0) for m in mv[-24:-12])/12 if len(mv)>=24 else 0
+    M=collections.Counter(); Pv=collections.Counter(); nw=collections.Counter(); ex_=collections.defaultdict(list); seen=collections.defaultdict(set)
+    for w in kw:
+        if _brand_of(w) or any(t in w.lower() for t in st) or (exr and re.search(exr,w)) or w not in V: continue
+        w2=re.sub(r'\s','',w).lower(); x=V[w]; key=(round(_avg12(x)),round(prev12(x)))
+        for k,ts in DICT['anxiety'].items():
+            if any(re.sub(r'\s','',t).lower() in w2 for t in ts) and key not in seen[k]:
+                seen[k].add(key); M[k]+=_avg12(x); Pv[k]+=prev12(x); nw[k]+=1; ex_[k].append((_avg12(x),w))
+    rows=M.most_common()
+    cat=DICT['seeds'][0]
+    head(f"{cat}に関する悩みや不安は何か")
+    print(f"- 最も大きいのは「{rows[0][0]}」（月{f(rows[0][1])}回）、次いで「{rows[1][0]}」（{f(rows[1][1])}回）。")
+    up=[k for k,v in rows if Pv[k] and v/Pv[k]>1.05]; dn=[k for k,v in rows if Pv[k] and v/Pv[k]<0.95]
+    print(f"- 前の年より大きくなっているのは"+("、".join(f"「{k}」" for k in up) if up else "なし")+"。小さくなっているのは"+("、".join(f"「{k}」" for k in dn) if dn else "なし")+"。")
+    print("- 会社名や申し込む場所の言葉は除いた。1つの言葉が2つの不安に入ることがある。\n")
+    print("| 悩み・不安 | 関心の大きさ（月の回数） | 前年比 | 根拠の言葉（語） | 主な語 |\n|---|---:|---:|---:|---|")
+    for k,v in rows: print(f"| {k} | {f(v)} | {pct((v/Pv[k]-1)*100 if Pv[k] else None)} | {nw[k]} | {' ／ '.join(f'{w}（{f(a)}）' for a,w in sorted(ex_[k],reverse=True)[:3])} |")
+    foot("intent_finder（カテゴリ語の関連語）から会社名・申し込む場所の語を除き、辞書の不安の分け方に当てた → keyword_info。回数は直近12ヶ月の月平均で、同じ検索数の言い換えは1つにまとめた。")
+
 if __name__=='__main__':
-    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1]),'q19':lambda:q19(a[1],a[2] if len(a)>2 else 3),'q20':lambda:q20(a[1],a[2])}[a[0]]()
+    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1]),'q19':lambda:q19(a[1],a[2] if len(a)>2 else 3),'q20':lambda:q20(a[1],a[2]),'q21':lambda:q21(a[1],a[2])}[a[0]]()
