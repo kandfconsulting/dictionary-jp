@@ -18,7 +18,7 @@ R = dictionary.R
 HERE = os.path.dirname(os.path.abspath(__file__))
 TODAY = datetime.date.today().isoformat()
 KINDS = {
-    'cooccur': {'name': '共起語', 'calls': 'intent_finder（関連語の上限まで）＋keyword_info（上位300語の検索数）', 'lm': 2},
+    'cooccur': {'name': '共起語', 'calls': 'intent_finder（関連語の上限まで）＋keyword_info all（上位300語：検索数・4年分の月次・検索意図・検索結果の表示）', 'lm': 2},
     'path': {'name': '検索の流れ', 'calls': 'path_finder（経路の上限1,000本）', 'lm': 1},
     'aio': {'name': 'AIO', 'calls': 'ai_overview（関連語のうち検索数の多い50語）', 'lm': 1},
 }
@@ -176,8 +176,23 @@ def raw_sheets(kind, rec):
     if kind == 'cooccur':
         out.append(['RAW_関連語', [['順位', 'キーワード']] + [[i, w] for i, w in enumerate(rec['raw'], 1)]])
         vs = rec.get('volumes') or []
-        keys = sorted({k for r in vs for k in (r.get('ads_metrics') or {})})
-        out.append(['RAW_検索数', [['keyword'] + keys] + [[r['keyword']] + [(r.get('ads_metrics') or {}).get(k, '') for k in keys] for r in vs]])
+        def flat(r):
+            o = {}
+            for k, v in r.items():
+                if k in ('keyword', 'monthly_volume', 'monthly_volume_flat', 'rep_info'): continue
+                if isinstance(v, dict):
+                    for k2, v2 in v.items(): o[f'{k}.{k2}'] = v2 if not isinstance(v2, (dict, list)) else json.dumps(v2, ensure_ascii=False)
+                elif isinstance(v, list): o[k] = ' ／ '.join(map(str, v))
+                else: o[k] = v
+            return o
+        fl = [flat(r) for r in vs]
+        keys = sorted({k for o in fl for k in o}, key=lambda k: (not k.startswith('ads_metrics'), not k.startswith('intents'), k))
+        out.append(['RAW_検索数', [['keyword'] + keys] + [[r['keyword']] + [o.get(k, '') for k in keys] for r, o in zip(vs, fl)]])
+        months = sorted({m['month'] for r in vs for m in (r.get('monthly_volume') or [])})
+        if months:
+            out.append(['RAW_月次', [['keyword'] + months] + [[r['keyword']] + [{m['month']: m.get('total', '') for m in (r.get('monthly_volume') or [])}.get(mo, '') for mo in months] for r in vs]])
+        rep = [['keyword', 'rep_info']] + [[r['keyword'], json.dumps(r['rep_info'], ensure_ascii=False)] for r in vs if r.get('rep_info')]
+        if len(rep) > 1: out.append(['RAW_代表語', rep])
     elif kind == 'path':
         mx = max((len(p) for p in rec['raw']), default=0)
         out.append(['RAW_経路', [['番号'] + [f'step{k + 1}' for k in range(mx)]] + [[i] + p for i, p in enumerate(rec['raw'], 1)]])
