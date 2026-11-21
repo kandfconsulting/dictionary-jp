@@ -6,13 +6,12 @@
  "category_dir": "pet-insurance",
  "artifact": {
   "slug": "67cbf956-c1c7-46c5-8a57-a4730e913337",
-  "version": "1795253081-383e"
+  "version": "1795253650-f4b8"
  },
  "questions": [
   {
    "id": "q1",
    "group": "市場",
-   "title": "市場は伸びているか、縮んでいるか",
    "args": [
     "cache",
     "ペット保険"
@@ -32,7 +31,6 @@
   {
    "id": "q11",
    "group": "市場",
-   "title": "この市場にどれくらい関心があるか",
    "args": [
     "cache",
     "data:intent1000_2026-11.json"
@@ -50,7 +48,6 @@
   {
    "id": "q2",
    "group": "市場",
-   "title": "新しく伸びている話題は何か",
    "args": [
     "data:q2_2026-11.json",
     "100"
@@ -68,7 +65,6 @@
   {
    "id": "q6",
    "group": "市場",
-   "title": "どの季節に関心が高まるか",
    "args": [
     "cache"
    ],
@@ -86,7 +82,6 @@
   {
    "id": "q4",
    "group": "顧客",
-   "title": "購入前の不安は",
    "args": [
     "cache",
     "empty.json"
@@ -123,7 +118,6 @@
   {
    "id": "q15",
    "group": "顧客",
-   "title": "購入後の関心は",
    "args": [
     "cache"
    ],
@@ -140,7 +134,6 @@
   {
    "id": "q3",
    "group": "競合・自社",
-   "title": "競合と比べて、どれくらい注目されているか",
    "args": [
     "cache",
     "PS保険",
@@ -161,7 +154,6 @@
   {
    "id": "q12",
    "group": "競合・自社",
-   "title": "自社はどんなことと一緒に関心を持たれているか",
    "args": [
     "cache"
    ],
@@ -181,7 +173,6 @@
   {
    "id": "q5",
    "group": "AIの答え",
-   "title": "GoogleのAIの答えに、自社は出てくるか",
    "args": [
     "data:aio_2026-11.json",
     "PS保険|ps保険|PSペット|ペットメディカルサポート",
@@ -203,7 +194,6 @@
   {
    "id": "q10",
    "group": "AIの答え",
-   "title": "AIは何を根拠に答えているか",
    "args": [
     "data:aio_2026-11.json"
    ],
@@ -220,7 +210,6 @@
   {
    "id": "q13",
    "group": "AIの答え",
-   "title": "AIは自社と競合をどう紹介しているか",
    "args": [
     "data:aio_2026-11.json"
    ],
@@ -232,5 +221,8 @@
    ],
    "chart": {}
   }
+ ],
+ "na": [
+  "q7"
  ]
 }

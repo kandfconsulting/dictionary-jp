@@ -4,7 +4,9 @@ config: {service, lp, category, dict, workdir, lmq, dict_status,
          questions:[{id, args:[...], group, title, headline, points:[...], note, calls, chart:{axis, denom, ...}}]}
 lmq.py を問いごとに実行し、出力（答え3行・表・根拠）を分解してページに埋め込む。"""
 import json,sys,subprocess,re,os
-ALLQ={"q1":"市場は伸びているか","q11":"この市場への関心の大きさ","q2":"新しく伸びている話題","q6":"どの季節に関心が高まるか","q4":"購入前の不安","q14":"一緒に調べられる言葉","q7":"どこで買おうとしているか","q15":"購入後の関心","q3":"競合と比べた注目度","q12":"自社と一緒に持たれている関心","q5":"AIの答えに自社が出るか","q10":"AIの根拠","q13":"AIの自社・競合の紹介"}
+ALLQ={"q1":"関心は伸びているか","q11":"この市場への関心の大きさ","q2":"前の年より伸びている話題","q6":"月ごとの関心の変化","q4":"自社と一緒に気にされていること（検討の段階）","q14":"一緒に調べられる言葉","q7":"買う場所への関心","q15":"利用中の手続き・解約への関心","q3":"競合と比べた注目度","q12":"自社と一緒に持たれている関心（全体）","q5":"AIの答えに自社が出るか","q10":"AIの根拠","q13":"AIの自社・競合の紹介"}
+# 問いの見出しの既定値。答えられる中身を超えない言い方にする（2026-11-21 見直し）。config の title で案件ごとに変えられる（Q14は〇〇を辞書の中心の語に）
+TITLES={"q1":"関心は伸びているか、縮んでいるか","q11":"この市場にどれくらい関心があるか","q2":"前の年より伸びている話題は何か","q6":"月ごとに、関心はどう変わるか","q4":"自社の名前と一緒に、何が気にされているか（検討の段階）","q14":"〇〇と一緒に調べられる言葉","q7":"買う場所への関心","q15":"自社の名前と一緒の、利用中の手続き・解約への関心","q3":"競合と比べて、どれくらい注目されているか","q12":"自社はどんなことと一緒に関心を持たれているか（手続きを含む全体）","q5":"GoogleのAIの答えに、自社は出てくるか","q10":"AIは何を根拠に答えているか","q13":"AIは自社と競合をどう紹介しているか"}
 # グラフの既定値。index=True は最も大きい項目を100とした指数で描く（実際の数値は根拠の表に）
 CHART={"q1":{"axis":"縦軸：関心の大きさ（2年間で最も多い月＝100）","index":True,"denom":"月ごとに前の年（薄い棒）と今年（濃い棒）で比べた。"},
 "q6":{"axis":"縦軸：関心の大きさ（12ヶ月の平均＝100）"},
@@ -71,7 +73,7 @@ items=[]
 for q in cfg['questions']:
     p=parse(run([q['id']]+q.get('args',[])))
     p.update({k:q[k] for k in ('id','headline','points','note','group') if k in q})
-    if q.get('title'): p['title']=q['title']
+    p['title']=q.get('title') or TITLES.get(q['id'],p['title'])
     p['calls']=q.get('calls') or CALLS.get(q['id'],'なし（辞書に保存した検索数）')
     page=DICT.get('page',{})   # 辞書に持たせたグラフの項目名・テーマ（カテゴリごとに使い回す）
     p['chart']=dict(CHART.get(q['id'],{}),**page.get(q['id'],{}),**q.get('chart',{}))
@@ -86,7 +88,7 @@ for q in cfg['questions']:
     items.append(p)
 d=DICT
 rep={k:cfg.get(k,'') for k in ('service','lp','category','dict_status')}
-rep['all_questions']=ALLQ; rep['data_date']=d.get('cache',{}).get('fetched','')
+rep['all_questions']=ALLQ; rep['na']=cfg.get('na',[]); rep['data_date']=d.get('cache',{}).get('fetched','')
 rep['items']=items
 s=json.dumps(rep,ensure_ascii=False).replace('</','<\\/')
 t=open(sys.argv[2]).read()

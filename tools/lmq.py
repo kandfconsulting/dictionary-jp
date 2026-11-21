@@ -41,7 +41,7 @@ def q1(p,kw):
     avg=sum(last)/12
     peak=[str(int(months[12+i][5:]))+'月' for i,v in enumerate(last) if v>avg]
     low=[str(int(months[12+i][5:]))+'月' for i,v in enumerate(last) if v==mn]
-    head("市場は伸びているか、縮んでいるか")
+    head("関心は伸びているか、縮んでいるか")
     trend='伸びている' if r and r>5 else '縮んでいる' if r and r<-5 else 'ほぼ横ばい'
     print(f"- 「{x['keyword']}」の検索は直近12ヶ月で月平均{f(b)}回。前の12ヶ月と比べて{pct(r)}で、{trend}。")
     print(f"- 平均より多い月は{'・'.join(peak)}。最も多い月は{f(mx)}回、最も少ない月は{f(mn)}回で、差は{mx/mn:.1f}倍。")
@@ -62,7 +62,7 @@ def q2(p,minv=100):
         seen.add(key)
         if b and r is not None and b>=minv: rows.append((x['keyword'],b,r,sum(t[:12])/12))
     up=sorted([r for r in rows if r[2]>0],key=lambda r:-(r[1]-r[3]))[:10]
-    head("新しく伸びている話題は何か")
+    head("前の年より伸びている話題は何か")
     print(f"- 月平均{minv}回以上の{len(rows)}語のうち、前年より増えたのは{sum(1 for r in rows if r[2]>0)}語。")
     if up: print(f"- 増えた回数が最も大きいのは「{up[0][0]}」（月{f(up[0][3])}回→{f(up[0][1])}回）。")
     print("- 下の表は、増えた回数の大きい順の上位10語。\n")
@@ -131,7 +131,7 @@ def q4(pk,pi,excl=''):
         else: other.append(w)
     rows=sorted([(k,sum(v.get(w,0) for w in L),sorted(L,key=lambda w:-v.get(w,0))) for k,L in hit.items()],key=lambda r:-r[1])
     tot=sum(r[1] for r in rows)
-    head("買う前に何が不安か")
+    head("自社の名前と一緒に、何が気にされているか（検討の段階）")
     print(f"- 購入前の確認で最も多いのは「{rows[0][0]}」（月{f(rows[0][1])}回、確認の{rows[0][1]/tot*100:.0f}％）。")
     print(f"- 次いで「{rows[1][0]}」（{f(rows[1][1])}回）、「{rows[2][0]}」（{f(rows[2][1])}回）。")
     if after: print(f"- ログイン・電話など購入後の手続きの語（{len(after)}語、月{f(sum(v.get(w,0) for w in after))}回）は利用中の人の検索として除いた。")
@@ -186,7 +186,7 @@ def q6(p,words=''):
     avg=sum(tot)/12; idx=[t/avg*100 for t in tot]
     order=sorted(range(12),key=lambda i:-idx[i]); mon=lambda i:str(int(months[i][5:]))+'月'
     high=[i for i in range(12) if idx[i]>=110]; low=[i for i in range(12) if idx[i]<=90]
-    head("いつ需要が高まり、いつ伝えるべきか")
+    head("月ごとに、関心はどう変わるか")
     print(f"- 最も探される月は{mon(order[0])}（平均の{idx[order[0]]:.0f}）、最も少ない月は{mon(order[-1])}（平均の{idx[order[-1]]:.0f}）。")
     print(f"- 平均より1割以上多い月：{'・'.join(mon(i) for i in high) or 'なし'}。1割以上少ない月：{'・'.join(mon(i) for i in low) or 'なし'}。")
     first=[i for i in high if (i-1)%12 not in high]
@@ -210,7 +210,7 @@ def q7(pk):
         for k,ts in STORE.items():
             if any(t in w.lower() for t in ts): hit[k].append((w,n)); break
     rows=sorted([(k,sum(n for _,n in L),sorted(L,key=lambda t:-t[1])) for k,L in hit.items() if L],key=lambda r:-r[1]); tot=sum(r[1] for r in rows) or 1
-    head("どこで買おうとしているか")
+    head("買う場所への関心")
     if not rows:
         print("- 買う場所（店・通販サイト）を含む検索は見つからなかった。")
         print("- BtoBや高額商品では、店ではなく販売会社・相談先（税理士など）を通じて買うため、この問いは当てはまらないことが多い。")
@@ -341,7 +341,7 @@ def q12(pk):
         groups.setdefault(k,[]).append(x)
     rows=sorted([(k,sum(_avg12(x) for x in L),L) for k,L in groups.items()],key=lambda r:-r[1])
     main=[x for x in prod if x['keyword'] in b['words']]; yo=yoy(main[0]['monthly_volume']) if main and main[0].get('monthly_volume') else (None,None,None)
-    head("自社ブランドはどれくらい、何と一緒に探されているか")
+    head("自社はどんなことと一緒に関心を持たれているか（手続きを含む全体）")
     print(f"- 「{name}」の商品に関する検索は、直近12ヶ月の月平均でおよそ{f(tp)}回（{len(prod)}語）。" + (f"主な語「{main[0]['keyword']}」は前年比{pct(yo[1])}。" if yo[1] is not None else ""))
     print(f"- 一緒に探される内容で多いのは「{rows[0][0]}」（{f(rows[0][1])}回）、次いで「{rows[1][0]}」（{f(rows[1][1])}回）。" if len(rows)>1 else "")
     print(f"- 辞書に保存した語の範囲で集計した（別商品・会社情報の語は除く）。\n")
@@ -417,7 +417,7 @@ def q15(pk):
     for k,ts in keep.items():
         L=[x for x in rs if any(t.replace(' ','') in x['keyword'].replace(' ','') for t in ts)]
         rows.append((k,sum(_avg12(x) for x in L),sorted(L,key=lambda x:-_avg12(x))))
-    head("続ける理由・離れる兆しは何か（購入後の検索）")
+    head("自社の名前と一緒の、利用中の手続き・解約への関心")
     for k,n,L in rows: print(f"- 「{k}」の検索は直近12ヶ月の月平均で{f(n)}回（{len(L)}語）。")
     big=max(rows,key=lambda r:r[1]); print(f"- 多いのは「{big[0]}」。最も多い語は「{big[2][0]['keyword']}」（{f(_avg12(big[2][0]))}回）。\n" if big[2] else "")
     print("| 購入後の検索 | 月の回数 | 主な語 |\n|---|---:|---|")

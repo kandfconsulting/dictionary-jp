@@ -7,7 +7,6 @@
   {
    "id": "q1",
    "group": "市場",
-   "title": "市場は伸びているか、縮んでいるか",
    "args": [
     "cache",
     "gpuサーバー 節税"
@@ -25,7 +24,6 @@
   {
    "id": "q11",
    "group": "市場",
-   "title": "この市場にどれくらい関心があるか",
    "args": [
     "cache"
    ],
@@ -44,7 +42,6 @@
   {
    "id": "q2",
    "group": "市場",
-   "title": "新しく伸びている話題は何か",
    "args": [
     "cache",
     "100"
@@ -63,7 +60,6 @@
   {
    "id": "q6",
    "group": "市場",
-   "title": "どの季節に関心が高まるか",
    "args": [
     "cache"
    ],
@@ -80,7 +76,6 @@
   {
    "id": "q4",
    "group": "顧客",
-   "title": "購入前の不安は",
    "args": [
     "cache",
     "empty.json"
@@ -117,7 +112,6 @@
   {
    "id": "q12",
    "group": "競合・自社",
-   "title": "自社はどんなことと一緒に関心を持たれているか",
    "args": [
     "cache"
    ],
@@ -134,7 +128,6 @@
   {
    "id": "q5",
    "group": "AIの答え",
-   "title": "GoogleのAIの答えに、自社は出てくるか",
    "args": [
     "data:dl_q5_2026-11.json",
     "イオレ",
@@ -159,7 +152,6 @@
   {
    "id": "q10",
    "group": "AIの答え",
-   "title": "AIは何を根拠に答えているか",
    "args": [
     "data:dl_q5_2026-11.json"
    ],
@@ -177,7 +169,6 @@
   {
    "id": "q13",
    "group": "AIの答え",
-   "title": "AIは自社と競合をどう紹介しているか",
    "args": [
     "data:dl_q5_2026-11.json"
    ],
@@ -194,5 +185,10 @@
  "category_dir": "gpu-server-tax",
  "artifact": {
   "slug": "d3140fee-daed-4737-b920-cb6a095ee5c6"
- }
+ },
+ "na": [
+  "q3",
+  "q7",
+  "q15"
+ ]
 }

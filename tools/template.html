@@ -27,6 +27,7 @@ h1{font-size:28px;margin:2px 0 4px;line-height:1.3}
 .chip:hover{background:var(--acc-soft)}
 .chip .n{font-weight:700;color:var(--acc);min-width:30px}
 .chip.off{color:#9aa1ad}.chip.off .n{color:#b9bec7}.chip.off:hover{background:none}
+.chip.chipna{color:#9aa1ad}.chip.chipna .n{color:#b9bec7}.chip.chipna:hover{background:none}.chip.chipna::after{white-space:nowrap;content:"対象外";font-size:11px;margin-left:auto;border:1px dashed var(--line);border-radius:6px;padding:0 6px}
 .chip.off::after{content:"未回答";font-size:11px;margin-left:auto;border:1px solid var(--line);border-radius:6px;padding:0 6px}
 .add{margin-top:12px;font-size:13px;color:var(--sub);background:var(--bg);border-radius:8px;padding:8px 12px}
 .summary li{margin:0 0 8px;list-style:none;display:flex;gap:10px}
@@ -115,12 +116,12 @@ const groups=[];items.forEach(i=>{if(!groups.includes(i.group))groups.push(i.gro
 const pm=el('section','panel');pm.append(el('h2',null,'問いのメニュー'));
 const menu=el('div','menu');
 const gmap={};items.forEach(i=>{(gmap[i.group]=gmap[i.group]||[]).push(i.id)});
-const rest=Object.keys(R.all_questions).filter(k=>!answered.has(k));
-const cols=groups.map(g=>[g,gmap[g]]);if(rest.length)cols.push(['まだ聞いていない問い',rest]);
+const na=new Set(R.na||[]);const rest=Object.keys(R.all_questions).filter(k=>!answered.has(k));
+const cols=groups.map(g=>[g,gmap[g]]);const off=rest.filter(k=>!na.has(k)),nas=rest.filter(k=>na.has(k));if(off.length)cols.push(['まだ聞いていない問い',off]);if(nas.length)cols.push(['このカテゴリでは対象外',nas]);
 cols.forEach(([g,ids])=>{const c=el('div');c.append(el('h3',null,g));
- ids.forEach(id=>{const a=el('a','chip'+(answered.has(id)?'':' off'));a.append(el('span','n',qn(id)),el('span',null,R.all_questions[id]));if(answered.has(id))a.href='#'+id;c.append(a)});menu.append(c)});
+ ids.forEach(id=>{const a=el('a','chip'+(answered.has(id)?'':(na.has(id)?' chipna':' off')));a.append(el('span','n',qn(id)),el('span',null,R.all_questions[id]));if(answered.has(id))a.href='#'+id;c.append(a)});menu.append(c)});
 pm.append(menu);
-pm.append(el('div','add','問いを足すとき：チャットで「Q7も追加して」のように送ると、答えと根拠がこのページに加わります。'));
+const ex=rest.find(k=>!na.has(k));pm.append(el('div','add',ex?'問いを足すとき：チャットで「'+qn(ex)+'も追加して」のように送ると、答えと根拠がこのページに加わります。':'問いはすべて答えています。'+(na.size?'対象外の問いは、このカテゴリでは当てはまらないものです。':'')));
 app.append(pm);
 
 /* summary */
