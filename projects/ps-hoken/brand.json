@@ -1,0 +1,7 @@
+{
+ "own_brand": "PS保険",
+ "url": "pshoken.co.jp",
+ "own": true,
+ "own_products": {"include": ["ps", "ペットメディカルサポート"], "exclude": ["求人", "採用"], "names_for_combo": []},
+ "category": "pet-insurance"
+}
