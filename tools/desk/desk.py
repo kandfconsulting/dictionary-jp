@@ -170,6 +170,37 @@ def t_aio(C, rec):
 
 
 
+def raw_sheets(kind, rec):
+    """取得したデータを、加工せずに全項目そのまま表にする（ExcelのRAWシート用）"""
+    out = []
+    if kind == 'cooccur':
+        out.append(['RAW_関連語', [['順位', 'キーワード']] + [[i, w] for i, w in enumerate(rec['raw'], 1)]])
+        vs = rec.get('volumes') or []
+        keys = sorted({k for r in vs for k in (r.get('ads_metrics') or {})})
+        out.append(['RAW_検索数', [['keyword'] + keys] + [[r['keyword']] + [(r.get('ads_metrics') or {}).get(k, '') for k in keys] for r in vs]])
+    elif kind == 'path':
+        mx = max((len(p) for p in rec['raw']), default=0)
+        out.append(['RAW_経路', [['番号'] + [f'step{k + 1}' for k in range(mx)]] + [[i] + p for i, p in enumerate(rec['raw'], 1)]])
+    elif kind == 'aio':
+        raw = rec['raw']; raw = raw.get('data', raw) if isinstance(raw, dict) else raw
+        body = [['keyword', 'volume', 'collected_at', 'sequence', 'block_no', 'block_type', 'item_no', 'text']]
+        refs = [['keyword', 'ref_no', 'title', 'source', 'url', 'snippet']]
+        links = [['keyword', 'block_no', 'item_no', 'text', 'url']]
+        for it in raw:
+            d = it.get('data', {}); kw = it.get('keyword', '')
+            for bi, b in enumerate(d.get('text_blocks', []) or [], 1):
+                items = [b] if b.get('snippet') else []
+                items += b.get('list', []) or []
+                for ii, x in enumerate(items, 1):
+                    body.append([kw, it.get('volume', ''), it.get('collected_at', ''), d.get('sequence', ''), bi, b.get('type', ''), ii, x.get('snippet', '')])
+                    for l in x.get('snippet_links', []) or []:
+                        links.append([kw, bi, ii, l.get('text', ''), l.get('url', '')])
+            for ri, r in enumerate(d.get('references', []) or [], 1):
+                refs.append([kw, ri, r.get('title', ''), r.get('source', ''), r.get('url', ''), r.get('snippet', '')])
+        out += [['RAW_AIO本文', body], ['RAW_引用元', refs], ['RAW_本文内リンク', links]]
+    return out
+
+
 def build(proj):
     C = ctx(proj); W = f'{R}/work/{proj}/desk'; os.makedirs(W + '/results', exist_ok=True)
     dk = jl(P(proj) + '/desk.json', {'results': []}); lst = []
@@ -179,8 +210,10 @@ def build(proj):
         meta = [['調べたこと', KINDS[r['kind']]['name']], ['調べた語', r['word']], ['案件', C['cfg'].get('service', proj)],
                 ['取得日', r['date']], ['データの取得', 'ListeningMind ' + rec['calls']],
                 ['出典', '検索数・関連語・検索の流れ・AIOは ListeningMind のデータ。社外への共有・再配布はしない。']]
-        out = dict(r, name=KINDS[r['kind']]['name'], head=head, rows=rows, summary=summ, sides=sides, meta=meta, count=len(rows))
+        out = dict(r, name=KINDS[r['kind']]['name'], head=head, rows=rows, summary=summ, sides=sides, meta=meta, count=len(rows),
+                   raw=raw_sheets(r['kind'], rec))
         js(f'{W}/results/{r["id"]}.json', out)
+        json.dump(rec, open(f'{W}/results/{r["id"]}.raw.json', 'w'), ensure_ascii=False)   # 取得したデータそのもの
         lst.append({k: out[k] for k in ('id', 'kind', 'name', 'word', 'date', 'count')})
     cfg = C['cfg']
     items = answers(proj) if cfg.get('questions') else []

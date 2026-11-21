@@ -26,6 +26,8 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px
 h1{font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:2px 0 4px;text-wrap:balance}
 .meta{font-size:13px;color:var(--sub)}
 .dlb{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+.dls{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.dlb.sub{background:var(--card);color:var(--acc);border:1px solid var(--acc)}
+@media(max-width:600px){.dls{align-items:flex-start}.dls .msg{text-align:left}}
 .dlb:disabled{opacity:.5;cursor:default}
 .dlb:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .msg{font-size:12.5px;color:var(--sub);margin-top:4px;text-align:right}
@@ -109,6 +111,11 @@ function bindDl(R,sheets){const b=document.getElementById('dlb');
    const buf=X.write(wb,{bookType:'xlsx',type:'array'});
    await dl.save({filename:`${R.name}_${R.word}_${R.date}.xlsx`.replace(/[\\/:*?"<>|、，]/g,'_').slice(0,120),data:new Blob([buf])});setMsg('保存しました。')}
   catch(e){setMsg(e&&e.code==='declined'?'保存を取りやめました。':'保存できませんでした（'+(e&&e.code||'エラー')+'）。')}}}
+function bindRaw(R,id){const b=document.getElementById('rawb');if(!b)return;
+ b.onclick=async()=>{if(!dl){setMsg('この画面ではダウンロードできません。claude.aiでページを開いてください。');return}
+  try{const blob=await (await fetch('results/'+id+'.raw.json')).blob();
+   await dl.save({filename:`${R.name}_${R.word}_${R.date}_raw.json`.replace(/[\\/:*?"<>|]/g,'_'),data:blob});setMsg('保存しました。')}
+  catch(e){setMsg(e&&e.code==='declined'?'保存を取りやめました。':'保存できませんでした（'+(e&&e.code||'エラー')+'）。')}}}
 function list(){app.innerHTML='<div class="k">調査結果</div><h1>結果の一覧</h1><div class="list">'+(D.results.length?D.results.map(r=>`<a href="#${r.id}"><b>${esc(r.name)}｜${esc(r.word)}</b><span>${r.date}｜${r.count.toLocaleString()}件</span></a>`).join(''):'<p>まだ結果はありません。</p>')+'</div>'}
 async function show(){
  const id=location.hash.slice(1);pick.value=D.results.some(r=>r.id===id)?id:'';
@@ -118,7 +125,7 @@ async function show(){
  const ownCol=R.head.findIndex(h=>/自社・競合|自社の名前/.test(h));
  const own=r=>ownCol>=0&&(r[ownCol]==='自社'||r[ownCol]==='出る');
  app.innerHTML=`<div class="head"><div><div class="k">${esc(R.name)}</div><h1>${esc(R.word)}</h1><div class="meta">${esc(D.service)}｜取得日 ${R.date}｜${esc(R.meta.find(m=>m[0]==='データの取得')[1])}</div></div>
- <div><button class="dlb" id="dlb">Excelでダウンロード</button><div class="msg" id="msg"></div></div></div>
+ <div class="dls"><button class="dlb" id="dlb">Excelでダウンロード</button><button class="dlb sub" id="rawb">RAW（JSON）でダウンロード</button><div class="msg" id="msg"></div><div class="msg">ExcelにはRAWのシート（取得したデータの全項目）も入ります。</div></div></div>
  <section class="sum"><ul>${R.summary.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>
  <div class="sides">${R.sides.map(s=>`<div class="box"><h3>${esc(s.title)}</h3><div class="scroll">${s.rows.length?table(s.head,s.rows,r=>r[2]==='自社'):'<p class="meta">該当なし</p>'}</div></div>`).join('')}</div>
  <h3>全件（${R.count.toLocaleString()}件）</h3>
@@ -129,7 +136,8 @@ async function show(){
  const draw=()=>{const t=q.value.trim().toLowerCase();const rs=t?R.rows.filter(r=>r.some(c=>String(c).toLowerCase().includes(t))):R.rows;
   main.innerHTML=table(R.head,rs.slice(0,lim),own);cnt.textContent=(t?rs.length.toLocaleString()+'件が一致｜':'')+'表示 '+Math.min(lim,rs.length).toLocaleString()+'件';more.hidden=rs.length<=lim};
  q.oninput=()=>{lim=300;draw()};more.onclick=()=>{lim+=500;draw()};draw();
- bindDl(R,[['結果',[R.head,...R.rows]],...R.sides.map(x=>[x.title,[x.head,...x.rows]]),['この結果について',R.meta]]);
+ bindDl(R,[['結果',[R.head,...R.rows]],...R.sides.map(x=>[x.title,[x.head,...x.rows]]),...(R.raw||[]),['この結果について',R.meta]]);
+ bindRaw(R,id);
 }
 addEventListener('hashchange',show);show();
 }
