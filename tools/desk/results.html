@@ -63,6 +63,9 @@ td.long{min-width:320px;white-space:pre-wrap}
 .na{background:var(--bg);border-radius:10px;padding:18px;font-size:14px;color:var(--sub);text-align:center}
 .ev h3{font-size:15px;margin:18px 0 6px}.ev .box{margin-bottom:12px}.ev p{font-size:13px;color:var(--sub);margin:4px 0}
 .evmeta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;color:var(--sub);font-size:12.5px}.evmeta dt{font-weight:600}.evmeta dd{margin:0}
+.vdbig{display:inline-block;font-size:18px;font-weight:800;border-radius:999px;padding:6px 16px;margin:0 0 10px}
+.vdbig.ok{background:var(--acc-soft);color:var(--acc)}.vdbig.ng{background:var(--own-soft);color:var(--own)}.vdbig.na{background:var(--line);color:var(--sub)}
+.gs{display:flex;flex-wrap:wrap;gap:10px}.g{display:flex;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}.g span{color:var(--sub)}
 footer{margin-top:28px;font-size:12px;color:var(--sub)}
 @media(max-width:600px){table{font-size:12.5px}td.long{min-width:240px}}
 </style>
@@ -81,7 +84,7 @@ const fmt=v=>isNum(v)?(Number.isInteger(v)?v.toLocaleString('ja-JP'):String(v)):
 let dl=null;try{window.claude&&claude.use('downloads').then(x=>{dl=x;const b=document.getElementById('dlb');if(b&&!x){b.disabled=true;setMsg('この画面ではダウンロードできません。claude.aiでページを開いてください。')}})}catch(_){}
 let XP=null;function loadX(){return XP||(XP=new Promise((ok,ng)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=ng;document.head.append(sc)}))}
 function setMsg(t){const m=document.getElementById('msg');if(m)m.textContent=t}
-pick.innerHTML='<option value="">結果の一覧</option>'+D.results.map(r=>`<option value="${r.id}">${esc(r.name)}｜${esc(r.word)}（${r.date}）</option>`).join('');
+pick.innerHTML='<option value="">結果の一覧</option>'+D.results.map(r=>`<option value="${r.id}">${esc(r.name||(r.kind==='hyp'?'仮説':''))}｜${esc(r.word)}（${r.date}）</option>`).join('');
 pick.onchange=()=>{location.hash=pick.value?'#'+pick.value:'';if(!pick.value)show()};
 function table(head,rows,own){return `<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${own(r)?'own':''}">${r.map((c,i)=>`<td class="${isNum(c)?'num':(head[i]==='AIOの本文'?'long':'')}">${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
 
@@ -116,12 +119,22 @@ function bindRaw(R,id){const b=document.getElementById('rawb');if(!b)return;
   try{const blob=await (await fetch('results/'+id+'.raw.json')).blob();
    await dl.save({filename:`${R.name}_${R.word}_${R.date}_raw.json`.replace(/[\\/:*?"<>|]/g,'_'),data:blob});setMsg('保存しました。')}
   catch(e){setMsg(e&&e.code==='declined'?'保存を取りやめました。':'保存できませんでした（'+(e&&e.code||'エラー')+'）。')}}}
+function showHyp(R,id){const v=R.verdict,c=/^裏付けあり/.test(v)?'ok':(/^判定できない/.test(v)?'na':'ng');
+ app.innerHTML=`<div class="head"><div><div class="k">仮説を確かめる</div><h1>${esc(R.word)}</h1><div class="meta">${esc(D.service)}｜${R.date}｜取得済みのデータで判定</div></div>
+ <div class="dls"><button class="dlb" id="dlb">Excelでダウンロード</button><div class="msg" id="msg"></div></div></div>
+ <section class="qa"><p class="vdbig ${c}">${esc(v)}</p><p class="hl">${esc(R.sentence)}</p>
+ <div class="gs">${R.groups.map(g=>`<div class="g"><b>${esc(g.name)}</b><span>${g.n}語</span><span>月${Math.round(g.vol).toLocaleString()}回</span>${g.yoy!=null?`<span>前年比${(g.yoy>=0?'+':'')+Math.round(g.yoy)}%</span>`:''}</div>`).join('')}</div></section>
+ <section class="ev"><h3>根拠の言葉（${R.count}語）</h3><div class="main">${R.rows.length?table(R.head,R.rows,()=>false):'<p class="meta" style="padding:12px">根拠の言葉はありません。</p>'}</div>
+ <dl class="evmeta" style="margin-top:12px">${R.meta.map(([k,x])=>`<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}</dl></section>
+ <footer><a href="index.html" style="color:var(--acc)">← 調査ツールに戻る</a><br>関心の大きさは、Googleで調べられた回数（ListeningMind）をもとにした指標です。人数や売上ではありません。</footer>`;
+ bindDl(R,[['根拠の言葉',[R.head,...R.rows]],['この結果について',R.meta]])}
 function list(){app.innerHTML='<div class="k">調査結果</div><h1>結果の一覧</h1><div class="list">'+(D.results.length?D.results.map(r=>`<a href="#${r.id}"><b>${esc(r.name)}｜${esc(r.word)}</b><span>${r.date}｜${r.count.toLocaleString()}件</span></a>`).join(''):'<p>まだ結果はありません。</p>')+'</div>'}
 async function show(){
  const id=location.hash.slice(1);pick.value=D.results.some(r=>r.id===id)?id:'';
  if(!pick.value)return list();
  let R;try{R=await (await fetch('results/'+id+'.json')).json()}catch(e){app.innerHTML='<p>結果を読み込めませんでした。</p>';return}
  if(R.kind==='q')return showQ(R);
+ if(R.kind==='hyp')return showHyp(R,id);
  const ownCol=R.head.findIndex(h=>/自社・競合|自社の名前/.test(h));
  const own=r=>ownCol>=0&&(r[ownCol]==='自社'||r[ownCol]==='出る');
  app.innerHTML=`<div class="head"><div><div class="k">${esc(R.name)}</div><h1>${esc(R.word)}</h1><div class="meta">${esc(D.service)}｜取得日 ${R.date}｜${esc(R.meta.find(m=>m[0]==='データの取得')[1])}</div></div>

@@ -60,6 +60,17 @@ h2 .no{background:var(--acc);color:#fff;border-radius:7px;padding:0 9px;font-siz
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;max-width:min(560px,92vw);box-shadow:0 6px 24px #0003;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1;pointer-events:auto}
 .toast code{display:block;margin-top:6px;background:#0002;padding:6px 8px;border-radius:6px;font-size:13px;user-select:all;overflow-wrap:anywhere}
+h2 .no{flex:none}
+.hypbox{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.hypbox textarea{flex:1 1 320px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px;resize:vertical}
+.hb{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:48px;cursor:pointer}
+.hb:focus-visible,.hypbox textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hyplist{margin-top:12px;display:grid;gap:8px}
+.hyplist a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);text-decoration:none}
+.hyplist a:hover{border-color:var(--acc)}
+.vd{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.vd.ok{background:var(--acc-soft);color:var(--acc)}.vd.ng{background:var(--own-soft);color:var(--own)}.vd.na{background:var(--line);color:var(--sub)}
+.hyplist span.d{font-size:12px;color:var(--sub);white-space:nowrap}
 footer{margin-top:34px;font-size:12px;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -74,6 +85,10 @@ footer{margin-top:34px;font-size:12px;color:var(--sub)}
  <h2><span class="no">2</span>消費者理解</h2>
  <p class="lead">問いを押すと依頼の文がコピーされます。調べる語は、この案件のカテゴリ・自社・競合を使います。「答えの例」は、どんな形の答えが出るかの例です（実際の答えではありません）。答えた問いは「回答済み（答えと根拠を見る）」から開きます。</p>
  <div class="menu" id="menu"></div>
+ <h2><span class="no">3</span>仮説を確かめる</h2>
+ <p class="lead">確かめたい仮説を1文で書いて押すと、依頼の文がコピーされます。検索データで「裏付けあり／裏付けなし／判定できない」を、根拠の言葉と数字つきで返します。性別・年代・気持ち・人数など、検索データで分からないことは「判定できない」になります。</p>
+ <div class="hypbox"><textarea id="hyp" rows="2" placeholder="例：シニアのペット向けの関心は伸びている"></textarea><button class="hb" id="hypb">依頼の文をコピー</button></div>
+ <div class="hyplist" id="hyplist"></div>
  <footer>検索数・関連語・検索の流れ・AIOは ListeningMind のデータです。取得データは社外に共有しないでください。新しい案件は、チャットで「【LM調査】開始 LPのURL サービス名」と送ると作れます。</footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -110,6 +125,11 @@ drawTools();
 $('menu').innerHTML=D.menu.map(([g,qs])=>`<section class="grp"><h3>${esc(g)}</h3>${qs.map(q=>{const n='Q'+q.no;
  return `<div class="qrow ${q.na?'na':''}"><button class="q" data-copy="${esc(tag+n)}"><span class="n">${n}</span><span class="t">${esc(q.title)}</span><span class="h">${q.na?'このカテゴリでは対象外':'<b>答えの例：</b>'+esc(q.example)}</span></button>${q.answered?`<a class="ans" href="results.html#ans-${q.id}" target="_blank" rel="noopener">回答済み（答えと根拠を見る）→</a>`:''}</div>`}).join('')}</section>`).join('');
 
+
+const vcls=v=>/^裏付けあり/.test(v)?'ok':(/^判定できない/.test(v)?'na':'ng');
+const hs=D.results.filter(r=>r.kind==='hyp');
+$('hyplist').innerHTML=hs.length?hs.map(r=>`<a href="results.html#${r.id}" target="_blank" rel="noopener"><span class="vd ${vcls(r.verdict)}">${esc(r.verdict)}</span><b>${esc(r.word)}</b><span class="d">${r.date}</span></a>`).join(''):'<p class="lead">まだありません</p>';
+$('hypb').addEventListener('click',e=>{const t=$('hyp').value.trim();if(!t){e.stopPropagation();delete $('hypb').dataset.copy;toast('仮説を1文で書いてください。');return}$('hypb').dataset.copy=tag+'仮説 '+t.replace(/\s+/g,' ')});
 let tm;
 function toast(html){const t=$('toast');t.innerHTML=html;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const s=b.dataset.copy;
