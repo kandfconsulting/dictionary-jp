@@ -5,6 +5,7 @@ q1 <keyword_info> <カテゴリ語>            q2 <keyword_info> [最低検索�
 q3 <keyword_info> <自社表示名> <spec>      q4 <keyword_info(ads_metrics)> <intent_list> [除外語|...]
 q5 <ai_overview> <自社名|別名> <URLの先頭> <競合名|別名;...>
 q6 <keyword_info> [語|語...]  q7 <keyword_info(ads_metrics)>  q8/q9 <keyword_info(all)> [語数=30]
+q16 <keyword_info...>  q17 <intent_list> <keyword_info...>  q18 <表示名=語|語;...> <keyword_info...>
 q10/q13 <ai_overview>  q11 <keyword_info> [intent_list]  q12/q15 <keyword_info>  q14 <keyword_info> [...]
 補助: filter combos spec rivals store-words cache-words build-cache
 結果は Markdown（問い→答え3行→表→根拠）で標準出力に出す。"""
@@ -424,6 +425,87 @@ def q15(pk):
     for k,n,L in rows: print(f"| {k} | {f(n)} | {' ／ '.join(f'{x["keyword"]}（{f(_avg12(x))}）' for x in L[:3]) or '―'} |")
     foot("辞書に保存した自社ブランドの語のうち、購入後の行動を表す語。分け方は辞書の retention（なければ既定の語）。")
 
+# ---- 本（安原智樹『マーケティングの基本』）の考え方から足した問い（2026-11-21、4カテゴリで試算して採用）----
+RESEARCH=['おすすめ','比較','ランキング','口コミ','くちこみ','クチコミ','評判','違い','選び方','どこがいい','人気','デメリット','一覧','レビュー','評価','どっち','最強']
+def _n(s): return s.lower().replace(' ','').replace('　','')
+def _bnames(own_only=False):
+    out=set()
+    for k,b in DICT['brands'].items():
+        if own_only and not b.get('own'): continue
+        for x in [k]+b.get('names',[]):
+            if len(_n(x))>=2: out.add(_n(x))
+    if not own_only: out|={_n(m) for m in DICT.get('makers',[]) if len(_n(m))>=2}
+    return out
+def _needterms(skip=('購入場所','買う場所','請求')):
+    """悩み・目的（concerns_goals）と選ぶ条件（choice_conditions）の語。買う場所・手続きのグループは外す"""
+    out={}
+    for key in ('concerns_goals','choice_conditions'):
+        for g,ts in (DICT.get(key) or {}).items():
+            if any(s in g for s in skip): continue
+            for t in ts:
+                if len(_n(t))>=2 and not _n(t).isdigit(): out.setdefault(_n(t),(g,t))
+    return out
+def _anxterms(): return sorted({_n(t) for ts in DICT.get('anxiety',{}).values() for t in ts if len(_n(t))>=2})
+def _vol(*ps):
+    ex=[_n(e) for e in DICT.get('exclude',[])]
+    return [x for x in _dedupe(_recs(*ps)) if not any(e in _n(x['keyword']) for e in ex)]
+def q16(*ps):
+    """動因と誘因：悩み・条件から探す関心と、ブランドから探す関心のどちらが大きいか"""
+    bn=_bnames(); nt=list(_needterms()); at=_anxterms(); rs=_vol(*ps)
+    C={'ブランド・会社の名前から':[], '悩み・選ぶ条件から':[], '必要か・不安から':[], '比べて選ぶ（おすすめ・口コミなど）':[], 'カテゴリの名前だけ・その他':[]}
+    for x in rs:
+        w=_n(x['keyword'])
+        k=('ブランド・会社の名前から' if any(b in w for b in bn) else '悩み・選ぶ条件から' if any(t in w for t in nt) else
+           '必要か・不安から' if any(t in w for t in at) else '比べて選ぶ（おすすめ・口コミなど）' if any(t in w for t in RESEARCH) else 'カテゴリの名前だけ・その他')
+        C[k].append(x)
+    rows=[(k,sum(_avg12(x) for x in L),sorted(L,key=lambda x:-_avg12(x))) for k,L in C.items()]
+    tot=sum(r[1] for r in rows) or 1; v=dict((k,n) for k,n,_ in rows)
+    motive=v['悩み・選ぶ条件から']+v['必要か・不安から']; lure=v['ブランド・会社の名前から']
+    head("悩み・ニーズから探されるか、ブランドから探されるか")
+    print(f"- 悩み・選ぶ条件・不安から探す関心は全体の{motive/tot*100:.0f}％、ブランド・会社の名前から探す関心は{lure/tot*100:.0f}％。")
+    print(f"- {'悩み・ニーズから探す関心の方が大きい（ニーズはすでにある。商品を探している段階）' if motive>lure*1.2 else 'ブランドから探す関心の方が大きい（名前を知っている商品の中から選ぶ段階）' if lure>motive*1.2 else '両者はほぼ同じ大きさ'}。")
+    print(f"- カテゴリの名前だけ・その他は{v['カテゴリの名前だけ・その他']/tot*100:.0f}％、比べて選ぶ語は{v['比べて選ぶ（おすすめ・口コミなど）']/tot*100:.0f}％。\n")
+    print("| 探し方 | 月平均（直近12ヶ月） | 割合 | 主な語 |\n|---|---:|---:|---|")
+    for k,n,L in sorted(rows,key=lambda r:-r[1]): print(f"| {k} | {f(n)} | {n/tot*100:.0f}％ | {' ／ '.join(x['keyword'] for x in L[:3]) or '―'} |")
+    foot(f"保存した検索数と関連語の検索数の{len(rs)}語（言い換えは1つに、別ジャンルの語は除く）を、上の行から順に1つだけに分けた。ブランド名を含む語はブランドに数える。悩み・選ぶ条件の語は辞書の concerns_goals・choice_conditions（買う場所・手続きのグループは除く）、不安の語は anxiety。")
+def q17(pi,*ps):
+    """競合が少ないニーズの言葉：関心はあるのに、ブランド名と一緒に使われることが少ない悩み・条件の言葉"""
+    bn=_bnames(); nt=_needterms(); rs=_vol(*ps)
+    ex=[_n(e) for e in DICT.get('exclude',[])]
+    L=[_n(w) for w in load(pi) if not any(e in _n(w) for e in ex)]
+    rows=[]
+    for t,(g,raw) in nt.items():
+        vs=[x for x in rs if t in _n(x['keyword']) and not any(b in _n(x['keyword']) for b in bn)]
+        nv=sum(_avg12(x) for x in vs); lw=[w for w in L if t in w]
+        if nv<50 or len(lw)<3: continue
+        rows.append((raw,g,nv,len(lw),sum(1 for w in lw if any(b in w for b in bn))/len(lw),sorted(vs,key=lambda x:-_avg12(x))))
+    head("競合が少ない、ニーズの言葉はどれか")
+    if not rows: print("- 関心のある悩み・条件の言葉が足りない（関連語の一覧と検索数が少ないカテゴリ）。当てはまらない。"); return
+    low=sorted([r for r in rows if r[4]<=0.15],key=lambda r:-r[2]); hi=sorted([r for r in rows if r[4]>=0.3],key=lambda r:-r[2])
+    print(f"- 関心があって、ブランド名と一緒に使われることが少ない言葉は{'・'.join('「'+r[0]+'」' for r in low[:4]) or 'なし'}。")
+    print(f"- ブランド名と一緒に使われることが多い（競合が言葉を押さえている）のは{'・'.join('「'+r[0]+'」' for r in hi[:3]) or 'なし'}。")
+    print(f"- 悩み・条件の言葉{len(rows)}語のうち、ブランド名と一緒の割合が15％以下は{len(low)}語。\n")
+    print("| 言葉 | 分類 | ブランド名と一緒に使われない割合 | ブランド名なしの語の月平均 | 関連語の数 | 例 |\n|---|---|---:|---:|---:|---|")
+    for r in sorted(rows,key=lambda r:-r[2])[:15]: print(f"| {r[0]} | {r[1]} | {100-r[4]*100:.0f}％ | {f(r[2])} | {r[3]} | {' ／ '.join(x['keyword'] for x in r[5][:2])} |")
+    foot(f"悩み・選ぶ条件の語（辞書の concerns_goals・choice_conditions。買う場所・手続きは除く）ごとに、ブランド名を含まない語の検索数（{len(rs)}語から）と、関連語の一覧（{len(L)}語）の中でブランド名と一緒に使われている割合を数えた。月50回以上・関連語3語以上の言葉だけを表に出す。")
+def q18(spec,*ps):
+    """自社の言葉は探されているか：LPが打ち出している言葉の関心と、自社の名前との結びつき"""
+    on=_bnames(True); rs=_vol(*ps); rows=[]
+    for part in spec.split(';'):
+        name,ws=part.split('=') if '=' in part else (part,part); ws=[_n(w) for w in ws.split('|')]
+        L=[x for x in rs if any(w in _n(x['keyword']) for w in ws)]
+        own=[x for x in L if any(b in _n(x['keyword']) for b in on)]; cat=[x for x in L if x not in own]
+        rows.append((name,sum(_avg12(x) for x in cat),sum(_avg12(x) for x in own),sorted(cat,key=lambda x:-_avg12(x)),sorted(own,key=lambda x:-_avg12(x))))
+    rows.sort(key=lambda r:-(r[1]+r[2]))
+    head("自社が使っている言葉は、探されているか")
+    has=[r for r in rows if r[1]>0]; none=[r for r in rows if r[1]+r[2]==0]
+    weak=[r for r in has if r[2]<r[1]*0.1]
+    print(f"- LPの言葉のうち、カテゴリの中で関心が大きいのは{'・'.join('「'+r[0]+'」' for r in has[:4]) or 'なし'}。")
+    print(f"- そのうち、自社の名前と一緒にはほとんど探されていないのは{'・'.join('「'+r[0]+'」' for r in weak[:4]) or 'なし'}。")
+    print(f"- {'探されていない言葉は'+'・'.join('「'+r[0]+'」' for r in none) if none else 'すべての言葉に関心がある'}。\n")
+    print("| LPの言葉 | カテゴリと一緒（月平均） | 自社の名前と一緒（月平均） | 主な語 |\n|---|---:|---:|---|")
+    for n,c,o,L1,L2 in rows: print(f"| {n} | {f(c)} | {f(o)} | {' ／ '.join(x['keyword'] for x in (L1[:2]+L2[:1])) or '―'} |")
+    foot("LPから読み取った言葉を、カテゴリ語と自社の名前に組み合わせて keyword_info で取得し、保存した検索数と合わせて数えた（言い換えは1つに）。表にない言い方で探されている分は含まない。")
 def cache_words(intent_file=None):
     """月1回の更新で取り直す語：自社ブランドの関連語（自社商品に絞る）＋ブランド×不安の組み合わせ＋各ブランドの語＋起点語"""
     own=[b for b in DICT['brands'].values() if b.get('own')][0]
@@ -462,4 +544,4 @@ def rivals():
     print(';'.join('|'.join([k]+v['names']) for k,v in DICT['brands'].items() if not v.get('own')))
 
 if __name__=='__main__':
-    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1])}[a[0]]()
+    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q16':lambda:q16(*a[1:]),'q17':lambda:q17(a[1],*a[2:]),'q18':lambda:q18(a[1],*a[2:])}[a[0]]()
