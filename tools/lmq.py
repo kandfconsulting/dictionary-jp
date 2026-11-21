@@ -48,6 +48,7 @@ def q1(p,kw):
     print(f"- 直近月（{months[-1]}）は{f(t[-1])}回、前年同月は{f(t[-13])}回（{pct((t[-1]/t[-13]-1)*100 if t[-13] else None)}）。\n")
     print("| 月 | "+" | ".join(m[2:] for m in months[12:])+" |\n|"+"---|"*13)
     print("| 回数 | "+" | ".join(f(v) for v in last)+" |")
+    print("| 前の年（同じ月） | "+" | ".join(f(v) for v in t[:12])+" |")   # 昨年度の同じ月と並べて比べる
     foot(f"keyword_info（月次）・語「{x['keyword']}」・前年の12ヶ月: "+", ".join(f(v) for v in t[:12]))
 
 def q2(p,minv=100):

@@ -144,16 +144,20 @@ function scaleFixed(m){for(const st of [1,2,5,10,20,25,50,100]){if(m%st===0&&m/s
 function wrapChart(spec,svg){const box=el('div');if(spec&&spec.axis)box.append(el('div','axis',spec.axis));box.append(svg);if(spec&&spec.denom)box.append(el('div','legend',spec.denom));return box}
 function monthChart(t,spec){
  spec=spec||{};const months=t.header.slice(1),vals=t.rows[0].slice(1).map(num),W=CW,H=230,P={l:52,r:8,t:24,b:26};
- const raw=vals.slice(),isIdx=/平均/.test(t.rows[0][0]);if(spec.index){const m0=Math.max(...raw);vals.forEach((v,i)=>vals[i]=v/m0*100)}
+ const prevRow=t.rows.find(r=>/前の年/.test(r[0])),prev=prevRow?prevRow.slice(1).map(num):null;   // 前の年の同じ月があれば並べて描く
+ const raw=vals.slice(),rawp=prev?prev.slice():null,isIdx=/平均/.test(t.rows[0][0]);
+ if(spec.index){const m0=Math.max(...raw,...(rawp||[0]));vals.forEach((v,i)=>vals[i]=v/m0*100);if(prev)prev.forEach((v,i)=>prev[i]=v/m0*100)}
  const mx=Math.max(...vals),avg=vals.reduce((a,b)=>a+b,0)/vals.length;
- const sc=spec.index?scaleFixed(100):scale(mx),top=sc.top,ih=H-P.t-P.b,bw=(W-P.l-P.r)/vals.length,Y=v=>P.t+ih*(1-v/top);
+ const sc=spec.index?scaleFixed(100):scale(Math.max(mx,...(prev||[0]))),top=sc.top,ih=H-P.t-P.b,bw=(W-P.l-P.r)/vals.length,Y=v=>P.t+ih*(1-v/top);
  const s=svgEl('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'月ごとの推移'});
  for(let v=0;v<=top+1e-9;v+=sc.step){const y=Y(v);s.append(svgEl('line',{x1:P.l,x2:W-P.r,y1:y,y2:y,stroke:'#eceff3'}));const tx=svgEl('text',{x:P.l-6,y:y+4,'text-anchor':'end',class:'val'});tx.textContent=fmt(v);s.append(tx)}
- vals.forEach((v,i)=>{const x=P.l+i*bw+bw*.15,y=Y(v);
-  const r=svgEl('rect',{x,y,width:bw*.7,height:Y(0)-y,rx:3,fill:v===mx?'var(--acc)':'var(--bar)'});const ti=svgEl('title');ti.textContent=months[i]+'：'+fmt(raw[i])+(spec.unit||'');r.append(ti);s.append(r);
-  const m=svgEl('text',{x:x+bw*.35,y:H-8,'text-anchor':'middle',class:'val'});m.textContent=parseInt(months[i].slice(3))+'月';s.append(m);
+ vals.forEach((v,i)=>{const x0=P.l+i*bw;
+  if(prev){const yp=Y(prev[i]);const rp=svgEl('rect',{x:x0+bw*.1,y:yp,width:bw*.38,height:Y(0)-yp,rx:2,fill:'#d5dbe3'});const tp=svgEl('title');tp.textContent='前の年 '+months[i]+'：'+fmt(rawp[i])+(spec.unit||'');rp.append(tp);s.append(rp)}
+  const x=prev?x0+bw*.5:x0+bw*.15,w=prev?bw*.4:bw*.7,y=Y(v);
+  const r=svgEl('rect',{x,y,width:w,height:Y(0)-y,rx:3,fill:(!prev&&v===mx)?'var(--acc)':(prev?'var(--acc)':'var(--bar)')});const ti=svgEl('title');ti.textContent=months[i]+'：'+fmt(raw[i])+(spec.unit||'');r.append(ti);s.append(r);
+  const m=svgEl('text',{x:x0+bw*.5,y:H-8,'text-anchor':'middle',class:'val'});m.textContent=parseInt(months[i].slice(3))+'月';s.append(m);
   });
- const ay=Y(isIdx?100:avg);s.append(svgEl('line',{x1:P.l,x2:W-P.r,y1:ay,y2:ay,stroke:'#7d8796','stroke-dasharray':'4 3'}));
+ if(!prev){const ay=Y(isIdx?100:avg);s.append(svgEl('line',{x1:P.l,x2:W-P.r,y1:ay,y2:ay,stroke:'#7d8796','stroke-dasharray':'4 3'}))}
  return wrapChart(spec,s)}
 function barChart(t,spec){
  spec=spec||{};const hd=t.header;let vi=-1,ci=-1,ti=-1;
