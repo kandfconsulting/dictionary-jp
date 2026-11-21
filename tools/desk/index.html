@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__｜LM調査</title>
+<style>
+/* VOICE: 作業机のように静かで、迷わない道具
+   IDEA: 調査の依頼票。上に案件の定義、下に「何を調べるか」の札が並ぶ
+   PICTURE: 押すとコピーされる依頼の札と、その下に積み上がる結果のリンク
+   COLOUR and TYPE: 既存の関心レポートと同じ緑（--acc）と自社のオレンジ。Hiragino／Noto Sans JP
+   LAYOUT: 定義の帯 → 1 基本機能（3枚の札）→ 2 問いのメニュー（①②の2列） */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#14181d);--card:light-dark(#fff,#1d232a);--ink:light-dark(#1d2433,#e8ebf0);--sub:light-dark(#5b6474,#a3acb9);--line:light-dark(#e3e6ec,#2f3742);--acc:light-dark(#0f7b6c,#4cc3b0);--acc-soft:light-dark(#e3f2ef,#1d3a36);--own:light-dark(#c75f17,#f0995a);--own-soft:light-dark(#fdeee3,#3a2a1e);--band:light-dark(#0f3d38,#0c2b28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+.def{background:var(--band);color:#eef6f4;padding:26px max(5vw,16px) 22px}
+.def .in,.wrap{max-width:1120px;margin:0 auto}
+.def h1{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:2px 0 14px;text-wrap:balance}
+.def .k{font-size:13px;color:#a9d6cf}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 22px;margin:0}
+.dl div{border-top:1px solid #2c6159;padding-top:8px}
+.dl dt{font-size:12px;color:#a9d6cf}.dl dd{margin:2px 0 0;font-size:14px;overflow-wrap:anywhere}
+.dl a{color:#eef6f4}
+.wrap{padding:24px max(4vw,16px) 70px}
+h2{font-size:20px;margin:30px 0 4px;display:flex;gap:10px;align-items:baseline}
+h2 .no{background:var(--acc);color:#fff;border-radius:7px;padding:0 9px;font-size:15px}
+.lead{color:var(--sub);margin:0 0 14px;font-size:14px}
+.words{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
+.words span.l{font-size:13px;color:var(--sub);margin-right:4px}
+.wb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.wb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.wb.own{border-color:var(--own)}.wb.own.on{background:var(--own);border-color:var(--own)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.run{all:unset;cursor:pointer;font-size:18px;font-weight:700;color:var(--acc);display:flex;align-items:center;gap:8px;min-height:44px;border-radius:8px}
+.run:focus-visible,.q:focus-visible,.wb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.run::after{content:"コピー";font-size:11px;font-weight:600;border:1px solid var(--acc);border-radius:6px;padding:1px 7px}
+.tool p{margin:0;font-size:13.5px;color:var(--sub)}
+.cost{font-size:12px;color:var(--sub)}
+.res{border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.res h4{margin:0 0 4px;font-size:12px;color:var(--sub);font-weight:600}
+.res a{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.res a:hover b{text-decoration:underline}
+.res a span{color:var(--sub);font-size:12px;white-space:nowrap}
+.res .none{font-size:13px;color:var(--sub)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin:0 0 6px;font-size:15px}
+.q{all:unset;cursor:pointer;display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 8px;padding:9px 6px;border-bottom:1px solid var(--line);border-radius:6px;width:100%;box-sizing:border-box}
+.q:hover{background:var(--acc-soft)}
+.q .n{font-weight:700;color:var(--acc);font-size:13px;padding-top:1px}
+.q .t{font-size:14px;font-weight:600}
+.q .h{grid-column:2;font-size:13px;color:var(--sub)}
+.q .h b{color:var(--sub);font-weight:600}
+.qrow{border-bottom:1px solid var(--line)}.qrow .q{border-bottom:0}
+.ans{display:inline-block;margin:0 0 8px 56px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none;padding:4px 0}.ans:hover{text-decoration:underline}
+.qrow.na{opacity:.55}
+.rep{grid-column:1/-1;margin-top:2px;font-size:13px}.rep a{color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;max-width:min(560px,92vw);box-shadow:0 6px 24px #0003;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1;pointer-events:auto}
+.toast code{display:block;margin-top:6px;background:#0002;padding:6px 8px;border-radius:6px;font-size:13px;user-select:all;overflow-wrap:anywhere}
+footer{margin-top:34px;font-size:12px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="def"><div class="in" id="def"></div></header>
+<main class="wrap">
+ <h2><span class="no">1</span>ListeningMindで調べる</h2>
+ <p class="lead">調べる語を選んで、調べたいことの名前を押すと、依頼の文がコピーされます。チャットに貼って送ると調べます（語は貼ったあとで書き換えられます）。結果は下に積み上がり、押すと別のタブで開きます。</p>
+ <div class="words" id="words"></div>
+ <div class="tools" id="tools"></div>
+ <h2><span class="no">2</span>問いのメニュー</h2>
+ <p class="lead">問いを押すと依頼の文がコピーされます。調べる語は、この案件のカテゴリ・自社・競合を使います。「答えの例」は、どんな形の答えが出るかの例です（実際の答えではありません）。答えた問いは「回答済み（答えと根拠を見る）」から開きます。</p>
+ <div class="menu" id="menu"></div>
+ <footer>検索数・関連語・検索の流れ・AIOは ListeningMind のデータです。取得データは社外に共有しないでください。新しい案件は、チャットで「【LM調査】開始 LPのURL サービス名」と送ると作れます。</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="desk" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('desk').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tag=`【LM調査:${D.proj}】`;
+let word=D.seed;
+
+$('def').innerHTML=`<div class="k">LM調査｜調べる商材の定義</div><h1>${esc(D.service)}</h1><dl class="dl">
+<div><dt>LP</dt><dd>${/^https?:/.test(D.lp)?`<a href="${esc(D.lp)}">${esc(D.lp.replace(/^https?:\/\//,''))}</a>`:esc(D.lp)}</dd></div>
+<div><dt>カテゴリ</dt><dd>${esc(D.category)}（起点の語：${esc(D.seed)}）</dd></div>
+<div><dt>自社</dt><dd>${esc(D.own)}</dd></div>
+<div><dt>競合（${D.rivals.length}社）</dt><dd>${D.rivals.map(esc).join('、')}</dd></div>
+<div><dt>カテゴリ辞書</dt><dd>${esc(D.dict_status||'案')}${D.data_date?`｜検索数 ${esc(D.data_date)} 時点`:''}</dd></div></dl>`;
+
+const W=[['カテゴリ',D.seed,''],['自社',D.own,'own'],...D.rivals.map(r=>['競合',r,''])];
+$('words').innerHTML='<span class="l">調べる語：</span>'+W.map(([k,w,c],i)=>`<button class="wb ${c} ${i?'':'on'}" data-w="${esc(w)}" title="${k}">${esc(w)}</button>`).join('');
+$('words').addEventListener('click',e=>{const b=e.target.closest('.wb');if(!b)return;word=b.dataset.w;document.querySelectorAll('.wb').forEach(x=>x.classList.toggle('on',x===b));drawTools()});
+
+const TOOLS=[['cooccur','共起語を調べる',w=>`「${w}」と一緒に検索されるキーワード（「${w}」を含む検索のすべて）を、検索数の多い順に出します。`],
+ ['path','検索の流れを調べる',w=>`「${w}」の前と後に、どんな言葉が続けて検索されているかを出します。`],
+ ['aio','AIOを調べる',w=>`「${w}」に関わる語で、GoogleのAIの答えに何が書かれ、どのサイトが引用されているかを出します。`]];
+function drawTools(){
+ $('tools').innerHTML=TOOLS.map(([k,t,d])=>{const rs=D.results.filter(r=>r.kind===k);
+  return `<article class="tool"><button class="run" data-copy="${esc(tag+D.kinds[k].name+' '+word)}">${t}</button><p>${esc(d(word))}</p>
+  <div class="cost">ListeningMindの使用：${D.kinds[k].lm}回（${esc(D.kinds[k].calls)}）</div>
+  <div class="res"><h4>調査結果</h4>${rs.length?rs.map(r=>`<a href="results.html#${r.id}" target="_blank" rel="noopener"><b>${esc(r.word)}</b><span>${r.date}｜${r.count.toLocaleString()}件</span></a>`).join(''):'<div class="none">まだありません</div>'}</div></article>`}).join('')}
+drawTools();
+
+$('menu').innerHTML=D.menu.map(([g,qs])=>`<section class="grp"><h3>${esc(g)}</h3>${qs.map(q=>{const n='Q'+q.no;
+ return `<div class="qrow ${q.na?'na':''}"><button class="q" data-copy="${esc(tag+n)}"><span class="n">${n}</span><span class="t">${esc(q.title)}</span><span class="h">${q.na?'このカテゴリでは対象外':'<b>答えの例：</b>'+esc(q.example)}</span></button>${q.answered?`<a class="ans" href="results.html#ans-${q.id}" target="_blank" rel="noopener">回答済み（答えと根拠を見る）→</a>`:''}</div>`}).join('')}</section>`).join('');
+
+let tm;
+function toast(html){const t=$('toast');t.innerHTML=html;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const s=b.dataset.copy;
+ try{await navigator.clipboard.writeText(s);toast('コピーしました。チャットに貼って送ってください。<code>'+esc(s)+'</code>')}
+ catch(_){toast('コピーできなかったので、下の文を選んでコピーしてください。<code>'+esc(s)+'</code>')}});
+}
+</script>
+</body>
+</html>

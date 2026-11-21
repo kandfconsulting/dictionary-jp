@@ -11,6 +11,12 @@
    "name": "Q4 辞書に当てはまらなかった語",
    "value": "1語",
    "memo": "ps ペット 保険 マイ ページ"
+  },
+  {
+   "date": "2026-11-21",
+   "name": "q7_store_words",
+   "value": "128",
+   "memo": "買う場所の語（keyword_info 1回）"
   }
  ]
 }

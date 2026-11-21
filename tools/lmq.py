@@ -203,11 +203,12 @@ def q7(pk):
         m=x.get('ads_metrics',{}); key=(m.get('volume_avg'),m.get('volume_total'),m.get('cpc'))
         if key in seen: continue
         seen.add(key); v[x['keyword']]=m.get('volume_avg',0)
-    ex=DICT['exclude'] if DICT else []
-    hit={k:[] for k in STORE}
+    ex=(DICT['exclude']+DICT.get('q7_exclude',[])) if DICT else []
+    ST=(DICT.get('stores') if DICT else None) or STORE   # カテゴリごとの買う場所（例：保険の代理店・保険ショップ）は辞書の stores で置き換える
+    hit={k:[] for k in ST}
     for w,n in v.items():
         if any(e in w.lower() for e in ex) or '容器' in w: continue   # 詰め替え容器など、商品の買い場所でない語は除く
-        for k,ts in STORE.items():
+        for k,ts in ST.items():
             if any(t in w.lower() for t in ts): hit[k].append((w,n)); break
     rows=sorted([(k,sum(n for _,n in L),sorted(L,key=lambda t:-t[1])) for k,L in hit.items() if L],key=lambda r:-r[1]); tot=sum(r[1] for r in rows) or 1
     head("どこで買おうとしているか")
