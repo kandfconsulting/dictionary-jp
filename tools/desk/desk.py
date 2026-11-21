@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""LM調査デスク（調査ツールのページ）。リポジトリの直下で使う。
+
+  python3 tools/desk/desk.py add <案件> <種類> <語> <取得データ.json> [<検索数.json>]
+      LMから取ったデータを data/ に保存し、案件の結果一覧（projects/<案件>/desk.json）に足す。結果のidを出す。
+      種類：cooccur（共起語：intent_finder＋keyword_info）／path（検索の流れ：path_finder）／aio（AIO：ai_overview）
+  python3 tools/desk/desk.py build <案件>
+      work/<案件>/desk/ に index.html（調査ツール）・results.html（結果を見るページ）・results/<id>.json を作る（Excelはページの中で作る）。
+  python3 tools/desk/desk.py words <案件>
+      調べる語の候補（カテゴリ・自社・競合）を出す。
+
+取得データは categories/<カテゴリ>/data/ に置く（リポジトリの外に出さない）。ページは利用者だけが見る非公開のアーティファクトに載せる。
+"""
+import json, sys, os, re, hashlib, datetime, collections
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import dictionary
+R = dictionary.R
+HERE = os.path.dirname(os.path.abspath(__file__))
+TODAY = datetime.date.today().isoformat()
+KINDS = {
+    'cooccur': {'name': '共起語', 'calls': 'intent_finder（関連語の上限まで）＋keyword_info（上位300語の検索数）', 'lm': 2},
+    'path': {'name': '検索の流れ', 'calls': 'path_finder（経路の上限1,000本）', 'lm': 1},
+    'aio': {'name': 'AIO', 'calls': 'ai_overview（関連語のうち検索数の多い50語）', 'lm': 1},
+}
+TITLES = {"q1": "関心は伸びているか、縮んでいるか", "q11": "この市場にどれくらい関心があるか", "q2": "前の年より伸びている話題は何か",
+          "q6": "月ごとに、関心はどう変わるか", "q4": "自社の名前と一緒に、何が気にされているか（検討の段階）", "q14": "〇〇と一緒に調べられる言葉",
+          "q7": "買う場所への関心", "q15": "自社の名前と一緒の、利用中の手続き・解約への関心", "q3": "競合と比べて、どれくらい注目されているか",
+          "q12": "自社はどんなことと一緒に関心を持たれているか（手続きを含む全体）", "q5": "GoogleのAIの答えに、自社は出てくるか",
+          "q10": "AIは何を根拠に答えているか", "q13": "AIは自社と競合をどう紹介しているか"}
+# 問いのメニュー（①消費者は何に困り、何を求めているか ②自社・競合はどう認識されているか）
+MENU = [
+    ['① 消費者は何に困り、何を求めているか', ['q11', 'q1', 'q2', 'q6', 'q14', 'q4', 'q7']],
+    ['② 自社・競合はどう認識されているか', ['q3', 'q12', 'q15', 'q5', 'q13', 'q10']],
+]
+
+
+def P(proj): return f'{R}/projects/{proj}'
+def jl(p, d=None): return json.load(open(p)) if os.path.exists(p) else d
+def js(p, x): json.dump(x, open(p, 'w'), ensure_ascii=False, indent=1)
+def n(s): return re.sub(r'[\s　]', '', str(s)).lower()
+
+
+def ctx(proj):
+    brand = json.load(open(P(proj) + '/brand.json')); cfg = jl(P(proj) + '/config.json', {})
+    d = json.load(open(f'{R}/categories/{brand["category"]}/dict.json'))
+    own = brand['own_brand']
+    names = {}
+    for k, b in d.get('brands', {}).items():
+        names[k] = sorted({k} | set(b.get('names', [])), key=len, reverse=True)
+    names.setdefault(own, [own])
+    names[own] = sorted(set(names[own]) | set(brand.get('own_products', {}).get('include', [])) | {own}, key=len, reverse=True)
+    rivals = [k for k in d.get('brands', {}) if k != own]
+    return dict(brand=brand, cfg=cfg, dict=d, own=own, rivals=rivals, names=names,
+                category=d.get('category', ''), seed=(d.get('seeds') or [d.get('category', '')])[0])
+
+
+def brand_of(word, C):
+    w = n(word); hit = []
+    for k, ns in C['names'].items():
+        for x in ns:
+            x = n(x)
+            if len(x) >= 2 and x in w:
+                hit.append(k); break
+    return hit
+
+
+def add(proj, kind, word, raw_path, extra_path=None):
+    C = ctx(proj); cat = C['brand']['category']
+    rid = 'r-' + TODAY.replace('-', '') + '-' + kind + '-' + hashlib.sha1((kind + word + str(datetime.datetime.now())).encode()).hexdigest()[:5]
+    rec = {'kind': kind, 'word': word, 'fetched': TODAY, 'calls': KINDS[kind]['calls'], 'raw': json.load(open(raw_path))}
+    if extra_path: rec['volumes'] = json.load(open(extra_path))
+    fn = f'desk_{rid[2:]}_{TODAY[:7]}.json'
+    js(f'{R}/categories/{cat}/data/{fn}', rec)
+    dk = jl(P(proj) + '/desk.json', {'results': []})
+    dk['results'].insert(0, {'id': rid, 'kind': kind, 'word': word, 'date': TODAY, 'data': f'categories/{cat}/data/{fn}'})
+    js(P(proj) + '/desk.json', dk)
+    print(rid)
+
+
+def vol_map(C, rec):
+    m = {}
+    caches = sorted(f for f in os.listdir(f'{R}/categories/{C["brand"]["category"]}/data') if f.startswith('cache_'))
+    if caches:
+        for r in json.load(open(f'{R}/categories/{C["brand"]["category"]}/data/{caches[-1]}')).get('records', []):
+            m[r['keyword']] = r.get('ads_metrics', {})
+    for r in rec.get('volumes') or []:
+        m[r['keyword']] = r.get('ads_metrics', {})
+    return m
+
+
+def t_cooccur(C, rec):
+    vm = vol_map(C, rec); rows = []
+    for i, w in enumerate(rec['raw'], 1):
+        a = vm.get(w, {}); b = brand_of(w, C)
+        rows.append([i, w, a.get('volume_avg', ''), a.get('volume_total', ''),
+                     '' if a.get('volume_trend') is None else round(a['volume_trend'] * 100), a.get('cpc', ''), a.get('competition_index', ''),
+                     '、'.join(b), '自社' if C['own'] in b else ('競合' if b else '')])
+    head = ['順位', 'キーワード', '月間検索数（直近3ヶ月平均）', '年間検索数', '3ヶ月前比（%）', 'CPC（USD）', '広告の競合度', 'ブランド', '自社・競合']
+    nv = sum(1 for r in rows if r[2] != '')
+    cnt = collections.Counter(b for r in rows for b in r[7].split('、') if b)
+    summ = [f'「{rec["word"]}」を含む関連語 {len(rows):,}語（検索数の多い順）。', f'検索数を付けたのは上位 {nv}語。それより下は順位だけ。']
+    if cnt: summ.append('ブランドを含む語が多い順：' + '、'.join(f'{k}（{v}語）' for k, v in cnt.most_common(6)))
+    side = {'title': 'ブランドを含む語の数', 'head': ['ブランド', '語の数', '自社・競合'],
+            'rows': [[k, v, '自社' if k == C['own'] else '競合'] for k, v in cnt.most_common()]}
+    return head, rows, summ, [side]
+
+
+def t_path(C, rec):
+    w = n(rec['word']); before = collections.Counter(); after = collections.Counter(); rows = []
+    mx = max((len(p) for p in rec['raw']), default=0)
+    for i, p in enumerate(rec['raw'], 1):
+        idx = next((j for j, x in enumerate(p) if n(x) == w), None)
+        if idx is not None:
+            if idx > 0: before[p[idx - 1]] += 1
+            if idx + 1 < len(p): after[p[idx + 1]] += 1
+        rows.append([i] + p + [''] * (mx - len(p)) + [len(p)])
+    head = ['番号'] + [f'{k + 1}つ目' for k in range(mx)] + ['語の数']
+    starts = sum(1 for p in rec['raw'] if p and n(p[0]) == w)
+    summ = [f'「{rec["word"]}」を通る検索の流れ {len(rows):,}本。', f'「{rec["word"]}」から始まる流れは {starts:,}本、前に別の語がある流れは {len(rows) - starts:,}本。']
+    def tb(t, c): return {'title': t, 'head': ['キーワード', '本数', 'ブランド'], 'rows': [[k, v, '、'.join(brand_of(k, C))] for k, v in c.most_common(30)]}
+    return head, rows, summ, [tb(f'「{rec["word"]}」の直前に調べられた語', before), tb(f'「{rec["word"]}」の直後に調べられた語', after)]
+
+
+def aio_text(item):
+    out = []
+    for b in item.get('data', {}).get('text_blocks', []):
+        if b.get('snippet'): out.append(b['snippet'])
+        for li in b.get('list', []) or []:
+            if li.get('snippet'): out.append('・' + li['snippet'])
+    return '\n'.join(out)
+
+
+def t_aio(C, rec):
+    raw = rec['raw']; raw = raw.get('data', raw) if isinstance(raw, dict) else raw
+    rows = []; dom = collections.Counter(); men = collections.Counter(); own_dom = C['brand'].get('url', '')
+    for i, it in enumerate(raw, 1):
+        txt = aio_text(it); b = brand_of(txt, C)
+        for x in b: men[x] += 1
+        ds = []
+        for r in it.get('data', {}).get('references', []) or []:
+            m = re.match(r'https?://([^/]+)', r.get('url', '') or '')
+            if m:
+                d = m.group(1).replace('www.', '')
+                if d not in ds: ds.append(d)
+        for d in ds: dom[d] += 1
+        rows.append([i, it.get('keyword', ''), it.get('volume', ''), (it.get('collected_at') or '')[:10],
+                     '出る' if C['own'] in b else '出ない', '、'.join(x for x in b if x != C['own']), '、'.join(ds[:8]),
+                     '引用あり' if own_dom and any(own_dom.split('/')[0] in d for d in ds) else '', txt])
+    head = ['番号', 'キーワード', '月間検索数', 'AIOの取得日', '自社の名前', '名前が出た競合', '引用元のサイト', '自社サイトの引用', 'AIOの本文']
+    no = sum(1 for r in rows if r[4] == '出る')
+    summ = [f'AIOが出た語 {len(rows)}語。', f'自社（{C["own"]}）の名前が出たのは {no}語。']
+    if men: summ.append('名前が出た回数の多い順：' + '、'.join(f'{k}（{v}）' for k, v in men.most_common(6)))
+    side = [{'title': '名前が出た語の数', 'head': ['ブランド', '語の数', '自社・競合'], 'rows': [[k, v, '自社' if k == C['own'] else '競合'] for k, v in men.most_common()]},
+            {'title': '引用の多いサイト', 'head': ['サイト', '語の数', ''], 'rows': [[k, v, '自社' if own_dom and own_dom.split('/')[0] in k else ''] for k, v in dom.most_common(30)]}]
+    return head, rows, summ, side
+
+
+
+def build(proj):
+    C = ctx(proj); W = f'{R}/work/{proj}/desk'; os.makedirs(W + '/results', exist_ok=True)
+    dk = jl(P(proj) + '/desk.json', {'results': []}); lst = []
+    for r in dk['results']:
+        rec = json.load(open(f'{R}/{r["data"]}'))
+        head, rows, summ, sides = {'cooccur': t_cooccur, 'path': t_path, 'aio': t_aio}[r['kind']](C, rec)
+        meta = [['調べたこと', KINDS[r['kind']]['name']], ['調べた語', r['word']], ['案件', C['cfg'].get('service', proj)],
+                ['取得日', r['date']], ['データの取得', 'ListeningMind ' + rec['calls']],
+                ['出典', '検索数・関連語・検索の流れ・AIOは ListeningMind のデータ。社外への共有・再配布はしない。']]
+        out = dict(r, name=KINDS[r['kind']]['name'], head=head, rows=rows, summary=summ, sides=sides, meta=meta, count=len(rows))
+        js(f'{W}/results/{r["id"]}.json', out)
+        lst.append({k: out[k] for k in ('id', 'kind', 'name', 'word', 'date', 'count')})
+    js(f'{W}/results/index.json', lst)
+    cfg = C['cfg']; answered = {q['id']: q.get('headline', '') for q in cfg.get('questions', [])}
+    titles = dict(TITLES, **{q['id']: q['title'] for q in cfg.get('questions', []) if q.get('title')})
+    core = C['dict'].get('page', {}).get('q14', {}).get('core') or C['category'].replace('サプリ', '')
+    menu = [[g, [{'id': q, 'title': titles[q].replace('〇〇', core), 'headline': answered.get(q, ''), 'na': q in cfg.get('na', [])} for q in ids]] for g, ids in MENU]
+    rep = cfg.get('artifact', {}).get('url', '')
+    data = {'proj': proj, 'service': cfg.get('service', C['own']), 'lp': cfg.get('lp', ''), 'category': C['category'],
+            'own': C['own'], 'rivals': C['rivals'], 'seed': C['seed'], 'dict_status': cfg.get('dict_status', ''),
+            'report': rep, 'kinds': KINDS, 'results': lst, 'menu': menu,
+            'data_date': (C['dict'].get('cache') or {}).get('fetched', '')}
+    s = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    for f in ('index.html', 'results.html'):
+        t = open(f'{HERE}/{f}').read().replace('__DATA__', s).replace('__TITLE__', data['service'])
+        open(f'{W}/{f}', 'w').write(t)
+    print(W, len(lst), '件の結果')
+
+
+def words(proj):
+    C = ctx(proj)
+    print('カテゴリ:', C['seed']); print('自社:', C['own']); print('競合:', '、'.join(C['rivals']))
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a: sys.exit(__doc__)
+    if a[0] == 'add': add(a[1], a[2], a[3], a[4], a[5] if len(a) > 5 else None)
+    elif a[0] == 'build': build(a[1])
+    elif a[0] == 'words': words(a[1])
+    else: sys.exit(__doc__)

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__｜調査結果</title>
+<style>
+/* VOICE: 調べた結果をそのまま確かめる台帳
+   IDEA: 結果ごとの帳票。上に何を調べたか、まとめ、下に全件の表
+   PICTURE: まとめの表と、絞り込める全件の表
+   COLOUR and TYPE: 調査ツールと同じ緑と自社のオレンジ
+   LAYOUT: 結果の切り替え → 見出しとExcel → まとめ → 全件 */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#14181d);--card:light-dark(#fff,#1d232a);--ink:light-dark(#1d2433,#e8ebf0);--sub:light-dark(#5b6474,#a3acb9);--line:light-dark(#e3e6ec,#2f3742);--acc:light-dark(#0f7b6c,#4cc3b0);--acc-soft:light-dark(#e3f2ef,#1d3a36);--own:light-dark(#c75f17,#f0995a);--own-soft:light-dark(#fdeee3,#3a2a1e);--band:light-dark(#0f3d38,#0c2b28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--band);color:#eef6f4;padding:14px max(4vw,16px)}
+.top .in,.wrap{max-width:1180px;margin:0 auto}
+.top .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.top b{font-size:15px}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid #2c6159;background:#0b2f2b;color:#eef6f4;max-width:100%;min-height:42px}
+.wrap{padding:22px max(4vw,16px) 70px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.k{font-size:13px;color:var(--acc);font-weight:700}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:2px 0 4px;text-wrap:balance}
+.meta{font-size:13px;color:var(--sub)}
+.dlb{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+.dlb:disabled{opacity:.5;cursor:default}
+.dlb:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{font-size:12.5px;color:var(--sub);margin-top:4px;text-align:right}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px 0}
+.sum ul{margin:0;padding-left:1.1em}.sum li{margin:3px 0}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.box h3{font-size:14px;margin:0 0 6px}
+.box .scroll{max-height:360px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:light-dark(#eef1f4,#252c34);color:var(--sub);font-weight:600;z-index:1}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.own td{background:var(--own-soft)}
+td.long{min-width:320px;white-space:pre-wrap}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 10px}
+.bar input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);min-width:min(320px,100%);min-height:42px}
+.bar span{font-size:13px;color:var(--sub)}
+.main{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:75vh}
+.more{margin:10px 0;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 14px;min-height:42px;cursor:pointer}
+.list a{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.list a span{color:var(--sub);font-size:13px;white-space:nowrap}
+footer{margin-top:28px;font-size:12px;color:var(--sub)}
+@media(max-width:600px){table{font-size:12.5px}td.long{min-width:240px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><b>__TITLE__｜調査結果</b><select id="pick" aria-label="結果を選ぶ"></select></div></div>
+<main class="wrap" id="app"><p>読み込んでいます…</p></main>
+<script id="desk" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('desk').textContent);
+const app=document.getElementById('app'),pick=document.getElementById('pick');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isNum=v=>typeof v==='number';
+const fmt=v=>isNum(v)?(Number.isInteger(v)?v.toLocaleString('ja-JP'):String(v)):esc(v);
+let dl=null;try{window.claude&&claude.use('downloads').then(x=>{dl=x;const b=document.getElementById('dlb');if(b&&!x){b.disabled=true;setMsg('この画面ではダウンロードできません。claude.aiでページを開いてください。')}})}catch(_){}
+let XP=null;function loadX(){return XP||(XP=new Promise((ok,ng)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=ng;document.head.append(sc)}))}
+function setMsg(t){const m=document.getElementById('msg');if(m)m.textContent=t}
+pick.innerHTML='<option value="">結果の一覧</option>'+D.results.map(r=>`<option value="${r.id}">${esc(r.name)}｜${esc(r.word)}（${r.date}）</option>`).join('');
+pick.onchange=()=>{location.hash=pick.value?'#'+pick.value:'';if(!pick.value)show()};
+function table(head,rows,own){return `<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${own(r)?'own':''}">${r.map((c,i)=>`<td class="${isNum(c)?'num':(head[i]==='AIOの本文'?'long':'')}">${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function list(){app.innerHTML='<div class="k">調査結果</div><h1>結果の一覧</h1><div class="list">'+(D.results.length?D.results.map(r=>`<a href="#${r.id}"><b>${esc(r.name)}｜${esc(r.word)}</b><span>${r.date}｜${r.count.toLocaleString()}件</span></a>`).join(''):'<p>まだ結果はありません。</p>')+'</div>'}
+async function show(){
+ const id=location.hash.slice(1);pick.value=D.results.some(r=>r.id===id)?id:'';
+ if(!pick.value)return list();
+ let R;try{R=await (await fetch('results/'+id+'.json')).json()}catch(e){app.innerHTML='<p>結果を読み込めませんでした。</p>';return}
+ const ownCol=R.head.findIndex(h=>/自社・競合|自社の名前/.test(h));
+ const own=r=>ownCol>=0&&(r[ownCol]==='自社'||r[ownCol]==='出る');
+ app.innerHTML=`<div class="head"><div><div class="k">${esc(R.name)}</div><h1>${esc(R.word)}</h1><div class="meta">${esc(D.service)}｜取得日 ${R.date}｜${esc(R.meta.find(m=>m[0]==='データの取得')[1])}</div></div>
+ <div><button class="dlb" id="dlb">Excelでダウンロード</button><div class="msg" id="msg"></div></div></div>
+ <section class="sum"><ul>${R.summary.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>
+ <div class="sides">${R.sides.map(s=>`<div class="box"><h3>${esc(s.title)}</h3><div class="scroll">${s.rows.length?table(s.head,s.rows,r=>r[2]==='自社'):'<p class="meta">該当なし</p>'}</div></div>`).join('')}</div>
+ <h3>全件（${R.count.toLocaleString()}件）</h3>
+ <div class="bar"><input id="q" type="search" placeholder="キーワードで絞り込む" aria-label="キーワードで絞り込む"><span id="cnt"></span></div>
+ <div class="main" id="main"></div><button class="more" id="more" hidden>さらに表示</button>
+ <footer>検索数・関連語・検索の流れ・AIOは ListeningMind のデータです。取得データは社外に共有しないでください。</footer>`;
+ let lim=300;const q=document.getElementById('q'),main=document.getElementById('main'),more=document.getElementById('more'),cnt=document.getElementById('cnt');
+ const draw=()=>{const t=q.value.trim().toLowerCase();const rs=t?R.rows.filter(r=>r.some(c=>String(c).toLowerCase().includes(t))):R.rows;
+  main.innerHTML=table(R.head,rs.slice(0,lim),own);cnt.textContent=(t?rs.length.toLocaleString()+'件が一致｜':'')+'表示 '+Math.min(lim,rs.length).toLocaleString()+'件';more.hidden=rs.length<=lim};
+ q.oninput=()=>{lim=300;draw()};more.onclick=()=>{lim+=500;draw()};draw();
+ const b=document.getElementById('dlb');if(dl===null&&!window.claude){b.disabled=true;setMsg('この画面ではダウンロードできません。')}
+ b.onclick=async()=>{if(!dl){setMsg('ダウンロードの準備中です。少し待ってもう一度押してください。');return}
+  try{setMsg('Excelを作っています…');const X=await loadX();const wb=X.utils.book_new();
+   const add=(name,aoa)=>X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(aoa),name.replace(/[\\/?*\[\]:「」]/g,'').slice(0,28));
+   add('結果',[R.head,...R.rows]);R.sides.forEach(s=>add(s.title,[s.head,...s.rows]));add('この結果について',R.meta);
+   const buf=X.write(wb,{bookType:'xlsx',type:'array'});
+   await dl.save({filename:`${R.name}_${R.word}_${R.date}.xlsx`.replace(/[\\/:*?"<>|]/g,'_'),data:new Blob([buf])});setMsg('保存しました。')}
+  catch(e){setMsg(e&&e.code==='declined'?'保存を取りやめました。':'保存できませんでした（'+(e&&e.code||'エラー')+'）。')}};
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>

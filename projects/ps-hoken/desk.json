@@ -1,0 +1,25 @@
+{
+ "results": [
+  {
+   "id": "r-20261121-cooccur-09d6d",
+   "kind": "cooccur",
+   "word": "ペット保険",
+   "date": "2026-11-21",
+   "data": "categories/pet-insurance/data/desk_20261121-cooccur-09d6d_2026-11.json"
+  },
+  {
+   "id": "r-20261121-path-99a93",
+   "kind": "path",
+   "word": "ペット保険",
+   "date": "2026-11-21",
+   "data": "categories/pet-insurance/data/desk_20261121-path-99a93_2026-11.json"
+  },
+  {
+   "id": "r-20261121-aio-707dd",
+   "kind": "aio",
+   "word": "ペット保険",
+   "date": "2026-11-21",
+   "data": "categories/pet-insurance/data/desk_20261121-aio-707dd_2026-11.json"
+  }
+ ]
+}

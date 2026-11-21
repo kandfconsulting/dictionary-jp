@@ -6,7 +6,8 @@
  "category_dir": "pet-insurance",
  "artifact": {
   "slug": "67cbf956-c1c7-46c5-8a57-a4730e913337",
-  "version": "1795251181-b21b"
+  "version": "1795251181-b21b",
+  "url": "https://claude.ai/artifact/DpQHp16kiAbYmbSaZ2e3Qa"
  },
  "questions": [
   {
@@ -227,5 +228,10 @@
    ],
    "chart": {}
   }
- ]
+ ],
+ "desk_artifact": {
+  "slug": "c31a87de-8c38-4ce9-8be7-024dc1b5f460",
+  "version": "1795269425-47f8",
+  "url": "https://claude.ai/artifact/R6MFvoc7UULAxySKMGUjNF"
+ }
 }
