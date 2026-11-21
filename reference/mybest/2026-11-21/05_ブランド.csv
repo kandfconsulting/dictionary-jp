@@ -1,0 +1,281 @@
+﻿ブランドID,代表名称,商品行数,掲載企業ID候補,出典例,状態
+B0001,SONY,3,C0001,https://my-best.com/32153,名称候補・企業との法的関係未検証
+B0002,ZOJIRUSHI,2,C0002,https://my-best.com/6617,名称候補・企業との法的関係未検証
+B0003,無印良品,5,C0003,https://my-best.com/33,名称候補・企業との法的関係未検証
+B0004,肌ラボ,1,C0004,https://my-best.com/33,名称候補・企業との法的関係未検証
+B0005,naturie,1,C0005,https://my-best.com/33,名称候補・企業との法的関係未検証
+B0006,ウェルケア,5,C0006,https://my-best.com/2514,名称候補・企業との法的関係未検証
+B0007,メディコート,3,C0007,https://my-best.com/2514,名称候補・企業との法的関係未検証
+B0008,JPスタイル 和の究み 小粒,1,C0007,https://my-best.com/2514,名称候補・企業との法的関係未検証
+B0009,ドクターズケア,1,C0007,https://my-best.com/2514,名称候補・企業との法的関係未検証
+B0010,コンボ,1,C0008,https://my-best.com/2514,名称候補・企業との法的関係未検証
+B0011,yum yum yum!,2,C0009,https://my-best.com/2514,名称候補・企業との法的関係未検証
+B0012,MISHONE,1,C0010,https://my-best.com/2514,名称候補・企業との法的関係未検証
+B0013,ベストバランス,1,C0011,https://my-best.com/2514,名称候補・企業との法的関係未検証
+B0014,Nutro,1,C0012,https://my-best.com/7935,名称候補・企業との法的関係未検証
+B0015,コノコトトモニ,1,C0013,https://my-best.com/7935,名称候補・企業との法的関係未検証
+B0016,SALOMON,1,C0016,https://my-best.com/11803,名称候補・企業との法的関係未検証
+B0017,アリエール ジェルボール,1,C0019,https://my-best.com/1249,名称候補・企業との法的関係未検証
+B0018,アタック,4,C0020,https://my-best.com/1249,名称候補・企業との法的関係未検証
+B0019,ボールド,1,C0019,https://my-best.com/1249,名称候補・企業との法的関係未検証
+B0020,緑の魔女,1,C0021,https://my-best.com/1249,名称候補・企業との法的関係未検証
+B0021,Kirkland Signature,1,C0022,https://my-best.com/1249,名称候補・企業との法的関係未検証
+B0022,Colorio,1,C0023,https://my-best.com/853,名称候補・企業との法的関係未検証
+B0023,PIXUS,1,C0024,https://my-best.com/853,名称候補・企業との法的関係未検証
+B0024,BRAUN オーラルB,2,C0019,https://my-best.com/216,名称候補・企業との法的関係未検証
+B0025,Oral-B,2,C0025,https://my-best.com/216,名称候補・企業との法的関係未検証
+B0026,OKare!,1,C0026,https://my-best.com/216,名称候補・企業との法的関係未検証
+B0027,Sonicare,3,C0027 | C0028,https://my-best.com/216,名称候補・企業との法的関係未検証
+B0028,CLEARLABO,1,C0029,https://my-best.com/216,名称候補・企業との法的関係未検証
+B0029,ドルツ,1,C0030,https://my-best.com/216,名称候補・企業との法的関係未検証
+B0030,PURINA ONE,1,C0032,https://my-best.com/298,名称候補・企業との法的関係未検証
+B0031,ビューティープロ,2,C0008,https://my-best.com/298,名称候補・企業との法的関係未検証
+B0032,ロイヤルカナン,11,C0033,https://my-best.com/298,名称候補・企業との法的関係未検証
+B0033,sumuu,1,C0035,https://my-best.com/57,名称候補・企業との法的関係未検証
+B0034,アイリスプラザ,3,C0039,https://my-best.com/57,名称候補・企業との法的関係未検証
+B0035,メガフッカNEO,1,C0040,https://my-best.com/57,名称候補・企業との法的関係未検証
+B0036,evercook,1,C0034,https://my-best.com/57,名称候補・企業との法的関係未検証
+B0037,SMARTCOBY,4,C0041,https://my-best.com/959,名称候補・企業との法的関係未検証
+B0038,Nexode Wavy,1,C0042,https://my-best.com/959,名称候補・企業との法的関係未検証
+B0039,Anker,2,C0043,https://my-best.com/959,名称候補・企業との法的関係未検証
+B0040,BoostCharge,1,C0045,https://my-best.com/959,名称候補・企業との法的関係未検証
+B0041,Koala,3,C0046,https://my-best.com/34,名称候補・企業との法的関係未検証
+B0042,MLILY,1,C0048,https://my-best.com/34,名称候補・企業との法的関係未検証
+B0043,BEAUTYREST,1,C0049,https://my-best.com/34,名称候補・企業との法的関係未検証
+B0044,Emma,1,C0051,https://my-best.com/34,名称候補・企業との法的関係未検証
+B0045,NELL,1,C0052,https://my-best.com/34,名称候補・企業との法的関係未検証
+B0046,ショップジャパン トゥルースリーパー,1,C0055,https://my-best.com/34,名称候補・企業との法的関係未検証
+B0047,スキンアクア,1,C0004,https://my-best.com/175,名称候補・企業との法的関係未検証
+B0048,ANESSA,1,C0056,https://my-best.com/175,名称候補・企業との法的関係未検証
+B0049,LA ROCHE POSAY,1,C0057,https://my-best.com/175,名称候補・企業との法的関係未検証
+B0050,ビオレUV,2,C0020,https://my-best.com/175,名称候補・企業との法的関係未検証
+B0051,珈琲館,1,C0067,https://my-best.com/458,名称候補・企業との法的関係未検証
+B0052,ROKUMEI COFFEE CO.,1,C0068,https://my-best.com/458,名称候補・企業との法的関係未検証
+B0053,しゃちブレンド,1,C0069,https://my-best.com/458,名称候補・企業との法的関係未検証
+B0054,東京コーヒー,1,C0070,https://my-best.com/458,名称候補・企業との法的関係未検証
+B0055,NURO 光,2,C0091,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0056,eo光,1,C0083,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0057,BIGLOBE光,1,C0205,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0058,ドコモ光,1,C0076,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0059,auひかり,1,C0206,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0060,@nifty光,1,C0086,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0061,GMOとくとくBB光,1,C0207,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0062,IIJmioひかり,1,C0087,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0063,BB.excite光 MEC,1,C0208,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0064,ahamo光,1,C0076,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0065,So-net 光,1,C0091,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0066,SoftBank光,1,C0072,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0067,FLET'S光,1,C0209,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0068,@TCOMヒカリ,1,C0082,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0069,おてがる光,1,C0210,https://my-best.com/14384,名称候補・企業との法的関係未検証
+B0070,hiritu,1,C0211,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0071,plus eau,2,C0212,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0072,melt,2,C0020,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0073,MOROCCAN BEAUTY,1,C0213,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0074,HONEYQUE,1,C0213,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0075,unlabel,1,C0214,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0076,UNIPLEX,1,C0215,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0077,Diane Perfect Beauty,1,C0216,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0078,Essential Premium,1,C0020,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0079,ReFa,1,C0218,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0080,BOTANIST,1,C0215,https://my-best.com/7931,名称候補・企業との法的関係未検証
+B0081,OgarMade,1,C0220,https://my-best.com/10250,名称候補・企業との法的関係未検証
+B0082,ALLUP,1,C0221,https://my-best.com/10250,名称候補・企業との法的関係未検証
+B0083,OPTIMUM NUTRITION,1,C0225,https://my-best.com/10250,名称候補・企業との法的関係未検証
+B0084,GronG,1,C0227,https://my-best.com/10250,名称候補・企業との法的関係未検証
+B0085,MY ROUTINE,1,C0229,https://my-best.com/10250,名称候補・企業との法的関係未検証
+B0086,elleair グ~ン,2,C0230,https://my-best.com/38,名称候補・企業との法的関係未検証
+B0087,elleair グーンプラス,1,C0230,https://my-best.com/38,名称候補・企業との法的関係未検証
+B0088,ムーニー,2,C0011,https://my-best.com/38,名称候補・企業との法的関係未検証
+B0089,メリーズ,2,C0020,https://my-best.com/38,名称候補・企業との法的関係未検証
+B0090,TERRA,1,C0232,https://my-best.com/38,名称候補・企業との法的関係未検証
+B0091,SmartAngel,1,C0233,https://my-best.com/38,名称候補・企業との法的関係未検証
+B0092,パンパース,2,C0019,https://my-best.com/38,名称候補・企業との法的関係未検証
+B0093,Mirafeel,1,C0235,https://my-best.com/38,名称候補・企業との法的関係未検証
+B0094,Coleman,2,C0236,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0095,DOD,2,C0238,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0096,SABBATICAL,1,C0239,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0097,Dune,1,C0240,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0098,テンマクデザイン,1,C0241,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0099,ツーリングドーム,1,C0236,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0100,snow peak,1,C0237,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0101,YAMAZEN,1,C0243,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0102,BUNDOK,2,C0245,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0103,PYKES PEAK,1,C0246,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0104,Alpen Outdoors,1,C0247,https://my-best.com/13271,名称候補・企業との法的関係未検証
+B0105,JETSTREAM,2,C0248,https://my-best.com/101,名称候補・企業との法的関係未検証
+B0106,TIMELINE,1,C0249,https://my-best.com/101,名称候補・企業との法的関係未検証
+B0107,エナージェル,3,C0250,https://my-best.com/101,名称候補・企業との法的関係未検証
+B0108,marumie,3,C0252,https://my-best.com/28372,名称候補・企業との法的関係未検証
+B0109,d’Action 360,1,C0253,https://my-best.com/28372,名称候補・企業との法的関係未検証
+B0110,KENWOOD,1,C0255,https://my-best.com/28372,名称候補・企業との法的関係未検証
+B0111,PIXYDA,1,C0256,https://my-best.com/28372,名称候補・企業との法的関係未検証
+B0112,BOSCH,1,C0258,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0113,EARTH MAN,2,C0260,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0114,DCMブランド,1,C0264,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0115,HiKOKI,5,C0265,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0116,BLACK+DECKER,1,C0266,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0117,TRYBUIL,1,C0243,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0118,KYOCERA,2,C0268,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0119,RYOBI,1,C0268,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0120,DEWALT,1,C0270,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0121,EXENA,1,C0030,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0122,B-Share,1,C0271,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0123,電ドラボール,1,C0272,https://my-best.com/12692,名称候補・企業との法的関係未検証
+B0124,logicool G Pro,1,C0274,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0125,Razer,3,C0273,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0126,ROG,2,C0275,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0127,logicool G,1,C0274,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0128,AIM1,1,C0277,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0129,ELECOM GAMING V custom,1,C0279,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0130,INZONE,1,C0001,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0131,Pulsar Gaming Gears,1,C0282,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0132,Logicool,1,C0274,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0133,ZOWIE,1,C0283,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0134,FORGE,1,C0285,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0135,Mercury,1,C0286,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0136,logicool G Gシリーズ,1,C0274,https://my-best.com/462,名称候補・企業との法的関係未検証
+B0137,VLOGCAM,2,C0001,https://my-best.com/731,名称候補・企業との法的関係未検証
+B0138,ワンデーピュア,1,C0303,https://my-best.com/1433,名称候補・企業との法的関係未検証
+B0139,ACUVUE ワンデーアキュビュー,1,C0304,https://my-best.com/1433,名称候補・企業との法的関係未検証
+B0140,マイデイ,1,C0305,https://my-best.com/1433,名称候補・企業との法的関係未検証
+B0141,DAIWA,3,C0306,https://my-best.com/6717,名称候補・企業との法的関係未検証
+B0142,AbuGarcia,1,C0308,https://my-best.com/6717,名称候補・企業との法的関係未検証
+B0143,STLASSH,1,C0331,https://my-best.com/6,名称候補・企業との法的関係未検証
+B0144,Rin Rin,1,C0332,https://my-best.com/6,名称候補・企業との法的関係未検証
+B0145,ラココ,1,C0333,https://my-best.com/6,名称候補・企業との法的関係未検証
+B0146,エステティックTBC,1,C0334,https://my-best.com/6,名称候補・企業との法的関係未検証
+B0147,エブリィフレシャス,4,C0336,https://my-best.com/12210,名称候補・企業との法的関係未検証
+B0148,Locca,3,C0338,https://my-best.com/12210,名称候補・企業との法的関係未検証
+B0149,ViVi Water,2,C0341,https://my-best.com/12210,名称候補・企業との法的関係未検証
+B0150,ハピットアクア,1,C0343,https://my-best.com/12210,名称候補・企業との法的関係未検証
+B0151,しずくりあ,1,C0340,https://my-best.com/12210,名称候補・企業との法的関係未検証
+B0152,楽水 ピュレスト,1,C0344,https://my-best.com/12210,名称候補・企業との法的関係未検証
+B0153,コスモウォーター,2,C0337,https://my-best.com/12513,名称候補・企業との法的関係未検証
+B0154,フレシャス,2,C0336,https://my-best.com/12513,名称候補・企業との法的関係未検証
+B0155,まるっとウォーター,3,C0355,https://my-best.com/12513,名称候補・企業との法的関係未検証
+B0156,うるのん,1,C0340,https://my-best.com/12513,名称候補・企業との法的関係未検証
+B0157,StyleBoatMarket,1,C0375,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0158,suria,1,C0381,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0159,easyoga,2,C0382,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0160,さくらの森,1,C0385,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0161,JOYme,1,C0386,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0162,TIGORA,1,C0247,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0163,プリマソーレ,2,C0391,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0164,uFit,1,C0393,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0165,3COINS,1,C0396,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0166,Manduka,1,C0397,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0167,Reebok Fitness,1,C0399,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0168,créer,1,C0401,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0169,ダイソー,1,C0402,https://my-best.com/14,名称候補・企業との法的関係未検証
+B0170,EdisonBrain,1,C0410,https://my-best.com/3882,名称候補・企業との法的関係未検証
+B0171,ポカリスエット,3,C0411,https://my-best.com/22759,名称候補・企業との法的関係未検証
+B0172,アクエリアス,1,C0412,https://my-best.com/22759,名称候補・企業との法的関係未検証
+B0173,BOTTEGA VENETA,1,C0413,https://my-best.com/24390,名称候補・企業との法的関係未検証
+B0174,テイク・ユア・チョイス,1,C0419,https://my-best.com/3480,名称候補・企業との法的関係未検証
+B0175,antina Mistral,1,C0421,https://my-best.com/3480,名称候補・企業との法的関係未検証
+B0176,ベルメゾン,1,C0422,https://my-best.com/3480,名称候補・企業との法的関係未検証
+B0177,ALLDOCUBE,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0178,Apple,0,,https://my-best.com/categories/1735,名称候補・企業との法的関係未検証
+B0179,AVIOT,0,,https://my-best.com/presses?category=2&page=4,名称候補・企業との法的関係未検証
+B0180,B&W,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0181,Beats,0,,https://my-best.com/presses?category=2&page=4,名称候補・企業との法的関係未検証
+B0182,BLAM,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0183,BOSE,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0184,BUFFALO,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0185,DENON,0,,https://my-best.com/categories/5261,名称候補・企業との法的関係未検証
+B0186,dプログラム,0,,https://my-best.com/presses?category=1210&page=2,名称候補・企業との法的関係未検証
+B0187,ENEOS,0,,https://my-best.com/categories/2338,名称候補・企業との法的関係未検証
+B0188,ETVOS,0,,https://my-best.com/presses?category=1210,名称候補・企業との法的関係未検証
+B0189,Galaxy,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0190,Google,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0191,HAKU,0,,https://my-best.com/presses?category=1210,名称候補・企業との法的関係未検証
+B0192,HOKA,0,,https://my-best.com/presses?category=2196&page=4,名称候補・企業との法的関係未検証
+B0193,Huawei,0,,https://my-best.com/presses?category=2&page=4,名称候補・企業との法的関係未検証
+B0194,IODATA,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0195,Jabra,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0196,JBL,0,,https://my-best.com/categories/2,名称候補・企業との法的関係未検証
+B0197,KEF,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0198,km5,0,,https://my-best.com/presses?category=2&page=3,名称候補・企業との法的関係未検証
+B0199,LG,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0200,Marshall,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0201,moz,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0202,Nothing,0,,https://my-best.com/presses?category=2&page=4,名称候補・企業との法的関係未検証
+B0203,On,0,,https://my-best.com/presses?category=2196,名称候補・企業との法的関係未検証
+B0204,ONKYO,0,,https://my-best.com/categories/2,名称候補・企業との法的関係未検証
+B0205,OPPO,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0206,REALFORCE,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0207,RENPHO,0,,https://my-best.com/presses?category=2&page=4,名称候補・企業との法的関係未検証
+B0208,SHURE,0,,https://my-best.com/categories/2,名称候補・企業との法的関係未検証
+B0209,SK-II,0,,https://my-best.com/presses?category=1210,名称候補・企業との法的関係未検証
+B0210,Sonos,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0211,TOPARDS,0,,https://my-best.com/presses?category=1371,名称候補・企業との法的関係未検証
+B0212,Victor,0,,https://my-best.com/categories/5261,名称候補・企業との法的関係未検証
+B0213,WD,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0214,Xiaomi,0,,https://my-best.com/presses?category=2&page=4,名称候補・企業との法的関係未検証
+B0215,アイリスオーヤマ,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0216,アシックス,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0217,アディダス,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0218,アルトラ,0,,https://my-best.com/26720,名称候補・企業との法的関係未検証
+B0219,アンダーアーマー,0,,https://my-best.com/presses?category=2196&page=3,名称候補・企業との法的関係未検証
+B0220,エクセル,0,,https://my-best.com/presses?category=1210&page=2,名称候補・企業との法的関係未検証
+B0221,ELECOM,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0222,オーディオテクニカ,0,,https://my-best.com/presses?category=2&page=2,名称候補・企業との法的関係未検証
+B0223,キオクシア,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0224,キャンメイク,0,,https://my-best.com/presses?category=1210&page=2,名称候補・企業との法的関係未検証
+B0225,クイジナート,0,,https://my-best.com/presses?category=2&page=3,名称候補・企業との法的関係未検証
+B0226,クラークス,0,,https://my-best.com/presses?category=2196&page=3,名称候補・企業との法的関係未検証
+B0227,クロス,0,,https://my-best.com/presses?category=1554,名称候補・企業との法的関係未検証
+B0228,コロンビア,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0229,コンバース,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0230,サンダース,0,,https://my-best.com/presses?category=2196&page=4,名称候補・企業との法的関係未検証
+B0231,シマノ,0,,https://my-best.com/presses?category=939,名称候補・企業との法的関係未検証
+B0232,シャープ,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0233,スケッチャーズ,0,,https://my-best.com/presses?category=2196,名称候補・企業との法的関係未検証
+B0234,スワロフスキー,0,,https://my-best.com/presses?category=1735,名称候補・企業との法的関係未検証
+B0235,スント,0,,https://my-best.com/categories/1735,名称候補・企業との法的関係未検証
+B0236,セザンヌ,0,,https://my-best.com/presses?category=1210&page=2,名称候補・企業との法的関係未検証
+B0237,ゼンハイザー,0,,https://my-best.com/presses?category=2&page=2,名称候補・企業との法的関係未検証
+B0238,ソレル,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0239,タイガー,0,,https://my-best.com/presses?category=2&page=3,名称候補・企業との法的関係未検証
+B0240,ダナー,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0241,チャコ,0,,https://my-best.com/presses?category=2196&page=4,名称候補・企業との法的関係未検証
+B0242,テスコム,0,,https://my-best.com/presses?category=2&page=3,名称候補・企業との法的関係未検証
+B0243,ディオール,0,,https://my-best.com/presses?category=1210&page=2,名称候補・企業との法的関係未検証
+B0244,デサント,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0245,トリデン,0,,https://my-best.com/presses?category=1210&page=2,名称候補・企業との法的関係未検証
+B0246,NIKE,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0247,ニトリ,0,,https://my-best.com/presses?category=1999,名称候補・企業との法的関係未検証
+B0248,ニューバランス,0,,https://my-best.com/presses?category=2196,名称候補・企業との法的関係未検証
+B0249,ノースフェイス,0,,https://my-best.com/presses?category=2196,名称候補・企業との法的関係未検証
+B0250,ハイセンス,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0251,バルミューダ,0,,https://my-best.com/presses?category=2&page=3,名称候補・企業との法的関係未検証
+B0252,パナソニック,0,,https://my-best.com/presses?category=701,名称候補・企業との法的関係未検証
+B0253,パール金属,0,,https://my-best.com/presses?category=1999,名称候補・企業との法的関係未検証
+B0254,フィスラー,0,,https://my-best.com/presses?category=1999,名称候補・企業との法的関係未検証
+B0255,BRAUN,0,,https://my-best.com/presses?category=2&page=3,名称候補・企業との法的関係未検証
+B0256,ブルックス,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0257,プラダ,0,,https://my-best.com/presses?category=1173,名称候補・企業との法的関係未検証
+B0258,プレミアムウォーター,0,,https://my-best.com/presses?category=6153,名称候補・企業との法的関係未検証
+B0259,PUMA,0,,https://my-best.com/presses?category=2196&page=3,名称候補・企業との法的関係未検証
+B0260,マイクロソフト,0,,https://my-best.com/presses?category=1&page=2,名称候補・企業との法的関係未検証
+B0261,マキアージュ,0,,https://my-best.com/presses?category=1210&page=2,名称候補・企業との法的関係未検証
+B0262,マキタ,0,,https://my-best.com/categories/2067,名称候補・企業との法的関係未検証
+B0263,ミズノ,0,,https://my-best.com/presses?category=2196&page=3,名称候補・企業との法的関係未検証
+B0264,ミツウマ,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0265,ミーレ,0,,https://my-best.com/presses?category=2,名称候補・企業との法的関係未検証
+B0266,ヤマハ,0,,https://my-best.com/presses?category=2&page=2,名称候補・企業との法的関係未検証
+B0267,ヨギボー,0,,https://my-best.com/presses?category=1173,名称候補・企業との法的関係未検証
+B0268,ヨネックス,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0269,リーガル,0,,https://my-best.com/presses?category=2196&page=4,名称候補・企業との法的関係未検証
+B0270,リーバイス,0,,https://my-best.com/categories/284,名称候補・企業との法的関係未検証
+B0271,リーボック,0,,https://my-best.com/presses?category=2196&page=2,名称候補・企業との法的関係未検証
+B0272,ロジテック,0,,https://my-best.com/presses?category=1,名称候補・企業との法的関係未検証
+B0273,ワンダーシェフ,0,,https://my-best.com/presses?category=1999,名称候補・企業との法的関係未検証
+B0274,ワークマン,0,,https://my-best.com/categories/2273,名称候補・企業との法的関係未検証
+B0275,信濃湧水,0,,https://my-best.com/presses?category=6153,名称候補・企業との法的関係未検証
+B0276,出光,0,,https://my-best.com/categories/2338,名称候補・企業との法的関係未検証
+B0277,富士の湧水,0,,https://my-best.com/categories/6153,名称候補・企業との法的関係未検証
+B0278,東芝,0,,https://my-best.com/presses?category=2&page=3,名称候補・企業との法的関係未検証
+B0279,藤田金属,0,,https://my-best.com/presses?category=1999,名称候補・企業との法的関係未検証
+B0280,資生堂,0,,https://my-best.com/presses?category=1210&page=2,名称候補・企業との法的関係未検証

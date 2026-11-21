@@ -1,0 +1,1358 @@
+﻿品目ID,大カテゴリID,大分類ID,小分類ID,条件例,根拠種別,テーマID,出典URL,状態
+N0655,CAT0001,A01,,価格・予算:2000円以下,テーマ機械分類候補,R00001,https://my-best.com/categories/5261,条件と小分類の個別対応未検証
+N0655,CAT0001,A01,,価格・予算:3000円以下,テーマ機械分類候補,R00002,https://my-best.com/13772,条件と小分類の個別対応未検証
+N0630,CAT0001,A10,,サイズ・容量:32インチ,テーマ機械分類候補,R00003,https://my-best.com/14683,条件と小分類の個別対応未検証
+N0610,CAT0001,A09,,android,テーマ機械分類候補,R00005,https://my-best.com/categories/16,条件と小分類の個別対応未検証
+N0597,CAT0001,A09,,Bluetooth,テーマ機械分類候補,R00006,https://my-best.com/categories/2,条件と小分類の個別対応未検証
+N0626,CAT0001,A02,,BOSE,テーマ機械分類候補,R00007,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,DENON,テーマ機械分類候補,R00008,https://my-best.com/categories/5261,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,Galaxy,テーマ機械分類候補,R00010,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,Google,テーマ機械分類候補,R00011,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A09,,利用シーン・目的:iPad対応,テーマ機械分類候補,R00013,https://my-best.com/6346,条件と小分類の個別対応未検証
+N0655,CAT0001,A09,,iPhone,テーマ機械分類候補,R00014,https://my-best.com/categories/5261,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,Jabra,テーマ機械分類候補,R00015,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,JBL,テーマ機械分類候補,R00016,https://my-best.com/categories/2,条件と小分類の個別対応未検証
+N0626,CAT0001,A02,,JBL,テーマ機械分類候補,R00017,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0626,CAT0001,A02,,KEF,テーマ機械分類候補,R00018,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A09,,対応 / LDAC,テーマ機械分類候補,R00019,https://my-best.com/28674,条件と小分類の個別対応未検証
+N0610,CAT0001,A08,,対応 / LDAC,テーマ機械分類候補,R00019,https://my-best.com/28674,条件と小分類の個別対応未検証
+N0644,CAT0001,A02,,ONKYO,テーマ機械分類候補,R00020,https://my-best.com/categories/2,条件と小分類の個別対応未検証
+N0610,CAT0001,A09,,利用シーン・目的:PS4向け,テーマ機械分類候補,R00021,https://my-best.com/24150,条件と小分類の個別対応未検証
+N0626,CAT0001,A02,,Razer,テーマ機械分類候補,R00022,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,SHURE,テーマ機械分類候補,R00023,https://my-best.com/categories/2,条件と小分類の個別対応未検証
+N0626,CAT0001,A02,,Sonos,テーマ機械分類候補,R00024,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0591,CAT0001,A02,,SONY,テーマ機械分類候補,R00025,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A09,,Type-C,テーマ機械分類候補,R00026,https://my-best.com/categories/16,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,Victor,テーマ機械分類候補,R00027,https://my-best.com/categories/5261,条件と小分類の個別対応未検証
+N0644,CAT0001,A11,,おしゃれ,テーマ機械分類候補,R00028,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0612,CAT0001,A10,,ケース,テーマ機械分類候補,R00030,https://my-best.com/categories/2,条件と小分類の個別対応未検証
+N0644,CAT0001,A11,,シルバー,テーマ機械分類候補,R00035,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0597,CAT0001,A09,,対応,テーマ機械分類候補,R00036,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0635,CAT0001,A08,,ノイズキャンセリング,テーマ機械分類候補,R00038,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A08,,ノイズキャンセリング,テーマ機械分類候補,R00039,https://my-best.com/categories/16,条件と小分類の個別対応未検証
+N0610,CAT0001,A09,,対応,テーマ機械分類候補,R00041,https://my-best.com/categories/2,条件と小分類の個別対応未検証
+N0646,CAT0001,A05,,対象者・年代:レディース,テーマ機械分類候補,R00042,https://my-best.com/13435,条件と小分類の個別対応未検証
+N0662,CAT0001,A05,,一人暮らし,テーマ機械分類候補,R00043,https://my-best.com/584,条件と小分類の個別対応未検証
+N0644,CAT0001,A09,,対応,テーマ機械分類候補,R00044,https://my-best.com/categories/16,条件と小分類の個別対応未検証
+N0610,CAT0001,A08,,重低音,テーマ機械分類候補,R00048,https://my-best.com/categories/5261,条件と小分類の個別対応未検証
+N0610,CAT0001,A08,,特徴・性能:防水,テーマ機械分類候補,R00049,https://my-best.com/626,条件と小分類の個別対応未検証
+N0635,CAT0001,A08,,高音質,テーマ機械分類候補,R00050,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0668,CAT0001,A08,,高音質,テーマ機械分類候補,R00051,https://my-best.com/categories/5261,条件と小分類の個別対応未検証
+N0408,CAT0007,A10,,サイズ・容量:13インチ,テーマ機械分類候補,R00052,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0399,CAT0007,A09,,microSD / 1TB,テーマ機械分類候補,R00053,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0399,CAT0007,A10,,microSD / 1TB,テーマ機械分類候補,R00053,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0420,CAT0007,A10,,サイズ・容量:27インチ,テーマ機械分類候補,R00054,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0386,CAT0007,A01,,価格・予算:5万円以下,テーマ機械分類候補,R00055,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0397,CAT0007,A09,,iPad,テーマ機械分類候補,R00056,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0398,CAT0007,A09,,iPad / ケース,テーマ機械分類候補,R00057,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0398,CAT0007,A10,,iPad / ケース,テーマ機械分類候補,R00057,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0415,CAT0007,A09,,M-DISC / ブルー / ライブ,テーマ機械分類候補,R00058,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0415,CAT0007,A11,,M-DISC / ブルー / ライブ,テーマ機械分類候補,R00058,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0415,CAT0007,A04,,M-DISC / ブルー / ライブ,テーマ機械分類候補,R00058,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0385,CAT0007,A02,,MacBook,テーマ機械分類候補,R00059,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0385,CAT0007,A09,,MacBook,テーマ機械分類候補,R00059,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0415,CAT0007,A09,,Mac用 / ブルー / ライブ,テーマ機械分類候補,R00060,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0415,CAT0007,A11,,Mac用 / ブルー / ライブ,テーマ機械分類候補,R00060,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0415,CAT0007,A04,,Mac用 / ブルー / ライブ,テーマ機械分類候補,R00060,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0390,CAT0007,A09,,USB,テーマ機械分類候補,R00061,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0393,CAT0007,A09,,Wi-Fi,テーマ機械分類候補,R00062,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0401,CAT0007,A04,,オフィス,テーマ機械分類候補,R00063,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0403,CAT0007,A03,,ゲーミング,テーマ機械分類候補,R00064,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0404,CAT0007,A03,,ゲーミング,テーマ機械分類候補,R00065,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0413,CAT0007,A10,,ケース,テーマ機械分類候補,R00069,https://my-best.com/categories/1,条件と小分類の個別対応未検証
+N0412,CAT0007,A03,,プログラミング,テーマ機械分類候補,R00070,https://my-best.com/categories/1,条件と小分類の個別対応未検証
+N0393,CAT0007,A09,,Wi-Fi,テーマ機械分類候補,R00072,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0415,CAT0007,A02,,ロジテック / ブルー / ライブ,テーマ機械分類候補,R00073,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0415,CAT0007,A11,,ロジテック / ブルー / ライブ,テーマ機械分類候補,R00073,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0415,CAT0007,A04,,ロジテック / ブルー / ライブ,テーマ機械分類候補,R00073,https://my-best.com/presses?category=1,条件と小分類の個別対応未検証
+N0412,CAT0007,A06,,対象者・年代:大学生向け,テーマ機械分類候補,R00075,https://my-best.com/categories/1,条件と小分類の個別対応未検証
+N0412,CAT0007,A05,,対象者・年代:大学生向け,テーマ機械分類候補,R00075,https://my-best.com/categories/1,条件と小分類の個別対応未検証
+N0412,CAT0007,A08,,高性能,テーマ機械分類候補,R00078,https://my-best.com/categories/1,条件と小分類の個別対応未検証
+N0258,CAT0013,A06,,対象者・年代:20代,テーマ機械分類候補,R00079,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0258,CAT0013,A02,,ETVOS,テーマ機械分類候補,R00080,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0258,CAT0013,A02,,HAKU,テーマ機械分類候補,R00081,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0227,CAT0013,A07,,韓国 / Qoo10,テーマ機械分類候補,R00082,https://my-best.com/categories/1210,条件と小分類の個別対応未検証
+N0227,CAT0013,A02,,韓国 / Qoo10,テーマ機械分類候補,R00082,https://my-best.com/categories/1210,条件と小分類の個別対応未検証
+N0258,CAT0013,A02,,SK-II,テーマ機械分類候補,R00083,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0231,CAT0013,A03,,メイク,テーマ機械分類候補,R00087,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0248,CAT0013,A01,,デパコス,テーマ機械分類候補,R00091,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0241,CAT0013,A11,,ブルー,テーマ機械分類候補,R00095,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0251,CAT0013,A01,,プチプラ,テーマ機械分類候補,R00096,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0243,CAT0013,A11,,ベージュ,テーマ機械分類候補,R00097,https://my-best.com/categories/1210,条件と小分類の個別対応未検証
+N0238,CAT0013,A05,,対象者・年代:メンズ向け,テーマ機械分類候補,R00100,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0250,CAT0013,A02,,ブランド・メーカー:ラロッシュポゼ,テーマ機械分類候補,R00101,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0251,CAT0013,A02,,レチノール,テーマ機械分類候補,R00102,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0254,CAT0013,A03,,日焼け,テーマ機械分類候補,R00103,https://my-best.com/175,条件と小分類の個別対応未検証
+N0255,CAT0013,A08,,カバー,テーマ機械分類候補,R00104,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0258,CAT0013,A05,,脂性肌,テーマ機械分類候補,R00105,https://my-best.com/categories/1210,条件と小分類の個別対応未検証
+N0247,CAT0013,A11,,透明,テーマ機械分類候補,R00107,https://my-best.com/presses?category=1210,条件と小分類の個別対応未検証
+N0437,CAT0019,A10,,特徴・性能:オーガニック,テーマ機械分類候補,R00111,https://my-best.com/presses?category=1173,条件と小分類の個別対応未検証
+N0439,CAT0019,A01,,デパコス,テーマ機械分類候補,R00114,https://my-best.com/presses?category=1173,条件と小分類の個別対応未検証
+N0462,CAT0019,A02,,ブランド・メーカー:プラダ,テーマ機械分類候補,R00119,https://my-best.com/presses?category=1173,条件と小分類の個別対応未検証
+N0453,CAT0019,A03,,特徴・性能:ホワイトニング,テーマ機械分類候補,R00120,https://my-best.com/presses?category=1173,条件と小分類の個別対応未検証
+N0453,CAT0019,A11,,特徴・性能:ホワイトニング,テーマ機械分類候補,R00120,https://my-best.com/presses?category=1173,条件と小分類の個別対応未検証
+N0440,CAT0019,A02,,ブランド・メーカー:ヨギボー,テーマ機械分類候補,R00121,https://my-best.com/presses?category=1173,条件と小分類の個別対応未検証
+N0446,CAT0019,A05,,対象者・年代:女性向け,テーマ機械分類候補,R00126,https://my-best.com/presses?category=1173,条件と小分類の個別対応未検証
+N0443,CAT0019,A01,,価格・予算:安い,テーマ機械分類候補,R00127,https://my-best.com/presses?category=1173,条件と小分類の個別対応未検証
+N0773,CAT0025,A11,,おしゃれ,テーマ機械分類候補,R00141,https://my-best.com/categories/1554,条件と小分類の個別対応未検証
+N0774,CAT0025,A11,,おしゃれ,テーマ機械分類候補,R00142,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0775,CAT0025,A10,,アルミ,テーマ機械分類候補,R00143,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0777,CAT0025,A03,,ギフト,テーマ機械分類候補,R00144,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0790,CAT0025,A02,,クロスの,テーマ機械分類候補,R00145,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0782,CAT0025,A10,,ケース,テーマ機械分類候補,R00148,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0786,CAT0025,A08,,消臭,テーマ機械分類候補,R00151,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0800,CAT0025,A08,,利用シーン・目的:トイレ用,テーマ機械分類候補,R00153,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0794,CAT0025,A03,,利用シーン・目的:フローリング用,テーマ機械分類候補,R00156,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0780,CAT0025,A05,,利用シーン・目的:介護用; 特徴・性能:防水,テーマ機械分類候補,R00158,https://my-best.com/categories/1554,条件と小分類の個別対応未検証
+N0780,CAT0025,A08,,利用シーン・目的:介護用; 特徴・性能:防水,テーマ機械分類候補,R00158,https://my-best.com/categories/1554,条件と小分類の個別対応未検証
+N0780,CAT0025,A03,,利用シーン・目的:介護用; 特徴・性能:防水,テーマ機械分類候補,R00158,https://my-best.com/categories/1554,条件と小分類の個別対応未検証
+N0784,CAT0025,A07,,利用シーン・目的:勉強用,テーマ機械分類候補,R00159,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0784,CAT0025,A03,,利用シーン・目的:勉強用,テーマ機械分類候補,R00159,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0790,CAT0025,A08,,多色,テーマ機械分類候補,R00160,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0801,CAT0025,A06,,対象者・年代:子ども,テーマ機械分類候補,R00161,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0792,CAT0025,A08,,強力,テーマ機械分類候補,R00163,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0797,CAT0025,A08,,水洗,テーマ機械分類候補,R00166,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0799,CAT0025,A03,,洗濯,テーマ機械分類候補,R00167,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0779,CAT0025,A08,,特徴・性能:節水,テーマ機械分類候補,R00168,https://my-best.com/presses?category=1554,条件と小分類の個別対応未検証
+N0790,CAT0025,A01,,価格・予算:高級,テーマ機械分類候補,R00171,https://my-best.com/categories/1554,条件と小分類の個別対応未検証
+N0177,CAT0031,A10,,サイズ・容量:1リットル,テーマ機械分類候補,R00172,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0172,CAT0031,A10,,サイズ・容量:200mL,テーマ機械分類候補,R00173,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0177,CAT0031,A10,,サイズ・容量:2リットル,テーマ機械分類候補,R00174,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0166,CAT0031,A10,,サイズ・容量:2段,テーマ機械分類候補,R00175,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0174,CAT0031,A10,,サイズ・容量:500mL,テーマ機械分類候補,R00176,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0168,CAT0031,A10,,ガラス,テーマ機械分類候補,R00179,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0173,CAT0031,A10,,カップ,テーマ機械分類候補,R00182,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0174,CAT0031,A02,,ニトリ,テーマ機械分類候補,R00183,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0171,CAT0031,A02,,パール金属,テーマ機械分類候補,R00184,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0180,CAT0031,A02,,パール金属,テーマ機械分類候補,R00185,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0180,CAT0031,A02,,フィスラー,テーマ機械分類候補,R00186,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0180,CAT0031,A02,,ワンダーシェフ,テーマ機械分類候補,R00188,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0178,CAT0031,A10,,円錐,テーマ機械分類候補,R00189,https://my-best.com/categories/1999,条件と小分類の個別対応未検証
+N0179,CAT0031,A03,,キッチン,テーマ機械分類候補,R00190,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0179,CAT0031,A04,,キッチン,テーマ機械分類候補,R00190,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0174,CAT0031,A08,,大容量,テーマ機械分類候補,R00191,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0175,CAT0031,A01,,価格・予算:安い,テーマ機械分類候補,R00192,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0182,CAT0031,A02,,無印,テーマ機械分類候補,R00195,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0184,CAT0031,A10,,竹せいろ,テーマ機械分類候補,R00197,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0186,CAT0031,A02,,藤田金属,テーマ機械分類候補,R00198,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0185,CAT0031,A08,,軽い,テーマ機械分類候補,R00199,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0187,CAT0031,A09,,対応,テーマ機械分類候補,R00200,https://my-best.com/presses?category=1999,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安 / かけ放題,テーマ機械分類候補,R00202,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A08,,格安 / かけ放題,テーマ機械分類候補,R00202,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0759,CAT0037,A07,,アメリカ,テーマ機械分類候補,R00203,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0760,CAT0037,A07,,イタリア,テーマ機械分類候補,R00204,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0761,CAT0037,A07,,インドネシア,テーマ機械分類候補,R00205,https://my-best.com/categories/2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安 / フリー,テーマ機械分類候補,R00206,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A08,,格安 / フリー,テーマ機械分類候補,R00206,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0762,CAT0037,A07,,カナダ,テーマ機械分類候補,R00207,https://my-best.com/categories/2740,条件と小分類の個別対応未検証
+N0763,CAT0037,A07,,シンガポール,テーマ機械分類候補,R00208,https://my-best.com/categories/2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安 / 回線,テーマ機械分類候補,R00209,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A13,,格安 / 回線,テーマ機械分類候補,R00209,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0757,CAT0037,A07,,タイ,テーマ機械分類候補,R00210,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0766,CAT0037,A07,,ドイツ,テーマ機械分類候補,R00212,https://my-best.com/categories/2740,条件と小分類の個別対応未検証
+N0757,CAT0037,A07,,ヨーロッパ,テーマ機械分類候補,R00213,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0767,CAT0037,A07,,中国,テーマ機械分類候補,R00214,https://my-best.com/categories/2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,無料 / 事務手数料無料,テーマ機械分類候補,R00215,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A13,,無料 / 事務手数料無料,テーマ機械分類候補,R00215,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安 / 即日,テーマ機械分類候補,R00216,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A08,,格安 / 即日,テーマ機械分類候補,R00216,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0768,CAT0037,A07,,台湾,テーマ機械分類候補,R00217,https://my-best.com/categories/2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安 / 大容量,テーマ機械分類候補,R00218,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A08,,格安 / 大容量,テーマ機械分類候補,R00218,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0764,CAT0037,A06,,対象者・年代:子ども用,テーマ機械分類候補,R00219,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0764,CAT0037,A01,,対象者・年代:子ども用,テーマ機械分類候補,R00219,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安,テーマ機械分類候補,R00220,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A05,,法人携帯 / 格安,テーマ機械分類候補,R00221,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,法人携帯 / 格安,テーマ機械分類候補,R00221,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0757,CAT0037,A07,,海外,テーマ機械分類候補,R00222,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安 / 無制限,テーマ機械分類候補,R00223,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A08,,格安 / 無制限,テーマ機械分類候補,R00223,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A13,,格安 / 無制限,テーマ機械分類候補,R00223,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安 / 速い,テーマ機械分類候補,R00224,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A08,,格安 / 速い,テーマ機械分類候補,R00224,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安 / 無制限,テーマ機械分類候補,R00225,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A08,,格安 / 無制限,テーマ機械分類候補,R00225,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A13,,格安 / 無制限,テーマ機械分類候補,R00225,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0769,CAT0037,A01,,格安,テーマ機械分類候補,R00226,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0756,CAT0037,A07,,韓国,テーマ機械分類候補,R00227,https://my-best.com/presses?category=2740,条件と小分類の個別対応未検証
+N0099,CAT0041,A10,,10ギガ / 回線,テーマ機械分類候補,R00230,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,10ギガ / 回線,テーマ機械分類候補,R00230,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A03,,オンラインゲーム / 回線,テーマ機械分類候補,R00234,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,オンラインゲーム / 回線,テーマ機械分類候補,R00234,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A08,,キャッシュバック / キャンペーン / 回線,テーマ機械分類候補,R00235,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A12,,キャッシュバック / キャンペーン / 回線,テーマ機械分類候補,R00235,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,キャッシュバック / キャンペーン / 回線,テーマ機械分類候補,R00235,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,回線,テーマ機械分類候補,R00236,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0095,CAT0041,A13,,レンタル,テーマ機械分類候補,R00239,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,回線,テーマ機械分類候補,R00241,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A01,,安い / 回線,テーマ機械分類候補,R00242,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,安い / 回線,テーマ機械分類候補,R00242,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0097,CAT0041,A05,,一人暮らし,テーマ機械分類候補,R00243,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A07,,佐賀 / 回線,テーマ機械分類候補,R00244,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,佐賀 / 回線,テーマ機械分類候補,R00244,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,回線,テーマ機械分類候補,R00246,https://my-best.com/14384,条件と小分類の個別対応未検証
+N0099,CAT0041,A07,,大分 / 回線,テーマ機械分類候補,R00247,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,大分 / 回線,テーマ機械分類候補,R00247,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0094,CAT0041,A01,,価格・予算:安い,テーマ機械分類候補,R00248,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A07,,宮崎 / 回線,テーマ機械分類候補,R00249,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,宮崎 / 回線,テーマ機械分類候補,R00249,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,回線,テーマ機械分類候補,R00250,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,回線,テーマ機械分類候補,R00251,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0100,CAT0041,A08,,無制限,テーマ機械分類候補,R00252,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0100,CAT0041,A13,,無制限,テーマ機械分類候補,R00252,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0101,CAT0041,A08,,無制限,テーマ機械分類候補,R00253,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0101,CAT0041,A13,,無制限,テーマ機械分類候補,R00253,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0102,CAT0041,A04,,自宅,テーマ機械分類候補,R00254,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,回線,テーマ機械分類候補,R00255,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A08,,速い / 回線,テーマ機械分類候補,R00256,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,速い / 回線,テーマ機械分類候補,R00256,https://my-best.com/presses?category=2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A07,,長崎 / 回線,テーマ機械分類候補,R00257,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,長崎 / 回線,テーマ機械分類候補,R00257,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A07,,鹿児島 / 回線,テーマ機械分類候補,R00258,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0099,CAT0041,A13,,鹿児島 / 回線,テーマ機械分類候補,R00258,https://my-best.com/categories/2265,条件と小分類の個別対応未検証
+N0215,CAT0047,A02,,エネオス,テーマ機械分類候補,R00262,https://my-best.com/categories/2338,条件と小分類の個別対応未検証
+N0218,CAT0047,A08,,キャッシュバック,テーマ機械分類候補,R00264,https://my-best.com/categories/2338,条件と小分類の個別対応未検証
+N0218,CAT0047,A10,,2枚,テーマ機械分類候補,R00267,https://my-best.com/categories/2338,条件と小分類の個別対応未検証
+N0222,CAT0047,A03,,ビジネス,テーマ機械分類候補,R00274,https://my-best.com/presses?category=2338,条件と小分類の個別対応未検証
+N0224,CAT0047,A02,,出光,テーマ機械分類候補,R00277,https://my-best.com/categories/2338,条件と小分類の個別対応未検証
+N0218,CAT0047,A05,,学生向け,テーマ機械分類候補,R00279,https://my-best.com/presses?category=2338,条件と小分類の個別対応未検証
+N0226,CAT0047,A03,,ビジネス,テーマ機械分類候補,R00281,https://my-best.com/presses?category=2338,条件と小分類の個別対応未検証
+N0551,CAT0052,A08,,フリー,テーマ機械分類候補,R00287,https://my-best.com/presses?category=2340,条件と小分類の個別対応未検証
+N0554,CAT0052,A08,,即日 / 即日融資,テーマ機械分類候補,R00290,https://my-best.com/presses?category=2340,条件と小分類の個別対応未検証
+N0554,CAT0052,A13,,即日 / 即日融資,テーマ機械分類候補,R00290,https://my-best.com/presses?category=2340,条件と小分類の個別対応未検証
+N0556,CAT0052,A08,,即日 / 即日融資,テーマ機械分類候補,R00292,https://my-best.com/presses?category=2340,条件と小分類の個別対応未検証
+N0556,CAT0052,A13,,即日 / 即日融資,テーマ機械分類候補,R00292,https://my-best.com/presses?category=2340,条件と小分類の個別対応未検証
+N0557,CAT0052,A13,,在籍確認,テーマ機械分類候補,R00293,https://my-best.com/presses?category=2340,条件と小分類の個別対応未検証
+N0561,CAT0052,A01,,無利息,テーマ機械分類候補,R00297,https://my-best.com/presses?category=2340,条件と小分類の個別対応未検証
+N0561,CAT0052,A13,,無利息,テーマ機械分類候補,R00297,https://my-best.com/presses?category=2340,条件と小分類の個別対応未検証
+N0803,CAT0058,A05,,メンズ,テーマ機械分類候補,R00301,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A05,,対象者・年代:メンズ,テーマ機械分類候補,R00303,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0804,CAT0058,A05,,対象者・年代:メンズ,テーマ機械分類候補,R00304,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0805,CAT0058,A05,,対象者・年代:メンズ,テーマ機械分類候補,R00305,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A13,,乗り換え,テーマ機械分類候補,R00307,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A07,,大阪,テーマ機械分類候補,R00309,https://my-best.com/categories/6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A01,,価格・予算:安い,テーマ機械分類候補,R00311,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A07,,新宿 / メンズ,テーマ機械分類候補,R00313,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A05,,新宿 / メンズ,テーマ機械分類候補,R00313,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A07,,東京 / メンズ,テーマ機械分類候補,R00314,https://my-best.com/categories/6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A05,,東京 / メンズ,テーマ機械分類候補,R00314,https://my-best.com/categories/6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A07,,東京,テーマ機械分類候補,R00315,https://my-best.com/categories/6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A07,,池袋,テーマ機械分類候補,R00316,https://my-best.com/categories/6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A07,,渋谷 / メンズ,テーマ機械分類候補,R00317,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A05,,渋谷 / メンズ,テーマ機械分類候補,R00317,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A07,,熊本,テーマ機械分類候補,R00318,https://my-best.com/categories/6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A07,,福岡,テーマ機械分類候補,R00320,https://my-best.com/categories/6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A05,,メンズ,テーマ機械分類候補,R00323,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0803,CAT0058,A07,,銀座,テーマ機械分類候補,R00325,https://my-best.com/presses?category=6155,条件と小分類の個別対応未検証
+N0284,CAT0063,A03,,配信,テーマ機械分類候補,R00332,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0291,CAT0063,A13,,対象者・年代:ベビー用,テーマ機械分類候補,R00334,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0286,CAT0063,A13,,レンタル,テーマ機械分類候補,R00335,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0287,CAT0063,A13,,レンタル,テーマ機械分類候補,R00336,https://my-best.com/categories/2798,条件と小分類の個別対応未検証
+N0298,CAT0063,A07,,中国,テーマ機械分類候補,R00337,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0298,CAT0063,A07,,九州,テーマ機械分類候補,R00339,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0288,CAT0063,A07,,仙台,テーマ機械分類候補,R00340,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0290,CAT0063,A03,,配信,テーマ機械分類候補,R00342,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0298,CAT0063,A07,,北海道,テーマ機械分類候補,R00343,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0283,CAT0063,A06,,対象者・年代:大学生向け,テーマ機械分類候補,R00345,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0283,CAT0063,A05,,対象者・年代:大学生向け,テーマ機械分類候補,R00345,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0292,CAT0063,A07,,大阪,テーマ機械分類候補,R00346,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0294,CAT0063,A07,,東京,テーマ機械分類候補,R00348,https://my-best.com/categories/2798,条件と小分類の個別対応未検証
+N0295,CAT0063,A07,,東京,テーマ機械分類候補,R00349,https://my-best.com/categories/2798,条件と小分類の個別対応未検証
+N0298,CAT0063,A07,,東北,テーマ機械分類候補,R00350,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0298,CAT0063,A07,,沖縄,テーマ機械分類候補,R00351,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0296,CAT0063,A07,,神戸,テーマ機械分類候補,R00352,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0297,CAT0063,A07,,福岡,テーマ機械分類候補,R00353,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0298,CAT0063,A07,,関東,テーマ機械分類候補,R00354,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0298,CAT0063,A07,,関西,テーマ機械分類候補,R00355,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0281,CAT0063,A06,,対象者・年代:高校生向け,テーマ機械分類候補,R00356,https://my-best.com/presses?category=2798,条件と小分類の個別対応未検証
+N0698,CAT0069,A06,,対象者・年代:20代向け,テーマ機械分類候補,R00357,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,対象者・年代:20代向け,テーマ機械分類候補,R00357,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A06,,対象者・年代:30代向け,テーマ機械分類候補,R00358,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,対象者・年代:30代向け,テーマ機械分類候補,R00358,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A06,,対象者・年代:40代向け,テーマ機械分類候補,R00359,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,対象者・年代:40代向け,テーマ機械分類候補,R00359,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A06,,対象者・年代:40代向け,テーマ機械分類候補,R00360,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,対象者・年代:40代向け,テーマ機械分類候補,R00360,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A06,,対象者・年代:50代向け,テーマ機械分類候補,R00361,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,対象者・年代:50代向け,テーマ機械分類候補,R00361,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A06,,対象者・年代:50代向け,テーマ機械分類候補,R00362,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,対象者・年代:50代向け,テーマ機械分類候補,R00362,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,転職,テーマ機械分類候補,R00363,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,転職,テーマ機械分類候補,R00364,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,転職,テーマ機械分類候補,R00365,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,転職,テーマ機械分類候補,R00366,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,転職,テーマ機械分類候補,R00370,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,転職,テーマ機械分類候補,R00371,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A05,,保育士 / 転職,テーマ機械分類候補,R00372,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,保育士 / 転職,テーマ機械分類候補,R00372,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,転職,テーマ機械分類候補,R00373,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,転職,テーマ機械分類候補,R00374,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A05,,対象者・年代:女性向け,テーマ機械分類候補,R00375,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,対象者・年代:女性向け,テーマ機械分類候補,R00375,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A05,,対象者・年代:女性向け,テーマ機械分類候補,R00376,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,対象者・年代:女性向け,テーマ機械分類候補,R00376,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0695,CAT0069,A03,,就活,テーマ機械分類候補,R00377,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,転職,テーマ機械分類候補,R00379,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A06,,第二新卒 / 転職,テーマ機械分類候補,R00381,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0698,CAT0069,A03,,第二新卒 / 転職,テーマ機械分類候補,R00381,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A06,,第二新卒 / 転職,テーマ機械分類候補,R00382,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,第二新卒 / 転職,テーマ機械分類候補,R00382,https://my-best.com/categories/6154,条件と小分類の個別対応未検証
+N0699,CAT0069,A03,,転職,テーマ機械分類候補,R00383,https://my-best.com/presses?category=6154,条件と小分類の個別対応未検証
+N0702,CAT0075,A07,,国内 / 対応,テーマ機械分類候補,R00387,https://my-best.com/presses?category=2347,条件と小分類の個別対応未検証
+N0702,CAT0075,A09,,国内 / 対応,テーマ機械分類候補,R00387,https://my-best.com/presses?category=2347,条件と小分類の個別対応未検証
+N0590,CAT0081,A08,,1日,テーマ機械分類候補,R00409,https://my-best.com/11660,条件と小分類の個別対応未検証
+N0590,CAT0081,A06,,20代向け,テーマ機械分類候補,R00410,https://my-best.com/29520,条件と小分類の個別対応未検証
+N0590,CAT0081,A08,,20代向け,テーマ機械分類候補,R00410,https://my-best.com/29520,条件と小分類の個別対応未検証
+N0590,CAT0081,A06,,30代向け,テーマ機械分類候補,R00411,https://my-best.com/29521,条件と小分類の個別対応未検証
+N0590,CAT0081,A08,,30代向け,テーマ機械分類候補,R00411,https://my-best.com/29521,条件と小分類の個別対応未検証
+N0590,CAT0081,A06,,40代向け,テーマ機械分類候補,R00412,https://my-best.com/29522,条件と小分類の個別対応未検証
+N0590,CAT0081,A08,,40代向け,テーマ機械分類候補,R00412,https://my-best.com/29522,条件と小分類の個別対応未検証
+N0590,CAT0081,A06,,対象者・年代:50代向け,テーマ機械分類候補,R00413,https://my-best.com/presses?category=2357,条件と小分類の個別対応未検証
+N0590,CAT0081,A08,,対象者・年代:50代向け,テーマ機械分類候補,R00413,https://my-best.com/presses?category=2357,条件と小分類の個別対応未検証
+N0588,CAT0081,A09,,iPhone,テーマ機械分類候補,R00414,https://my-best.com/presses?category=2357,条件と小分類の個別対応未検証
+N0588,CAT0081,A03,,ペット,テーマ機械分類候補,R00419,https://my-best.com/presses?category=2357,条件と小分類の個別対応未検証
+N0588,CAT0081,A05,,対象者・年代:女性,テーマ機械分類候補,R00422,https://my-best.com/presses?category=2357,条件と小分類の個別対応未検証
+N0590,CAT0081,A01,,安い,テーマ機械分類候補,R00424,https://my-best.com/35495,条件と小分類の個別対応未検証
+N0590,CAT0081,A08,,安い,テーマ機械分類候補,R00424,https://my-best.com/35495,条件と小分類の個別対応未検証
+N0588,CAT0081,A07,,海外 / 旅行,テーマ機械分類候補,R00427,https://my-best.com/presses?category=2357,条件と小分類の個別対応未検証
+N0588,CAT0081,A03,,海外 / 旅行,テーマ機械分類候補,R00427,https://my-best.com/presses?category=2357,条件と小分類の個別対応未検証
+N0588,CAT0081,A03,,ペット,テーマ機械分類候補,R00428,https://my-best.com/presses?category=2357,条件と小分類の個別対応未検証
+N0588,CAT0081,A03,,ペット,テーマ機械分類候補,R00429,https://my-best.com/presses?category=2357,条件と小分類の個別対応未検証
+N0590,CAT0081,A08,,自動,テーマ機械分類候補,R00431,https://my-best.com/4828,条件と小分類の個別対応未検証
+N0128,CAT0087,A11,,おしゃれ,テーマ機械分類候補,R00434,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0130,CAT0087,A02,,エブリィフレシャス,テーマ機械分類候補,R00438,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0133,CAT0087,A02,,プレミアムウォーター,テーマ機械分類候補,R00443,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0128,CAT0087,A03,,ペット,テーマ機械分類候補,R00444,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0128,CAT0087,A05,,一人暮らし,テーマ機械分類候補,R00445,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0135,CAT0087,A02,,信濃湧水,テーマ機械分類候補,R00446,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0128,CAT0087,A10,,卓上,テーマ機械分類候補,R00447,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0128,CAT0087,A01,,価格・予算:安い,テーマ機械分類候補,R00449,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0136,CAT0087,A02,,富士の湧水,テーマ機械分類候補,R00450,https://my-best.com/categories/6153,条件と小分類の個別対応未検証
+N0128,CAT0087,A04,,オフィス,テーマ機械分類候補,R00452,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0134,CAT0087,A06,,対象者・年代:赤ちゃん,テーマ機械分類候補,R00456,https://my-best.com/presses?category=6153,条件と小分類の個別対応未検証
+N0501,CAT0092,A03,,トレーニング,テーマ機械分類候補,R00463,https://my-best.com/presses?category=998,条件と小分類の個別対応未検証
+N0506,CAT0092,A10,,厚手,テーマ機械分類候補,R00474,https://my-best.com/presses?category=998,条件と小分類の個別対応未検証
+N0507,CAT0092,A08,,洗浄,テーマ機械分類候補,R00475,https://my-best.com/presses?category=998,条件と小分類の個別対応未検証
+N0508,CAT0092,A12,,夏用,テーマ機械分類候補,R00476,https://my-best.com/presses?category=998,条件と小分類の個別対応未検証
+N0510,CAT0092,A10,,折りたたみ,テーマ機械分類候補,R00477,https://my-best.com/presses?category=998,条件と小分類の個別対応未検証
+N0511,CAT0092,A10,,折りたたみ,テーマ機械分類候補,R00478,https://my-best.com/categories/998,条件と小分類の個別対応未検証
+N0517,CAT0092,A08,,カバー,テーマ機械分類候補,R00484,https://my-best.com/presses?category=998,条件と小分類の個別対応未検証
+N0518,CAT0092,A10,,長方形,テーマ機械分類候補,R00485,https://my-best.com/categories/998,条件と小分類の個別対応未検証
+N1014,CAT0098,A08,,特徴・性能:グルテンフリー,テーマ機械分類候補,R00496,https://my-best.com/presses?category=1974,条件と小分類の個別対応未検証
+N1018,CAT0098,A03,,ダイエット,テーマ機械分類候補,R00500,https://my-best.com/presses?category=1974,条件と小分類の個別対応未検証
+N1022,CAT0098,A12,,おせち,テーマ機械分類候補,R00503,https://my-best.com/presses?category=1974,条件と小分類の個別対応未検証
+N1025,CAT0098,A12,,おせち,テーマ機械分類候補,R00505,https://my-best.com/presses?category=1974,条件と小分類の個別対応未検証
+N1033,CAT0098,A12,,おせち,テーマ機械分類候補,R00514,https://my-best.com/categories/1974,条件と小分類の個別対応未検証
+N1005,CAT0098,A01,,価格・予算:高級,テーマ機械分類候補,R00515,https://my-best.com/presses?category=1974,条件と小分類の個別対応未検証
+N1028,CAT0098,A01,,価格・予算:高級な,テーマ機械分類候補,R00516,https://my-best.com/presses?category=1974,条件と小分類の個別対応未検証
+N0368,CAT0104,A03,,ギフト,テーマ機械分類候補,R00525,https://my-best.com/presses?category=1756,条件と小分類の個別対応未検証
+N0370,CAT0104,A05,,対象者・年代:初心者向け,テーマ機械分類候補,R00529,https://my-best.com/presses?category=1756,条件と小分類の個別対応未検証
+N0370,CAT0104,A01,,価格・予算:安い,テーマ機械分類候補,R00530,https://my-best.com/presses?category=1756,条件と小分類の個別対応未検証
+N0370,CAT0104,A07,,島根,テーマ機械分類候補,R00531,https://my-best.com/categories/1756,条件と小分類の個別対応未検証
+N0375,CAT0104,A11,,白,テーマ機械分類候補,R00537,https://my-best.com/presses?category=1756,条件と小分類の個別対応未検証
+N0370,CAT0104,A07,,石川,テーマ機械分類候補,R00538,https://my-best.com/presses?category=1756,条件と小分類の個別対応未検証
+N0361,CAT0104,A01,,価格・予算:高級,テーマ機械分類候補,R00543,https://my-best.com/presses?category=1756,条件と小分類の個別対応未検証
+N0372,CAT0104,A01,,価格・予算:高級,テーマ機械分類候補,R00544,https://my-best.com/presses?category=1756,条件と小分類の個別対応未検証
+N0379,CAT0104,A01,,価格・予算:高級,テーマ機械分類候補,R00545,https://my-best.com/presses?category=1756,条件と小分類の個別対応未検証
+N0038,CAT0110,A03,,アウトドア,テーマ機械分類候補,R00549,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0039,CAT0110,A03,,利用シーン・目的:キャンプ用,テーマ機械分類候補,R00550,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0039,CAT0110,A04,,利用シーン・目的:キャンプ用,テーマ機械分類候補,R00550,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0046,CAT0110,A03,,利用シーン・目的:キャンプ用,テーマ機械分類候補,R00551,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0046,CAT0110,A04,,利用シーン・目的:キャンプ用,テーマ機械分類候補,R00551,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0040,CAT0110,A03,,キャンプ,テーマ機械分類候補,R00552,https://my-best.com/categories/2273,条件と小分類の個別対応未検証
+N0040,CAT0110,A04,,キャンプ,テーマ機械分類候補,R00552,https://my-best.com/categories/2273,条件と小分類の個別対応未検証
+N0057,CAT0110,A07,,タイ,テーマ機械分類候補,R00559,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0050,CAT0110,A08,,レイン,テーマ機械分類候補,R00561,https://my-best.com/categories/2273,条件と小分類の個別対応未検証
+N0049,CAT0110,A02,,ワークマン / レイン,テーマ機械分類候補,R00565,https://my-best.com/categories/2273,条件と小分類の個別対応未検証
+N0049,CAT0110,A08,,ワークマン / レイン,テーマ機械分類候補,R00565,https://my-best.com/categories/2273,条件と小分類の個別対応未検証
+N0058,CAT0110,A10,,卓上,テーマ機械分類候補,R00569,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0059,CAT0110,A12,,夏用,テーマ機械分類候補,R00570,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0057,CAT0110,A10,,小型,テーマ機械分類候補,R00571,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0063,CAT0110,A03,,登山,テーマ機械分類候補,R00575,https://my-best.com/categories/2273,条件と小分類の個別対応未検証
+N0064,CAT0110,A08,,レイン,テーマ機械分類候補,R00576,https://my-best.com/presses?category=2273,条件と小分類の個別対応未検証
+N0005,CAT0116,A11,,シルバー,テーマ機械分類候補,R00580,https://my-best.com/presses?category=2067,条件と小分類の個別対応未検証
+N0007,CAT0116,A07,,タイ / 洗浄,テーマ機械分類候補,R00582,https://my-best.com/presses?category=2067,条件と小分類の個別対応未検証
+N0007,CAT0116,A08,,タイ / 洗浄,テーマ機械分類候補,R00582,https://my-best.com/presses?category=2067,条件と小分類の個別対応未検証
+N0009,CAT0116,A03,,プレゼント,テーマ機械分類候補,R00583,https://my-best.com/presses?category=2067,条件と小分類の個別対応未検証
+N0002,CAT0116,A02,,マキタ,テーマ機械分類候補,R00585,https://my-best.com/categories/2067,条件と小分類の個別対応未検証
+N0025,CAT0116,A02,,マキタ,テーマ機械分類候補,R00586,https://my-best.com/presses?category=2067,条件と小分類の個別対応未検証
+N0013,CAT0116,A08,,充電式,テーマ機械分類候補,R00589,https://my-best.com/categories/2067,条件と小分類の個別対応未検証
+N0027,CAT0116,A06,,対象者・年代:子ども用,テーマ機械分類候補,R00592,https://my-best.com/presses?category=2067,条件と小分類の個別対応未検証
+N0018,CAT0116,A10,,小型,テーマ機械分類候補,R00596,https://my-best.com/presses?category=2067,条件と小分類の個別対応未検証
+N0019,CAT0116,A10,,小型,テーマ機械分類候補,R00597,https://my-best.com/presses?category=2067,条件と小分類の個別対応未検証
+N0565,CAT0122,A11,,おしゃれ,テーマ機械分類候補,R00606,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0566,CAT0122,A11,,おしゃれ / 寝室,テーマ機械分類候補,R00607,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0566,CAT0122,A04,,おしゃれ / 寝室,テーマ機械分類候補,R00607,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0567,CAT0122,A03,,アウトドア,テーマ機械分類候補,R00608,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0585,CAT0122,A03,,利用シーン・目的:キッチン用,テーマ機械分類候補,R00611,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0585,CAT0122,A04,,利用シーン・目的:キッチン用,テーマ機械分類候補,R00611,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0572,CAT0122,A03,,キッチン,テーマ機械分類候補,R00612,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0572,CAT0122,A04,,キッチン,テーマ機械分類候補,R00612,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0569,CAT0122,A01,,価格・予算:安い,テーマ機械分類候補,R00623,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0569,CAT0122,A08,,価格・予算:安い,テーマ機械分類候補,R00623,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0582,CAT0122,A04,,寝室,テーマ機械分類候補,R00624,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0583,CAT0122,A04,,屋外,テーマ機械分類候補,R00625,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0584,CAT0122,A08,,自動,テーマ機械分類候補,R00626,https://my-best.com/presses?category=2299,条件と小分類の個別対応未検証
+N0105,CAT0128,A10,,L字,テーマ機械分類候補,R00631,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0107,CAT0128,A01,,安い / おしゃれ,テーマ機械分類候補,R00633,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0107,CAT0128,A11,,安い / おしゃれ,テーマ機械分類候補,R00633,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0110,CAT0128,A10,,ガラス,テーマ機械分類候補,R00636,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0112,CAT0128,A12,,クリスマス,テーマ機械分類候補,R00638,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0113,CAT0128,A10,,ケース,テーマ機械分類候補,R00639,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0115,CAT0128,A10,,セミダブル,テーマ機械分類候補,R00641,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0121,CAT0128,A06,,子ども,テーマ機械分類候補,R00647,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0122,CAT0128,A10,,折りたたみ,テーマ機械分類候補,R00648,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0124,CAT0128,A12,,正月,テーマ機械分類候補,R00650,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0125,CAT0128,A01,,価格・予算:高級な,テーマ機械分類候補,R00652,https://my-best.com/presses?category=1094,条件と小分類の個別対応未検証
+N0520,CAT0134,A09,,Wi-Fi / ペット,テーマ機械分類候補,R00653,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0520,CAT0134,A03,,Wi-Fi / ペット,テーマ機械分類候補,R00653,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0525,CAT0134,A05,,猫用 / プラスチック,テーマ機械分類候補,R00658,https://my-best.com/categories/628,条件と小分類の個別対応未検証
+N0525,CAT0134,A10,,猫用 / プラスチック,テーマ機械分類候補,R00658,https://my-best.com/categories/628,条件と小分類の個別対応未検証
+N0526,CAT0134,A03,,ペット,テーマ機械分類候補,R00659,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0527,CAT0134,A03,,ペット,テーマ機械分類候補,R00660,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0528,CAT0134,A03,,ペット,テーマ機械分類候補,R00661,https://my-best.com/categories/628,条件と小分類の個別対応未検証
+N0529,CAT0134,A03,,ペット,テーマ機械分類候補,R00662,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0530,CAT0134,A03,,ペット / ライブ,テーマ機械分類候補,R00663,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0530,CAT0134,A04,,ペット / ライブ,テーマ機械分類候補,R00663,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0531,CAT0134,A08,,伸縮,テーマ機械分類候補,R00664,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0541,CAT0134,A05,,価格・予算:安い,テーマ機械分類候補,R00665,https://my-best.com/categories/628,条件と小分類の個別対応未検証
+N0541,CAT0134,A01,,価格・予算:安い,テーマ機械分類候補,R00665,https://my-best.com/categories/628,条件と小分類の個別対応未検証
+N0532,CAT0134,A05,,犬用,テーマ機械分類候補,R00666,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0533,CAT0134,A05,,猫用,テーマ機械分類候補,R00667,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0534,CAT0134,A12,,冬用,テーマ機械分類候補,R00668,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0536,CAT0134,A05,,犬用,テーマ機械分類候補,R00670,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0537,CAT0134,A05,,犬用,テーマ機械分類候補,R00671,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0538,CAT0134,A05,,犬用,テーマ機械分類候補,R00672,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0539,CAT0134,A05,,犬用,テーマ機械分類候補,R00673,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0541,CAT0134,A05,,猫用,テーマ機械分類候補,R00674,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0542,CAT0134,A05,,猫用,テーマ機械分類候補,R00675,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0543,CAT0134,A05,,猫用,テーマ機械分類候補,R00676,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0544,CAT0134,A05,,猫用 / 自動,テーマ機械分類候補,R00677,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0544,CAT0134,A08,,猫用 / 自動,テーマ機械分類候補,R00677,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0545,CAT0134,A05,,猫用 / 自動,テーマ機械分類候補,R00678,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0545,CAT0134,A08,,猫用 / 自動,テーマ機械分類候補,R00678,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0540,CAT0134,A05,,特徴・性能:電動,テーマ機械分類候補,R00679,https://my-best.com/categories/628,条件と小分類の個別対応未検証
+N0546,CAT0134,A05,,猫用,テーマ機械分類候補,R00680,https://my-best.com/presses?category=628,条件と小分類の個別対応未検証
+N0143,CAT0140,A03,,撮影,テーマ機械分類候補,R00687,https://my-best.com/presses?category=234,条件と小分類の個別対応未検証
+N0144,CAT0140,A09,,Wi-Fi,テーマ機械分類候補,R00688,https://my-best.com/presses?category=234,条件と小分類の個別対応未検証
+N0156,CAT0140,A04,,ライブ,テーマ機械分類候補,R00698,https://my-best.com/categories/234,条件と小分類の個別対応未検証
+N0163,CAT0140,A05,,利用シーン・目的:介護用,テーマ機械分類候補,R00699,https://my-best.com/presses?category=234,条件と小分類の個別対応未検証
+N0163,CAT0140,A03,,利用シーン・目的:介護用,テーマ機械分類候補,R00699,https://my-best.com/presses?category=234,条件と小分類の個別対応未検証
+N0157,CAT0140,A05,,対象者・年代:初心者,テーマ機械分類候補,R00700,https://my-best.com/presses?category=234,条件と小分類の個別対応未検証
+N0158,CAT0140,A03,,撮影,テーマ機械分類候補,R00701,https://my-best.com/presses?category=234,条件と小分類の個別対応未検証
+N0148,CAT0140,A01,,価格・予算:安い,テーマ機械分類候補,R00703,https://my-best.com/presses?category=234,条件と小分類の個別対応未検証
+N0160,CAT0140,A04,,屋外,テーマ機械分類候補,R00704,https://my-best.com/presses?category=234,条件と小分類の個別対応未検証
+N0146,CAT0140,A01,,価格・予算:高級,テーマ機械分類候補,R00708,https://my-best.com/categories/234,条件と小分類の個別対応未検証
+N0332,CAT0146,A06,,子ども,テーマ機械分類候補,R00710,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0324,CAT0146,A09,,iPhone / ガラス,テーマ機械分類候補,R00711,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0324,CAT0146,A10,,iPhone / ガラス,テーマ機械分類候補,R00711,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0325,CAT0146,A09,,iPhone,テーマ機械分類候補,R00712,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0326,CAT0146,A09,,iPhone / ガラス,テーマ機械分類候補,R00713,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0326,CAT0146,A10,,iPhone / ガラス,テーマ機械分類候補,R00713,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0327,CAT0146,A09,,iPhone / ケース,テーマ機械分類候補,R00714,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0327,CAT0146,A10,,iPhone / ケース,テーマ機械分類候補,R00714,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0321,CAT0146,A09,,MagSafe,テーマ機械分類候補,R00715,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0323,CAT0146,A09,,USB,テーマ機械分類候補,R00717,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0329,CAT0146,A03,,ゲーミング,テーマ機械分類候補,R00718,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0336,CAT0146,A08,,特徴・性能:ワイヤレス,テーマ機械分類候補,R00723,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0337,CAT0146,A09,,iPhone / ガラス,テーマ機械分類候補,R00727,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0337,CAT0146,A10,,iPhone / ガラス,テーマ機械分類候補,R00727,https://my-best.com/presses?category=574,条件と小分類の個別対応未検証
+N0857,CAT0151,A09,,HDMI,テーマ機械分類候補,R00729,https://my-best.com/categories/460,条件と小分類の個別対応未検証
+N0858,CAT0151,A04,,ライブ,テーマ機械分類候補,R00730,https://my-best.com/presses?category=460,条件と小分類の個別対応未検証
+N0864,CAT0151,A04,,ライブ,テーマ機械分類候補,R00734,https://my-best.com/presses?category=460,条件と小分類の個別対応未検証
+N0865,CAT0151,A04,,ライブ,テーマ機械分類候補,R00735,https://my-best.com/presses?category=460,条件と小分類の個別対応未検証
+N0869,CAT0151,A08,,レイン,テーマ機械分類候補,R00739,https://my-best.com/presses?category=460,条件と小分類の個別対応未検証
+N0873,CAT0151,A04,,ライブ,テーマ機械分類候補,R00741,https://my-best.com/presses?category=460,条件と小分類の個別対応未検証
+N0874,CAT0151,A04,,ライブ,テーマ機械分類候補,R00743,https://my-best.com/presses?category=460,条件と小分類の個別対応未検証
+N0865,CAT0151,A04,,特徴・性能:日本製,テーマ機械分類候補,R00746,https://my-best.com/presses?category=460,条件と小分類の個別対応未検証
+N0880,CAT0151,A07,,タイ,テーマ機械分類候補,R00753,https://my-best.com/presses?category=460,条件と小分類の個別対応未検証
+N0882,CAT0151,A11,,黒,テーマ機械分類候補,R00755,https://my-best.com/presses?category=460,条件と小分類の個別対応未検証
+N0883,CAT0157,A10,,1号,テーマ機械分類候補,R00756,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0889,CAT0157,A02,,シマノ,テーマ機械分類候補,R00762,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0893,CAT0157,A07,,タイ,テーマ機械分類候補,R00766,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0894,CAT0157,A07,,タイ,テーマ機械分類候補,R00767,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0895,CAT0157,A07,,タイ,テーマ機械分類候補,R00768,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0899,CAT0157,A07,,タイ,テーマ機械分類候補,R00772,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0906,CAT0157,A06,,子供,テーマ機械分類候補,R00779,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0907,CAT0157,A03,,釣り,テーマ機械分類候補,R00780,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0907,CAT0157,A04,,釣り,テーマ機械分類候補,R00780,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0908,CAT0157,A05,,初心者 / 釣り,テーマ機械分類候補,R00781,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0908,CAT0157,A03,,初心者 / 釣り,テーマ機械分類候補,R00781,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0908,CAT0157,A04,,初心者 / 釣り,テーマ機械分類候補,R00781,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0909,CAT0157,A03,,釣り,テーマ機械分類候補,R00782,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0909,CAT0157,A04,,釣り,テーマ機械分類候補,R00782,https://my-best.com/presses?category=939,条件と小分類の個別対応未検証
+N0299,CAT0163,A06,,1歳,テーマ機械分類候補,R00784,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0313,CAT0163,A07,,サイズ・容量:26インチ,テーマ機械分類候補,R00785,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0313,CAT0163,A10,,サイズ・容量:26インチ,テーマ機械分類候補,R00785,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0301,CAT0163,A11,,おしゃれ,テーマ機械分類候補,R00786,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0306,CAT0163,A03,,ランニング,テーマ機械分類候補,R00790,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0307,CAT0163,A03,,トレーニング,テーマ機械分類候補,R00791,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0311,CAT0163,A02,,パナソニック,テーマ機械分類候補,R00794,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0308,CAT0163,A05,,対象者・年代:メンズ,テーマ機械分類候補,R00796,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0300,CAT0163,A03,,利用シーン・目的:ランニング用,テーマ機械分類候補,R00797,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0304,CAT0163,A03,,利用シーン・目的:ランニング用,テーマ機械分類候補,R00798,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0312,CAT0163,A06,,対象者・年代:子ども用,テーマ機械分類候補,R00800,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0302,CAT0163,A01,,価格・予算:安い; 特徴・性能:電動,テーマ機械分類候補,R00801,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0317,CAT0163,A08,,静か,テーマ機械分類候補,R00803,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0318,CAT0163,A08,,静か / ランニング,テーマ機械分類候補,R00804,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0318,CAT0163,A03,,静か / ランニング,テーマ機械分類候補,R00804,https://my-best.com/presses?category=701,条件と小分類の個別対応未検証
+N0833,CAT0169,A10,,ケース,テーマ機械分類候補,R00809,https://my-best.com/categories/1382,条件と小分類の個別対応未検証
+N0834,CAT0169,A10,,ケース,テーマ機械分類候補,R00810,https://my-best.com/categories/1382,条件と小分類の個別対応未検証
+N0836,CAT0169,A10,,ケース,テーマ機械分類候補,R00812,https://my-best.com/presses?category=1382,条件と小分類の個別対応未検証
+N0844,CAT0169,A10,,ケース,テーマ機械分類候補,R00820,https://my-best.com/presses?category=1382,条件と小分類の個別対応未検証
+N0848,CAT0169,A10,,ケース,テーマ機械分類候補,R00823,https://my-best.com/categories/1382,条件と小分類の個別対応未検証
+N0849,CAT0169,A10,,ケース,テーマ機械分類候補,R00824,https://my-best.com/categories/1382,条件と小分類の個別対応未検証
+N0852,CAT0169,A04,,室内,テーマ機械分類候補,R00827,https://my-best.com/presses?category=1382,条件と小分類の個別対応未検証
+N0068,CAT0175,A03,,ダイエット,テーマ機械分類候補,R00835,https://my-best.com/presses?category=584,条件と小分類の個別対応未検証
+N0072,CAT0175,A03,,配信,テーマ機械分類候補,R00839,https://my-best.com/presses?category=584,条件と小分類の個別対応未検証
+N0078,CAT0175,A03,,婚活,テーマ機械分類候補,R00845,https://my-best.com/presses?category=584,条件と小分類の個別対応未検証
+N0083,CAT0175,A03,,勉強,テーマ機械分類候補,R00850,https://my-best.com/presses?category=584,条件と小分類の個別対応未検証
+N0084,CAT0175,A03,,育児,テーマ機械分類候補,R00851,https://my-best.com/presses?category=584,条件と小分類の個別対応未検証
+N0339,CAT0181,A09,,Switch / ケース,テーマ機械分類候補,R00857,https://my-best.com/categories/2243,条件と小分類の個別対応未検証
+N0339,CAT0181,A10,,Switch / ケース,テーマ機械分類候補,R00857,https://my-best.com/categories/2243,条件と小分類の個別対応未検証
+N0341,CAT0181,A09,,PS4,テーマ機械分類候補,R00859,https://my-best.com/presses?category=2243,条件と小分類の個別対応未検証
+N0342,CAT0181,A09,,PS4,テーマ機械分類候補,R00860,https://my-best.com/presses?category=2243,条件と小分類の個別対応未検証
+N0347,CAT0181,A09,,利用シーン・目的:PS5対応; 特徴・性能:ワイヤレス,テーマ機械分類候補,R00861,https://my-best.com/presses?category=2243,条件と小分類の個別対応未検証
+N0358,CAT0181,A09,,利用シーン・目的:PS5対応,テーマ機械分類候補,R00862,https://my-best.com/presses?category=2243,条件と小分類の個別対応未検証
+N0343,CAT0181,A09,,Switch,テーマ機械分類候補,R00863,https://my-best.com/presses?category=2243,条件と小分類の個別対応未検証
+N0344,CAT0181,A09,,Switch,テーマ機械分類候補,R00864,https://my-best.com/presses?category=2243,条件と小分類の個別対応未検証
+N0345,CAT0181,A09,,Switch,テーマ機械分類候補,R00865,https://my-best.com/presses?category=2243,条件と小分類の個別対応未検証
+N0350,CAT0181,A04,,ライブ,テーマ機械分類候補,R00869,https://my-best.com/presses?category=2243,条件と小分類の個別対応未検証
+N0733,CAT0187,A06,,1歳,テーマ機械分類候補,R00877,https://my-best.com/categories/585,条件と小分類の個別対応未検証
+N0737,CAT0187,A03,,ビジネス,テーマ機械分類候補,R00881,https://my-best.com/presses?category=585,条件と小分類の個別対応未検証
+N0463,CAT0192,A10,,2w,テーマ機械分類候補,R00900,https://my-best.com/categories/284,条件と小分類の個別対応未検証
+N0465,CAT0192,A11,,おしゃれ,テーマ機械分類候補,R00902,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0466,CAT0192,A11,,かわいい,テーマ機械分類候補,R00903,https://my-best.com/categories/284,条件と小分類の個別対応未検証
+N0468,CAT0192,A10,,ケース,テーマ機械分類候補,R00904,https://my-best.com/categories/284,条件と小分類の個別対応未検証
+N0476,CAT0192,A03,,ビジネス,テーマ機械分類候補,R00911,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0467,CAT0192,A05,,対象者・年代:メンズ,テーマ機械分類候補,R00914,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0487,CAT0192,A05,,対象者・年代:メンズ向け,テーマ機械分類候補,R00915,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0487,CAT0192,A10,,対象者・年代:メンズ向け,テーマ機械分類候補,R00915,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0481,CAT0192,A05,,対象者・年代:メンズ用,テーマ機械分類候補,R00916,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0486,CAT0192,A05,,対象者・年代:メンズ,テーマ機械分類候補,R00917,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0477,CAT0192,A02,,リーバイス / ブラック,テーマ機械分類候補,R00918,https://my-best.com/categories/284,条件と小分類の個別対応未検証
+N0477,CAT0192,A11,,リーバイス / ブラック,テーマ機械分類候補,R00918,https://my-best.com/categories/284,条件と小分類の個別対応未検証
+N0471,CAT0192,A05,,対象者・年代:レディース,テーマ機械分類候補,R00919,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0478,CAT0192,A05,,対象者・年代:レディース,テーマ機械分類候補,R00920,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0476,CAT0192,A05,,対象者・年代:レディース向け,テーマ機械分類候補,R00921,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0476,CAT0192,A03,,対象者・年代:レディース向け,テーマ機械分類候補,R00921,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0482,CAT0192,A10,,折りたたみ,テーマ機械分類候補,R00922,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0484,CAT0192,A11,,白,テーマ機械分類候補,R00923,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0487,CAT0192,A10,,革製,テーマ機械分類候補,R00925,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0483,CAT0192,A01,,価格・予算:高級な,テーマ機械分類候補,R00926,https://my-best.com/categories/284,条件と小分類の個別対応未検証
+N0488,CAT0192,A11,,黒,テーマ機械分類候補,R00927,https://my-best.com/presses?category=284,条件と小分類の個別対応未検証
+N0489,CAT0192,A11,,黒,テーマ機械分類候補,R00928,https://my-best.com/categories/284,条件と小分類の個別対応未検証
+N0945,CAT0198,A08,,防水,テーマ機械分類候補,R00929,https://my-best.com/categories/2196,条件と小分類の個別対応未検証
+N0935,CAT0198,A04,,ベランダ,テーマ機械分類候補,R00930,https://my-best.com/categories/2196,条件と小分類の個別対応未検証
+N0918,CAT0198,A03,,利用シーン・目的:ランニング用,テーマ機械分類候補,R00931,https://my-best.com/categories/2196,条件と小分類の個別対応未検証
+N0948,CAT0198,A08,,利用シーン・目的:衣類用; 特徴・性能:防水,テーマ機械分類候補,R00932,https://my-best.com/categories/2196,条件と小分類の個別対応未検証
+N0948,CAT0198,A08,,特徴・性能:防水,テーマ機械分類候補,R00933,https://my-best.com/categories/2196,条件と小分類の個別対応未検証
+N0948,CAT0198,A08,,利用シーン・目的:革靴用; 特徴・性能:防水,テーマ機械分類候補,R00934,https://my-best.com/categories/2196,条件と小分類の個別対応未検証
+N0262,CAT0204,A08,,UVカット,テーマ機械分類候補,R00937,https://my-best.com/presses?category=1371,条件と小分類の個別対応未検証
+N0265,CAT0204,A10,,ケース,テーマ機械分類候補,R00940,https://my-best.com/presses?category=1371,条件と小分類の個別対応未検証
+N0267,CAT0204,A10,,2w,テーマ機械分類候補,R00942,https://my-best.com/presses?category=1371,条件と小分類の個別対応未検証
+N0268,CAT0204,A08,,洗浄,テーマ機械分類候補,R00943,https://my-best.com/presses?category=1371,条件と小分類の個別対応未検証
+N0264,CAT0204,A11,,ピンク,テーマ機械分類候補,R00946,https://my-best.com/presses?category=1371,条件と小分類の個別対応未検証
+N0271,CAT0204,A10,,2w,テーマ機械分類候補,R00948,https://my-best.com/presses?category=1371,条件と小分類の個別対応未検証
+N0264,CAT0204,A05,,対象者・年代:初心者向け,テーマ機械分類候補,R00953,https://my-best.com/presses?category=1371,条件と小分類の個別対応未検証
+N0264,CAT0204,A01,,価格・予算:安い,テーマ機械分類候補,R00954,https://my-best.com/categories/1371,条件と小分類の個別対応未検証
+N0275,CAT0204,A02,,TOPARDS,テーマ機械分類候補,R00955,https://my-best.com/presses?category=1371,条件と小分類の個別対応未検証
+N0819,CAT0210,A06,,対象者・年代:20代向け,テーマ機械分類候補,R00957,https://my-best.com/presses?category=1735,条件と小分類の個別対応未検証
+N0806,CAT0210,A01,,30万円台,テーマ機械分類候補,R00958,https://my-best.com/presses?category=1735,条件と小分類の個別対応未検証
+N0819,CAT0210,A06,,対象者・年代:30代向け,テーマ機械分類候補,R00959,https://my-best.com/presses?category=1735,条件と小分類の個別対応未検証
+N0807,CAT0210,A02,,Apple / Apple Watch,テーマ機械分類候補,R00960,https://my-best.com/categories/1735,条件と小分類の個別対応未検証
+N0807,CAT0210,A09,,Apple / Apple Watch,テーマ機械分類候補,R00960,https://my-best.com/categories/1735,条件と小分類の個別対応未検証
+N0808,CAT0210,A08,,UVカット,テーマ機械分類候補,R00961,https://my-best.com/categories/1735,条件と小分類の個別対応未検証
+N0815,CAT0210,A10,,シリコン,テーマ機械分類候補,R00968,https://my-best.com/categories/1735,条件と小分類の個別対応未検証
+N0817,CAT0210,A02,,Apple / Apple Watch,テーマ機械分類候補,R00970,https://my-best.com/presses?category=1735,条件と小分類の個別対応未検証
+N0817,CAT0210,A09,,Apple / Apple Watch,テーマ機械分類候補,R00970,https://my-best.com/presses?category=1735,条件と小分類の個別対応未検証
+N0825,CAT0210,A02,,スント,テーマ機械分類候補,R00971,https://my-best.com/categories/1735,条件と小分類の個別対応未検証
+N0814,CAT0210,A05,,対象者・年代:メンズ用,テーマ機械分類候補,R00976,https://my-best.com/presses?category=1735,条件と小分類の個別対応未検証
+N0814,CAT0210,A06,,対象者・年代:子ども用,テーマ機械分類候補,R00978,https://my-best.com/categories/1735,条件と小分類の個別対応未検証
+N0814,CAT0210,A01,,価格・予算:安い,テーマ機械分類候補,R00979,https://my-best.com/presses?category=1735,条件と小分類の個別対応未検証
+N0188,CAT0215,A06,,2歳 / プレゼント / クリスマス,テーマ機械分類候補,R00985,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0188,CAT0215,A03,,2歳 / プレゼント / クリスマス,テーマ機械分類候補,R00985,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0188,CAT0215,A12,,2歳 / プレゼント / クリスマス,テーマ機械分類候補,R00985,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0189,CAT0215,A06,,対象者・年代:40代; 対象者・年代:男性,テーマ機械分類候補,R00986,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0189,CAT0215,A05,,対象者・年代:40代; 対象者・年代:男性,テーマ機械分類候補,R00986,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0189,CAT0215,A03,,対象者・年代:40代; 対象者・年代:男性,テーマ機械分類候補,R00986,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0189,CAT0215,A12,,対象者・年代:40代; 対象者・年代:男性,テーマ機械分類候補,R00986,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0189,CAT0215,A06,,対象者・年代:40代; 対象者・年代:女性,テーマ機械分類候補,R00987,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0189,CAT0215,A05,,対象者・年代:40代; 対象者・年代:女性,テーマ機械分類候補,R00987,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0189,CAT0215,A03,,対象者・年代:40代; 対象者・年代:女性,テーマ機械分類候補,R00987,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0189,CAT0215,A12,,対象者・年代:40代; 対象者・年代:女性,テーマ機械分類候補,R00987,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0191,CAT0215,A03,,プレゼント / クリスマス,テーマ機械分類候補,R00989,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0191,CAT0215,A12,,プレゼント / クリスマス,テーマ機械分類候補,R00989,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0192,CAT0215,A11,,ホワイト,テーマ機械分類候補,R00990,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0193,CAT0215,A03,,プレゼント / 誕生日,テーマ機械分類候補,R00991,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0193,CAT0215,A12,,プレゼント / 誕生日,テーマ機械分類候補,R00991,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0194,CAT0215,A12,,出産,テーマ機械分類候補,R00992,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0195,CAT0215,A03,,プレゼント / 出産,テーマ機械分類候補,R00993,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0195,CAT0215,A12,,プレゼント / 出産,テーマ機械分類候補,R00993,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0196,CAT0215,A12,,出産,テーマ機械分類候補,R00994,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0197,CAT0215,A07,,北海道,テーマ機械分類候補,R00995,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0197,CAT0215,A07,,大阪,テーマ機械分類候補,R00996,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0198,CAT0215,A03,,プレゼント / 誕生日,テーマ機械分類候補,R00997,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0198,CAT0215,A12,,プレゼント / 誕生日,テーマ機械分類候補,R00997,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0197,CAT0215,A07,,広島,テーマ機械分類候補,R00998,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0199,CAT0215,A03,,プレゼント,テーマ機械分類候補,R00999,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0200,CAT0215,A03,,ギフト,テーマ機械分類候補,R01000,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0197,CAT0215,A07,,沖縄,テーマ機械分類候補,R01002,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0202,CAT0215,A03,,ギフト / 父の日,テーマ機械分類候補,R01003,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0202,CAT0215,A12,,ギフト / 父の日,テーマ機械分類候補,R01003,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0203,CAT0215,A12,,入学,テーマ機械分類候補,R01004,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0204,CAT0215,A12,,結婚,テーマ機械分類候補,R01005,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0205,CAT0215,A03,,ギフト / 結婚,テーマ機械分類候補,R01006,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0205,CAT0215,A12,,ギフト / 結婚,テーマ機械分類候補,R01006,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0206,CAT0215,A12,,結婚,テーマ機械分類候補,R01007,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0207,CAT0215,A03,,ギフト / 結婚,テーマ機械分類候補,R01008,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0207,CAT0215,A12,,ギフト / 結婚,テーマ機械分類候補,R01008,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0208,CAT0215,A12,,結婚,テーマ機械分類候補,R01009,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0209,CAT0215,A12,,結婚,テーマ機械分類候補,R01010,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0210,CAT0215,A12,,結婚,テーマ機械分類候補,R01011,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0197,CAT0215,A07,,長崎,テーマ機械分類候補,R01012,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0197,CAT0215,A07,,青森,テーマ機械分類候補,R01013,https://my-best.com/presses?category=2384,条件と小分類の個別対応未検証
+N0211,CAT0215,A03,,プレゼント / 白 / クリスマス,テーマ機械分類候補,R01014,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0211,CAT0215,A11,,プレゼント / 白 / クリスマス,テーマ機械分類候補,R01014,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0211,CAT0215,A12,,プレゼント / 白 / クリスマス,テーマ機械分類候補,R01014,https://my-best.com/categories/2384,条件と小分類の個別対応未検証
+N0725,CAT0221,A03,,ビジネス,テーマ機械分類候補,R01017,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0726,CAT0221,A07,,千葉,テーマ機械分類候補,R01018,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,博多 / 安い,テーマ機械分類候補,R01019,https://my-best.com/categories/5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A01,,博多 / 安い,テーマ機械分類候補,R01019,https://my-best.com/categories/5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,博多,テーマ機械分類候補,R01020,https://my-best.com/categories/5868,条件と小分類の個別対応未検証
+N0728,CAT0221,A07,,熱海,テーマ機械分類候補,R01021,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0728,CAT0221,A07,,富山,テーマ機械分類候補,R01022,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A03,,ビジネス,テーマ機械分類候補,R01023,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0727,CAT0221,A03,,旅行,テーマ機械分類候補,R01024,https://my-best.com/categories/5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,東京,テーマ機械分類候補,R01025,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,東京 / ビジネス,テーマ機械分類候補,R01026,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A03,,東京 / ビジネス,テーマ機械分類候補,R01026,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,東京 / 高級,テーマ機械分類候補,R01027,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A01,,東京 / 高級,テーマ機械分類候補,R01027,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,東京,テーマ機械分類候補,R01028,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0729,CAT0221,A07,,東京,テーマ機械分類候補,R01029,https://my-best.com/categories/5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,横浜 / ビジネス,テーマ機械分類候補,R01031,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A03,,横浜 / ビジネス,テーマ機械分類候補,R01031,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,沖縄 / おしゃれ,テーマ機械分類候補,R01032,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A11,,沖縄 / おしゃれ,テーマ機械分類候補,R01032,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,沖縄,テーマ機械分類候補,R01033,https://my-best.com/categories/5868,条件と小分類の個別対応未検証
+N0730,CAT0221,A07,,箱根 / ペット,テーマ機械分類候補,R01036,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0730,CAT0221,A03,,箱根 / ペット,テーマ機械分類候補,R01036,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0732,CAT0221,A07,,草津,テーマ機械分類候補,R01039,https://my-best.com/categories/5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,湯沢,テーマ機械分類候補,R01042,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A03,,ビジネス,テーマ機械分類候補,R01043,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A03,,ビジネス,テーマ機械分類候補,R01044,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A07,,鹿児島 / ビジネス,テーマ機械分類候補,R01045,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0725,CAT0221,A03,,鹿児島 / ビジネス,テーマ機械分類候補,R01045,https://my-best.com/presses?category=5868,条件と小分類の個別対応未検証
+N0031,CAT0228,A10,,Mサイズ,テーマ機械分類候補,R01047,https://my-best.com/presses?category=2403,条件と小分類の個別対応未検証
+N0031,CAT0228,A10,,Sサイズ,テーマ機械分類候補,R01048,https://my-best.com/presses?category=2403,条件と小分類の個別対応未検証
+N0031,CAT0228,A10,,XL,テーマ機械分類候補,R01049,https://my-best.com/presses?category=2403,条件と小分類の個別対応未検証
+N0031,CAT0228,A05,,対象者・年代:初心者向け,テーマ機械分類候補,R01059,https://my-best.com/presses?category=2403,条件と小分類の個別対応未検証
+N0031,CAT0228,A01,,価格・予算:安い,テーマ機械分類候補,R01060,https://my-best.com/presses?category=2403,条件と小分類の個別対応未検証
+N0035,CAT0228,A03,,トレーニング,テーマ機械分類候補,R01064,https://my-best.com/presses?category=2403,条件と小分類の個別対応未検証
+N0995,CAT0198,A06,,対象者・年代:子ども用,テーマ機械分類候補,R01065,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,ブランド・メーカー:ニューバランス; 対象者・年代:レディース,テーマ機械分類候補,R01067,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A02,,ブランド・メーカー:ニューバランス; 対象者・年代:レディース,テーマ機械分類候補,R01067,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01068,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,対象者・年代:メンズ; 特徴・性能:防水,テーマ機械分類候補,R01069,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A08,,対象者・年代:メンズ; 特徴・性能:防水,テーマ機械分類候補,R01069,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0946,CAT0198,A02,,ブランド・メーカー:ノースフェイス,テーマ機械分類候補,R01070,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0935,CAT0198,A06,,,テーマ機械分類候補,R01072,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,対象者・年代:メンズ,テーマ機械分類候補,R01073,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0957,CAT0198,A03,,,テーマ機械分類候補,R01075,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0918,CAT0198,A08,,特徴・性能:衝撃吸収,テーマ機械分類候補,R01076,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0982,CAT0198,A03,,,テーマ機械分類候補,R01077,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0989,CAT0198,A05,,,テーマ機械分類候補,R01078,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0918,CAT0198,A05,,利用シーン・目的:立ち仕事向け,テーマ機械分類候補,R01079,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0918,CAT0198,A03,,利用シーン・目的:立ち仕事向け,テーマ機械分類候補,R01079,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0992,CAT0198,A05,,,テーマ機械分類候補,R01081,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A08,,,テーマ機械分類候補,R01083,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0965,CAT0198,A06,,,テーマ機械分類候補,R01085,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A06,,対象者・年代:60代向け; 対象者・年代:レディース,テーマ機械分類候補,R01086,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A05,,対象者・年代:60代向け; 対象者・年代:レディース,テーマ機械分類候補,R01086,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A03,,対象者・年代:60代向け; 対象者・年代:レディース,テーマ機械分類候補,R01086,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A02,,,テーマ機械分類候補,R01087,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A03,,,テーマ機械分類候補,R01087,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A02,,,テーマ機械分類候補,R01088,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A03,,,テーマ機械分類候補,R01088,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0926,CAT0198,A03,,,テーマ機械分類候補,R01089,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0972,CAT0198,A03,,,テーマ機械分類候補,R01090,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0982,CAT0198,A08,,,テーマ機械分類候補,R01093,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0982,CAT0198,A03,,,テーマ機械分類候補,R01093,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A03,,,テーマ機械分類候補,R01095,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A05,,,テーマ機械分類候補,R01096,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0919,CAT0198,A03,,,テーマ機械分類候補,R01096,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,,テーマ機械分類候補,R01097,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A11,,,テーマ機械分類候補,R01097,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,,テーマ機械分類候補,R01098,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A11,,,テーマ機械分類候補,R01098,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A03,,,テーマ機械分類候補,R01099,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A11,,,テーマ機械分類候補,R01099,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0946,CAT0198,A05,,対象者・年代:メンズ向け,テーマ機械分類候補,R01100,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0962,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01101,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0962,CAT0198,A03,,対象者・年代:レディース,テーマ機械分類候補,R01101,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0983,CAT0198,A05,,対象者・年代:メンズ,テーマ機械分類候補,R01104,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,,テーマ機械分類候補,R01105,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0999,CAT0198,A05,,,テーマ機械分類候補,R01106,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0918,CAT0198,A02,,ブランド・メーカー:ニューバランス,テーマ機械分類候補,R01107,https://my-best.com/presses?category=2196,条件と小分類の個別対応未検証
+N0601,CAT0001,A09,,,テーマ機械分類候補,R01109,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0596,CAT0001,A02,,,テーマ機械分類候補,R01111,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0596,CAT0001,A09,,,テーマ機械分類候補,R01111,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0594,CAT0001,A02,,,テーマ機械分類候補,R01113,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0594,CAT0001,A09,,,テーマ機械分類候補,R01113,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0619,CAT0001,A02,,,テーマ機械分類候補,R01116,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0593,CAT0001,A02,,,テーマ機械分類候補,R01118,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0593,CAT0001,A09,,,テーマ機械分類候補,R01118,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0671,CAT0001,A10,,サイズ・容量:65インチ,テーマ機械分類候補,R01121,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0595,CAT0001,A02,,,テーマ機械分類候補,R01122,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0595,CAT0001,A09,,,テーマ機械分類候補,R01122,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0599,CAT0001,A02,,,テーマ機械分類候補,R01123,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0610,CAT0001,A05,,,テーマ機械分類候補,R01129,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01129,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0610,CAT0001,A05,,,テーマ機械分類候補,R01130,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01130,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0650,CAT0001,A09,,,テーマ機械分類候補,R01135,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0601,CAT0001,A09,,,テーマ機械分類候補,R01136,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0601,CAT0001,A09,,,テーマ機械分類候補,R01137,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0603,CAT0001,A10,,,テーマ機械分類候補,R01138,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0603,CAT0001,A09,,,テーマ機械分類候補,R01138,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0592,CAT0001,A02,,,テーマ機械分類候補,R01140,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0592,CAT0001,A09,,,テーマ機械分類候補,R01140,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0651,CAT0001,A03,,,テーマ機械分類候補,R01141,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0631,CAT0001,A08,,特徴・性能:ワイヤレス,テーマ機械分類候補,R01142,https://my-best.com/presses?category=105,条件と小分類の個別対応未検証
+N0617,CAT0001,A10,,,テーマ機械分類候補,R01144,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0617,CAT0001,A10,,,テーマ機械分類候補,R01145,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0682,CAT0001,A10,,サイズ・容量:10畳,テーマ機械分類候補,R01146,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0682,CAT0001,A10,,サイズ・容量:8畳,テーマ機械分類候補,R01147,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0682,CAT0001,A10,,サイズ・容量:6畳,テーマ機械分類候補,R01148,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0662,CAT0001,A09,,,テーマ機械分類候補,R01150,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0662,CAT0001,A08,,,テーマ機械分類候補,R01151,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0674,CAT0001,A03,,利用シーン・目的:キャンプ用,テーマ機械分類候補,R01153,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0691,CAT0001,A02,,ブランド・メーカー:ミーレ,テーマ機械分類候補,R01154,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0676,CAT0001,A02,,ブランド・メーカー:アイリスオーヤマ,テーマ機械分類候補,R01155,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0618,CAT0001,A02,,,テーマ機械分類候補,R01157,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0618,CAT0001,A10,,,テーマ機械分類候補,R01157,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0657,CAT0001,A08,,,テーマ機械分類候補,R01158,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01159,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0626,CAT0001,A02,,,テーマ機械分類候補,R01160,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0626,CAT0001,A02,,,テーマ機械分類候補,R01161,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0626,CAT0001,A02,,,テーマ機械分類候補,R01162,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0591,CAT0001,A02,,,テーマ機械分類候補,R01163,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0630,CAT0001,A02,,,テーマ機械分類候補,R01164,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0630,CAT0001,A02,,,テーマ機械分類候補,R01165,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0591,CAT0001,A02,,,テーマ機械分類候補,R01166,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0630,CAT0001,A02,,,テーマ機械分類候補,R01167,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0630,CAT0001,A02,,,テーマ機械分類候補,R01168,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0597,CAT0001,A02,,,テーマ機械分類候補,R01169,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0597,CAT0001,A09,,,テーマ機械分類候補,R01169,https://my-best.com/presses?category=2,条件と小分類の個別対応未検証
+N0958,CAT0198,A04,,,テーマ機械分類候補,R01170,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01171,https://my-best.com/26720,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01171,https://my-best.com/26720,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01172,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01172,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0923,CAT0198,A05,,対象者・年代:レディース用,テーマ機械分類候補,R01173,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0923,CAT0198,A04,,対象者・年代:レディース用,テーマ機械分類候補,R01173,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0945,CAT0198,A06,,対象者・年代:50代向け; 対象者・年代:メンズ,テーマ機械分類候補,R01175,https://my-best.com/17337,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,対象者・年代:50代向け; 対象者・年代:メンズ,テーマ機械分類候補,R01175,https://my-best.com/17337,条件と小分類の個別対応未検証
+N0945,CAT0198,A10,,,テーマ機械分類候補,R01176,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0975,CAT0198,A04,,,テーマ機械分類候補,R01177,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0975,CAT0198,A10,,,テーマ機械分類候補,R01177,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0962,CAT0198,A04,,,テーマ機械分類候補,R01178,https://my-best.com/250,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01179,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0951,CAT0198,A04,,,テーマ機械分類候補,R01180,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A05,,対象者・年代:レディース用,テーマ機械分類候補,R01181,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A04,,対象者・年代:レディース用,テーマ機械分類候補,R01181,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0945,CAT0198,A02,,,テーマ機械分類候補,R01185,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,,テーマ機械分類候補,R01186,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0945,CAT0198,A04,,,テーマ機械分類候補,R01186,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0953,CAT0198,A05,,,テーマ機械分類候補,R01187,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0953,CAT0198,A04,,,テーマ機械分類候補,R01187,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0951,CAT0198,A02,,ブランド・メーカー:ノースフェイス,テーマ機械分類候補,R01188,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0951,CAT0198,A04,,ブランド・メーカー:ノースフェイス,テーマ機械分類候補,R01188,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A02,,,テーマ機械分類候補,R01189,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A04,,,テーマ機械分類候補,R01189,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A04,,,テーマ機械分類候補,R01190,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A08,,,テーマ機械分類候補,R01190,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A02,,,テーマ機械分類候補,R01191,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A04,,,テーマ機械分類候補,R01191,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A02,,,テーマ機械分類候補,R01192,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A04,,,テーマ機械分類候補,R01192,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01193,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01193,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A02,,,テーマ機械分類候補,R01194,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A04,,,テーマ機械分類候補,R01194,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A02,,,テーマ機械分類候補,R01195,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A04,,,テーマ機械分類候補,R01195,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01196,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01196,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A02,,,テーマ機械分類候補,R01197,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A04,,,テーマ機械分類候補,R01197,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A05,,,テーマ機械分類候補,R01198,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A02,,,テーマ機械分類候補,R01198,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A04,,,テーマ機械分類候補,R01198,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01199,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01199,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01200,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01200,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01201,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01201,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A02,,,テーマ機械分類候補,R01202,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A04,,,テーマ機械分類候補,R01202,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01203,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01203,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A02,,,テーマ機械分類候補,R01204,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A04,,,テーマ機械分類候補,R01204,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A02,,,テーマ機械分類候補,R01205,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0968,CAT0198,A04,,,テーマ機械分類候補,R01205,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0962,CAT0198,A04,,ゴアテックス,テーマ機械分類候補,R01206,https://my-best.com/22168,条件と小分類の個別対応未検証
+N0962,CAT0198,A08,,ゴアテックス,テーマ機械分類候補,R01206,https://my-best.com/22168,条件と小分類の個別対応未検証
+N0919,CAT0198,A02,,ブランド・メーカー:ニューバランス,テーマ機械分類候補,R01207,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A04,,ブランド・メーカー:ニューバランス,テーマ機械分類候補,R01207,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0985,CAT0198,A06,,対象者・年代:小学生向け,テーマ機械分類候補,R01208,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0919,CAT0198,A04,,特徴・性能:防水,テーマ機械分類候補,R01209,https://my-best.com/29424,条件と小分類の個別対応未検証
+N0919,CAT0198,A08,,特徴・性能:防水,テーマ機械分類候補,R01209,https://my-best.com/29424,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01210,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0982,CAT0198,A10,,,テーマ機械分類候補,R01210,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0918,CAT0198,A04,,利用シーン・目的:ゴルフ用,テーマ機械分類候補,R01211,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0994,CAT0198,A08,,,テーマ機械分類候補,R01212,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0967,CAT0198,A04,,,テーマ機械分類候補,R01213,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0955,CAT0198,A06,,対象者・年代:初心者向け,テーマ機械分類候補,R01214,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0955,CAT0198,A04,,対象者・年代:初心者向け,テーマ機械分類候補,R01214,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0979,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01215,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0948,CAT0198,A08,,利用シーン・目的:靴用; 特徴・性能:防水,テーマ機械分類候補,R01216,https://my-best.com/6391,条件と小分類の個別対応未検証
+N0948,CAT0198,A04,,利用シーン・目的:靴用; 特徴・性能:防水,テーマ機械分類候補,R01216,https://my-best.com/6391,条件と小分類の個別対応未検証
+N0932,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01217,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0932,CAT0198,A04,,対象者・年代:レディース,テーマ機械分類候補,R01217,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0947,CAT0198,A05,,対象者・年代:メンズ,テーマ機械分類候補,R01218,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0947,CAT0198,A04,,対象者・年代:メンズ,テーマ機械分類候補,R01218,https://my-best.com/presses?category=2196&page=2,条件と小分類の個別対応未検証
+N0604,CAT0001,A01,,価格・予算:安い,テーマ機械分類候補,R01220,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0604,CAT0001,A09,,価格・予算:安い,テーマ機械分類候補,R01220,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0670,CAT0001,A04,,,テーマ機械分類候補,R01221,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01222,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A11,,,テーマ機械分類候補,R01223,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A11,,,テーマ機械分類候補,R01224,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A11,,,テーマ機械分類候補,R01226,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01227,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A10,,,テーマ機械分類候補,R01228,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01229,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01230,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01231,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A08,,,テーマ機械分類候補,R01233,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A10,,,テーマ機械分類候補,R01233,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A10,,,テーマ機械分類候補,R01234,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A05,,,テーマ機械分類候補,R01235,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01236,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A08,,,テーマ機械分類候補,R01237,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A10,,,テーマ機械分類候補,R01237,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A01,,,テーマ機械分類候補,R01239,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A10,,,テーマ機械分類候補,R01239,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A01,,価格・予算:安い,テーマ機械分類候補,R01240,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0677,CAT0001,A10,,価格・予算:安い,テーマ機械分類候補,R01240,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A08,,,テーマ機械分類候補,R01241,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0655,CAT0001,A10,,,テーマ機械分類候補,R01242,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A01,,,テーマ機械分類候補,R01244,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A10,,,テーマ機械分類候補,R01244,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A04,,,テーマ機械分類候補,R01245,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A08,,,テーマ機械分類候補,R01246,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0610,CAT0001,A08,,,テーマ機械分類候補,R01247,https://my-best.com/presses?category=2&page=2,条件と小分類の個別対応未検証
+N0628,CAT0001,A04,,利用シーン・目的:業務用,テーマ機械分類候補,R01249,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0678,CAT0001,A10,,,テーマ機械分類候補,R01250,https://my-best.com/1946,条件と小分類の個別対応未検証
+N0624,CAT0001,A04,,利用シーン・目的:業務用,テーマ機械分類候補,R01251,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0624,CAT0001,A04,,利用シーン・目的:家庭用,テーマ機械分類候補,R01252,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0663,CAT0001,A10,,,テーマ機械分類候補,R01253,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0633,CAT0001,A02,,,テーマ機械分類候補,R01255,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0633,CAT0001,A04,,,テーマ機械分類候補,R01255,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0647,CAT0001,A08,,,テーマ機械分類候補,R01257,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0673,CAT0001,A08,,特徴・性能:防水,テーマ機械分類候補,R01258,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0666,CAT0001,A10,,,テーマ機械分類候補,R01259,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0669,CAT0001,A10,,,テーマ機械分類候補,R01260,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0678,CAT0001,A10,,,テーマ機械分類候補,R01261,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A10,,サイズ・容量:1合,テーマ機械分類候補,R01262,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0689,CAT0001,A08,,,テーマ機械分類候補,R01264,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0598,CAT0001,A02,,,テーマ機械分類候補,R01266,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0667,CAT0001,A08,,サイズ・容量:5合,テーマ機械分類候補,R01268,https://my-best.com/32930,条件と小分類の個別対応未検証
+N0667,CAT0001,A09,,サイズ・容量:5合,テーマ機械分類候補,R01268,https://my-best.com/32930,条件と小分類の個別対応未検証
+N0667,CAT0001,A10,,サイズ・容量:5合,テーマ機械分類候補,R01268,https://my-best.com/32930,条件と小分類の個別対応未検証
+N0681,CAT0001,A08,,,テーマ機械分類候補,R01269,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A02,,,テーマ機械分類候補,R01270,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A08,,,テーマ機械分類候補,R01270,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A09,,,テーマ機械分類候補,R01270,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A02,,,テーマ機械分類候補,R01271,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A10,,,テーマ機械分類候補,R01271,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A02,,,テーマ機械分類候補,R01272,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A10,,,テーマ機械分類候補,R01272,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A01,,,テーマ機械分類候補,R01273,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A02,,,テーマ機械分類候補,R01273,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A02,,,テーマ機械分類候補,R01274,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A10,,,テーマ機械分類候補,R01274,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A02,,,テーマ機械分類候補,R01275,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A08,,,テーマ機械分類候補,R01275,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A09,,,テーマ機械分類候補,R01275,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A02,,,テーマ機械分類候補,R01276,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A10,,,テーマ機械分類候補,R01276,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0602,CAT0001,A08,,サイズ・容量:5合,テーマ機械分類候補,R01277,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0602,CAT0001,A09,,サイズ・容量:5合,テーマ機械分類候補,R01277,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0602,CAT0001,A10,,サイズ・容量:5合,テーマ機械分類候補,R01277,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A01,,価格・予算:高級な; サイズ・容量:3合,テーマ機械分類候補,R01278,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A10,,価格・予算:高級な; サイズ・容量:3合,テーマ機械分類候補,R01278,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0680,CAT0001,A08,,サイズ・容量:3合,テーマ機械分類候補,R01279,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0680,CAT0001,A09,,サイズ・容量:3合,テーマ機械分類候補,R01279,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0680,CAT0001,A10,,サイズ・容量:3合,テーマ機械分類候補,R01279,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0679,CAT0001,A08,,,テーマ機械分類候補,R01280,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0686,CAT0001,A02,,,テーマ機械分類候補,R01282,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0686,CAT0001,A02,,,テーマ機械分類候補,R01283,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0621,CAT0001,A08,,,テーマ機械分類候補,R01285,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0623,CAT0001,A01,,価格・予算:安い,テーマ機械分類候補,R01286,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0640,CAT0001,A02,,,テーマ機械分類候補,R01287,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0638,CAT0001,A02,,,テーマ機械分類候補,R01288,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0643,CAT0001,A02,,,テーマ機械分類候補,R01289,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0643,CAT0001,A02,,,テーマ機械分類候補,R01290,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A01,,価格・予算:安い,テーマ機械分類候補,R01291,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0681,CAT0001,A01,,価格・予算:高級,テーマ機械分類候補,R01292,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0632,CAT0001,A02,,,テーマ機械分類候補,R01293,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0632,CAT0001,A02,,,テーマ機械分類候補,R01294,https://my-best.com/presses?category=2&page=3,条件と小分類の個別対応未検証
+N0949,CAT0198,A05,,対象者・年代:レディース用,テーマ機械分類候補,R01295,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0949,CAT0198,A10,,対象者・年代:レディース用,テーマ機械分類候補,R01295,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0981,CAT0198,A04,,,テーマ機械分類候補,R01296,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01298,https://my-best.com/22894,条件と小分類の個別対応未検証
+N0982,CAT0198,A08,,,テーマ機械分類候補,R01298,https://my-best.com/22894,条件と小分類の個別対応未検証
+N0949,CAT0198,A05,,対象者・年代:メンズ用,テーマ機械分類候補,R01299,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0949,CAT0198,A10,,対象者・年代:メンズ用,テーマ機械分類候補,R01299,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0924,CAT0198,A04,,,テーマ機械分類候補,R01300,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0952,CAT0198,A04,,,テーマ機械分類候補,R01301,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0925,CAT0198,A04,,,テーマ機械分類候補,R01302,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0962,CAT0198,A01,,価格・予算:高級,テーマ機械分類候補,R01303,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0962,CAT0198,A04,,価格・予算:高級,テーマ機械分類候補,R01303,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0991,CAT0198,A11,,,テーマ機械分類候補,R01304,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0943,CAT0198,A06,,,テーマ機械分類候補,R01305,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0943,CAT0198,A04,,,テーマ機械分類候補,R01305,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0950,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01306,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0950,CAT0198,A04,,対象者・年代:レディース,テーマ機械分類候補,R01306,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0984,CAT0198,A06,,,テーマ機械分類候補,R01307,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0984,CAT0198,A05,,,テーマ機械分類候補,R01307,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01308,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,対象者・年代:レディース,テーマ機械分類候補,R01308,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0944,CAT0198,A11,,,テーマ機械分類候補,R01310,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0968,CAT0198,A10,,,テーマ機械分類候補,R01311,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0983,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01313,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0968,CAT0198,A10,,,テーマ機械分類候補,R01314,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0932,CAT0198,A05,,対象者・年代:メンズ用,テーマ機械分類候補,R01316,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0932,CAT0198,A04,,対象者・年代:メンズ用,テーマ機械分類候補,R01316,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0928,CAT0198,A04,,,テーマ機械分類候補,R01317,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0964,CAT0198,A05,,,テーマ機械分類候補,R01318,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0964,CAT0198,A04,,,テーマ機械分類候補,R01318,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0959,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01319,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0959,CAT0198,A04,,対象者・年代:レディース,テーマ機械分類候補,R01319,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0993,CAT0198,A04,,,テーマ機械分類候補,R01320,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0993,CAT0198,A08,,,テーマ機械分類候補,R01320,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0977,CAT0198,A05,,,テーマ機械分類候補,R01321,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0977,CAT0198,A02,,,テーマ機械分類候補,R01321,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0922,CAT0198,A05,,対象者・年代:メンズ,テーマ機械分類候補,R01323,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0935,CAT0198,A05,,対象者・年代:メンズ,テーマ機械分類候補,R01325,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01326,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01326,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0947,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01327,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0947,CAT0198,A04,,対象者・年代:レディース,テーマ機械分類候補,R01327,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0947,CAT0198,A10,,対象者・年代:レディース,テーマ機械分類候補,R01327,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0990,CAT0198,A11,,,テーマ機械分類候補,R01328,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0984,CAT0198,A06,,,テーマ機械分類候補,R01331,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0984,CAT0198,A05,,,テーマ機械分類候補,R01331,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0984,CAT0198,A05,,対象者・年代:メンズ,テーマ機械分類候補,R01332,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0945,CAT0198,A06,,,テーマ機械分類候補,R01333,https://my-best.com/5986,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,,テーマ機械分類候補,R01333,https://my-best.com/5986,条件と小分類の個別対応未検証
+N0971,CAT0198,A10,,,テーマ機械分類候補,R01334,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0971,CAT0198,A11,,,テーマ機械分類候補,R01334,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0945,CAT0198,A11,,,テーマ機械分類候補,R01335,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01336,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01336,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01337,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01337,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,特徴・性能:防水,テーマ機械分類候補,R01338,https://my-best.com/21402,条件と小分類の個別対応未検証
+N0982,CAT0198,A08,,特徴・性能:防水,テーマ機械分類候補,R01338,https://my-best.com/21402,条件と小分類の個別対応未検証
+N0962,CAT0198,A04,,特徴・性能:防水,テーマ機械分類候補,R01339,https://my-best.com/12476,条件と小分類の個別対応未検証
+N0962,CAT0198,A08,,特徴・性能:防水,テーマ機械分類候補,R01339,https://my-best.com/12476,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01340,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01340,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0945,CAT0198,A04,,,テーマ機械分類候補,R01341,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01342,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A10,,,テーマ機械分類候補,R01342,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01343,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01343,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01344,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01344,https://my-best.com/presses?category=2196&page=3,条件と小分類の個別対応未検証
+N0620,CAT0001,A06,,,テーマ機械分類候補,R01345,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0675,CAT0001,A10,,,テーマ機械分類候補,R01347,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0645,CAT0001,A04,,,テーマ機械分類候補,R01350,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0622,CAT0001,A08,,,テーマ機械分類候補,R01354,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01355,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01356,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0617,CAT0001,A10,,サイズ・容量:18畳,テーマ機械分類候補,R01357,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01358,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01359,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0610,CAT0001,A09,,,テーマ機械分類候補,R01360,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01361,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0668,CAT0001,A01,,安い,テーマ機械分類候補,R01362,https://my-best.com/12466,条件と小分類の個別対応未検証
+N0610,CAT0001,A02,,,テーマ機械分類候補,R01363,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0660,CAT0001,A08,,特徴・性能:ワイヤレス,テーマ機械分類候補,R01365,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0683,CAT0001,A10,,,テーマ機械分類候補,R01366,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0627,CAT0001,A08,,,テーマ機械分類候補,R01367,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0659,CAT0001,A02,,,テーマ機械分類候補,R01369,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0684,CAT0001,A04,,,テーマ機械分類候補,R01372,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0637,CAT0001,A02,,,テーマ機械分類候補,R01373,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0658,CAT0001,A02,,,テーマ機械分類候補,R01375,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0656,CAT0001,A10,,,テーマ機械分類候補,R01376,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0652,CAT0001,A01,,価格・予算:安い,テーマ機械分類候補,R01378,https://my-best.com/presses?category=2&page=4,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01380,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01380,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,,テーマ機械分類候補,R01381,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01381,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0982,CAT0198,A02,,ブランド・メーカー:ニューバランス,テーマ機械分類候補,R01382,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,ブランド・メーカー:ニューバランス,テーマ機械分類候補,R01382,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0911,CAT0198,A10,,,テーマ機械分類候補,R01383,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A10,,,テーマ機械分類候補,R01384,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0935,CAT0198,A10,,,テーマ機械分類候補,R01385,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0965,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01386,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0935,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01387,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0935,CAT0198,A10,,,テーマ機械分類候補,R01388,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0968,CAT0198,A04,,,テーマ機械分類候補,R01389,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0931,CAT0198,A04,,,テーマ機械分類候補,R01390,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0931,CAT0198,A09,,,テーマ機械分類候補,R01390,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0976,CAT0198,A05,,対象者・年代:レディース,テーマ機械分類候補,R01393,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0915,CAT0198,A06,,対象者・年代:中学生,テーマ機械分類候補,R01396,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0915,CAT0198,A04,,対象者・年代:中学生,テーマ機械分類候補,R01396,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0933,CAT0198,A04,,,テーマ機械分類候補,R01397,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0941,CAT0198,A06,,,テーマ機械分類候補,R01398,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0941,CAT0198,A04,,,テーマ機械分類候補,R01398,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0913,CAT0198,A04,,,テーマ機械分類候補,R01399,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0913,CAT0198,A09,,,テーマ機械分類候補,R01399,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0912,CAT0198,A04,,,テーマ機械分類候補,R01400,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0912,CAT0198,A09,,,テーマ機械分類候補,R01400,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0934,CAT0198,A04,,,テーマ機械分類候補,R01401,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0942,CAT0198,A06,,,テーマ機械分類候補,R01402,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0942,CAT0198,A04,,,テーマ機械分類候補,R01402,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0914,CAT0198,A04,,,テーマ機械分類候補,R01403,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0914,CAT0198,A09,,,テーマ機械分類候補,R01403,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0919,CAT0198,A06,,50代向け / レディース,テーマ機械分類候補,R01404,https://my-best.com/30200,条件と小分類の個別対応未検証
+N0919,CAT0198,A05,,50代向け / レディース,テーマ機械分類候補,R01404,https://my-best.com/30200,条件と小分類の個別対応未検証
+N0956,CAT0198,A08,,,テーマ機械分類候補,R01405,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0997,CAT0198,A08,,,テーマ機械分類候補,R01406,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0950,CAT0198,A04,,,テーマ機械分類候補,R01407,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0935,CAT0198,A05,,,テーマ機械分類候補,R01408,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0935,CAT0198,A02,,,テーマ機械分類候補,R01408,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0965,CAT0198,A05,,対象者・年代:メンズ,テーマ機械分類候補,R01409,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A06,,対象者・年代:30代向け; 対象者・年代:メンズ,テーマ機械分類候補,R01411,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,対象者・年代:30代向け; 対象者・年代:メンズ,テーマ機械分類候補,R01411,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A01,,対象者・年代:メンズ; 価格・予算:高級,テーマ機械分類候補,R01412,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,対象者・年代:メンズ; 価格・予算:高級,テーマ機械分類候補,R01412,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0987,CAT0198,A05,,対象者・年代:メンズ,テーマ機械分類候補,R01413,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0987,CAT0198,A10,,対象者・年代:メンズ,テーマ機械分類候補,R01413,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0921,CAT0198,A02,,,テーマ機械分類候補,R01414,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0920,CAT0198,A02,,,テーマ機械分類候補,R01415,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,,テーマ機械分類候補,R01416,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A02,,,テーマ機械分類候補,R01416,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,,テーマ機械分類候補,R01417,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A11,,,テーマ機械分類候補,R01417,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A02,,ブランド・メーカー:ニューバランス,テーマ機械分類候補,R01418,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A05,,,テーマ機械分類候補,R01419,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0945,CAT0198,A02,,,テーマ機械分類候補,R01419,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01420,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0982,CAT0198,A04,,,テーマ機械分類候補,R01421,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0982,CAT0198,A11,,,テーマ機械分類候補,R01421,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0986,CAT0198,A05,,,テーマ機械分類候補,R01422,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0978,CAT0198,A05,,,テーマ機械分類候補,R01423,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0978,CAT0198,A02,,,テーマ機械分類候補,R01423,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0978,CAT0198,A11,,,テーマ機械分類候補,R01423,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0930,CAT0198,A11,,,テーマ機械分類候補,R01425,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0963,CAT0198,A04,,,テーマ機械分類候補,R01426,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0998,CAT0198,A01,,価格・予算:安い,テーマ機械分類候補,R01427,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0998,CAT0198,A11,,価格・予算:安い,テーマ機械分類候補,R01427,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0954,CAT0198,A11,,,テーマ機械分類候補,R01428,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0984,CAT0198,A05,,,テーマ機械分類候補,R01429,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0984,CAT0198,A02,,,テーマ機械分類候補,R01429,https://my-best.com/presses?category=2196&page=4,条件と小分類の個別対応未検証
+N0247,CAT0013,A02,,,テーマ機械分類候補,R01432,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0257,CAT0013,A05,,対象者・年代:メンズ向け,テーマ機械分類候補,R01434,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0245,CAT0013,A14,,,テーマ機械分類候補,R01436,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0251,CAT0013,A14,,,テーマ機械分類候補,R01438,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0258,CAT0013,A14,,,テーマ機械分類候補,R01441,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0256,CAT0013,A08,,,テーマ機械分類候補,R01442,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0256,CAT0013,A15,,,テーマ機械分類候補,R01442,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0232,CAT0013,A08,,,テーマ機械分類候補,R01444,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0251,CAT0013,A08,,,テーマ機械分類候補,R01445,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0230,CAT0013,A02,,,テーマ機械分類候補,R01446,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0242,CAT0013,A04,,,テーマ機械分類候補,R01447,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0252,CAT0013,A15,,,テーマ機械分類候補,R01448,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0235,CAT0013,A01,,,テーマ機械分類候補,R01449,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0240,CAT0013,A02,,,テーマ機械分類候補,R01450,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0239,CAT0013,A02,,,テーマ機械分類候補,R01451,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0228,CAT0013,A11,,,テーマ機械分類候補,R01452,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0251,CAT0013,A14,,グリセリンフリー,テーマ機械分類候補,R01454,https://my-best.com/24239,条件と小分類の個別対応未検証
+N0239,CAT0013,A10,,,テーマ機械分類候補,R01455,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0240,CAT0013,A02,,,テーマ機械分類候補,R01456,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0258,CAT0013,A02,,,テーマ機械分類候補,R01457,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0250,CAT0013,A02,,,テーマ機械分類候補,R01459,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0250,CAT0013,A02,,,テーマ機械分類候補,R01460,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0233,CAT0013,A14,,,テーマ機械分類候補,R01461,https://my-best.com/presses?category=1210&page=2,条件と小分類の個別対応未検証
+N0420,CAT0007,A02,,,テーマ機械分類候補,R01462,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0420,CAT0007,A10,,,テーマ機械分類候補,R01462,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0420,CAT0007,A10,,,テーマ機械分類候補,R01463,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0425,CAT0007,A04,,,テーマ機械分類候補,R01464,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0425,CAT0007,A09,,PS5対応,テーマ機械分類候補,R01465,https://my-best.com/30032,条件と小分類の個別対応未検証
+N0425,CAT0007,A09,,,テーマ機械分類候補,R01466,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0413,CAT0007,A06,,対象者・年代:理系大学生向け,テーマ機械分類候補,R01468,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0384,CAT0007,A06,,対象者・年代:大学生向け,テーマ機械分類候補,R01470,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0387,CAT0007,A04,,,テーマ機械分類候補,R01471,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0412,CAT0007,A02,,,テーマ機械分類候補,R01475,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0403,CAT0007,A04,,,テーマ機械分類候補,R01476,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0403,CAT0007,A10,,,テーマ機械分類候補,R01476,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0420,CAT0007,A08,,,テーマ機械分類候補,R01477,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0412,CAT0007,A04,,,テーマ機械分類候補,R01478,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0432,CAT0007,A08,,,テーマ機械分類候補,R01480,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0424,CAT0007,A02,,,テーマ機械分類候補,R01481,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0396,CAT0007,A09,,,テーマ機械分類候補,R01482,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0424,CAT0007,A02,,,テーマ機械分類候補,R01483,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0424,CAT0007,A04,,,テーマ機械分類候補,R01483,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0413,CAT0007,A06,,対象者・年代:小学生向け,テーマ機械分類候補,R01484,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0391,CAT0007,A09,,,テーマ機械分類候補,R01485,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0392,CAT0007,A09,,,テーマ機械分類候補,R01486,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0426,CAT0007,A04,,,テーマ機械分類候補,R01487,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0383,CAT0007,A01,,価格・予算:安い,テーマ機械分類候補,R01490,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0383,CAT0007,A04,,価格・予算:安い,テーマ機械分類候補,R01490,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0431,CAT0007,A11,,,テーマ機械分類候補,R01491,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0394,CAT0007,A09,,,テーマ機械分類候補,R01492,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0418,CAT0007,A02,,,テーマ機械分類候補,R01493,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0382,CAT0007,A09,,,テーマ機械分類候補,R01494,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0424,CAT0007,A02,,,テーマ機械分類候補,R01495,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0427,CAT0007,A08,,,テーマ機械分類候補,R01496,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N1034,CAT0007,A02,,,テーマ機械分類候補,R01498,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N1034,CAT0007,A09,,,テーマ機械分類候補,R01498,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0388,CAT0007,A02,,,テーマ機械分類候補,R01499,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0388,CAT0007,A09,,,テーマ機械分類候補,R01499,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0399,CAT0007,A09,,,テーマ機械分類候補,R01500,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0381,CAT0007,A04,,,テーマ機械分類候補,R01501,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0395,CAT0007,A09,,,テーマ機械分類候補,R01502,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0400,CAT0007,A02,,,テーマ機械分類候補,R01503,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0389,CAT0007,A02,,,テーマ機械分類候補,R01504,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0389,CAT0007,A09,,,テーマ機械分類候補,R01504,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0407,CAT0007,A02,,,テーマ機械分類候補,R01505,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0422,CAT0007,A08,,,テーマ機械分類候補,R01506,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0407,CAT0007,A02,,,テーマ機械分類候補,R01507,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0402,CAT0007,A02,,,テーマ機械分類候補,R01508,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0411,CAT0007,A02,,,テーマ機械分類候補,R01509,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0402,CAT0007,A09,,,テーマ機械分類候補,R01510,https://my-best.com/presses?category=1&page=2,条件と小分類の個別対応未検証
+N0079,CAT0175,A01,A01-04,無料,見出し,,https://my-best.com/2204,分類候補
+N0079,CAT0175,A05,A05-03,初心者,見出し,,https://my-best.com/2204,分類候補
+N0079,CAT0175,A08,A08-01,レシート読取,選び方・検証,,https://my-best.com/2204,分類候補
+N0079,CAT0175,A09,A09-01,銀行・カード連携,選び方・検証,,https://my-best.com/2204,分類候補
+N0079,CAT0175,A08,A08-02,家族共有,選び方,,https://my-best.com/2204,分類候補
+N0079,CAT0175,A16,A16-02,API連携の安全性,選び方,,https://my-best.com/2204,分類候補
+N0079,CAT0175,A13,A13-07,広告なし,選び方,,https://my-best.com/2204,分類候補
+N0709,CAT0075,A01,A01-03,国内株式手数料,比較表,,https://my-best.com/11297,分類候補
+N0709,CAT0075,A13,A13-03,NISA,絞り込み,,https://my-best.com/11297,分類候補
+N0709,CAT0075,A13,A13-09,クレカ積立,絞り込み,,https://my-best.com/11297,分類候補
+N0709,CAT0075,A03,A03-02,IPO・外国株,比較表,,https://my-best.com/11297,分類候補
+N0709,CAT0075,A13,A13-14,ポイント還元,比較表,,https://my-best.com/11297,分類候補
+N0709,CAT0075,A17,A17-01,店頭相談,比較表,,https://my-best.com/11297,分類候補
+N0709,CAT0075,A08,A08-03,投資信託本数,比較表,,https://my-best.com/11297,分類候補
+N0547,CAT0052,A13,A13-15,上限金利,比較表,,https://my-best.com/12365,分類候補
+N0547,CAT0052,A13,A13-11,無利息期間,比較表,,https://my-best.com/12365,分類候補
+N0547,CAT0052,A18,A18-03,即日融資,見出し,,https://my-best.com/12365,分類候補
+N0547,CAT0052,A18,A18-02,土日対応,比較表,,https://my-best.com/12365,分類候補
+N0547,CAT0052,A16,A16-01,電話での在籍確認なし,絞り込み,,https://my-best.com/12365,分類候補
+N0547,CAT0052,A13,A13-12,学生申込可,比較表,,https://my-best.com/12365,分類候補
+N0547,CAT0052,A13,A13-02,借入限度額,比較表,,https://my-best.com/12365,分類候補
+N0547,CAT0052,A13,A13-08,Web完結,比較表,,https://my-best.com/12365,分類候補
+N0547,CAT0052,A13,A13-13,口座振替,比較表,,https://my-best.com/12365,分類候補
+N0699,CAT0069,A05,A05-04,保育士,見出し,,https://my-best.com/12662,分類候補
+N0699,CAT0069,A17,A17-01,エージェントあり,絞り込み,,https://my-best.com/12662,分類候補
+N0699,CAT0069,A17,A17-01,オンライン面談,選び方,,https://my-best.com/12662,分類候補
+N0699,CAT0069,A13,A13-16,正社員・パート,比較表,,https://my-best.com/12662,分類候補
+N0699,CAT0069,A05,A05-03,ブランク可,比較表,,https://my-best.com/12662,分類候補
+N0699,CAT0069,A08,A08-03,公開求人数,比較表,,https://my-best.com/12662,分類候補
+N0699,CAT0069,A04,A04-01,院内保育,比較表,,https://my-best.com/12662,分類候補
+N1030,CAT0098,A14,A14-01,未精製,見出し,,https://my-best.com/630,分類候補
+N1030,CAT0098,A14,A14-02,原料の種類,絞り込み,,https://my-best.com/630,分類候補
+N1030,CAT0098,A07,A07-04,原産国,絞り込み,,https://my-best.com/630,分類候補
+N1030,CAT0098,A14,A14-04,保存料なし,比較表,,https://my-best.com/630,分類候補
+N1030,CAT0098,A14,A14-03,カロリー,比較表,,https://my-best.com/630,分類候補
+N1030,CAT0098,A16,A16-03,有機JAS,比較表,,https://my-best.com/630,分類候補
+N1030,CAT0098,A10,A10-01,チャック付き袋,比較表,,https://my-best.com/630,分類候補
+N1030,CAT0098,A01,A01-01,価格,絞り込み,,https://my-best.com/630,分類候補
+N0725,CAT0221,A01,A01-01,安い,見出し,,https://my-best.com/18576,分類候補
+N0725,CAT0221,A07,A07-03,博多,見出し,,https://my-best.com/18576,分類候補
+N0725,CAT0221,A07,A07-01,最寄駅,比較表,,https://my-best.com/18576,分類候補
+N0725,CAT0221,A10,A10-04,部屋タイプ,絞り込み,,https://my-best.com/18576,分類候補
+N0725,CAT0221,A10,A10-04,温泉の種類,絞り込み,,https://my-best.com/18576,分類候補
+N0725,CAT0221,A13,A13-01,朝食付き,比較表,,https://my-best.com/18576,分類候補
+N0725,CAT0221,A08,A08-06,Wi-Fi,比較表,,https://my-best.com/18576,分類候補
+N0725,CAT0221,A08,A08-06,バリアフリー,比較表,,https://my-best.com/18576,分類候補
+N0725,CAT0221,A18,A18-02,チェックイン時刻,比較表,,https://my-best.com/18576,分類候補
+N0802,CAT0058,A07,A07-03,東京,見出し,,https://my-best.com/12213,分類候補
+N0802,CAT0058,A15,A15-01,VIO・顔,比較表,,https://my-best.com/12213,分類候補
+N0802,CAT0058,A10,A10-05,レーザー波長,絞り込み,,https://my-best.com/12213,分類候補
+N0802,CAT0058,A01,A01-05,初診料,比較表,,https://my-best.com/12213,分類候補
+N0802,CAT0058,A13,A13-05,無料キャンセル期限,比較表,,https://my-best.com/12213,分類候補
+N0802,CAT0058,A18,A18-01,契約時の予約回数,比較表,,https://my-best.com/12213,分類候補
+N0802,CAT0058,A13,A13-09,支払い回数,比較表,,https://my-best.com/12213,分類候補
+N0802,CAT0058,A17,A17-01,問い合わせ先,比較表,,https://my-best.com/12213,分類候補
+N0218,CAT0047,A01,A01-04,年会費無料,見出し,,https://my-best.com/11292,分類候補
+N0218,CAT0047,A13,A13-14,ポイント還元率,絞り込み,,https://my-best.com/11292,分類候補
+N0218,CAT0047,A04,A04-01,優待対象店舗,絞り込み,,https://my-best.com/11292,分類候補
+N0218,CAT0047,A13,A13-12,入会条件,比較表,,https://my-best.com/11292,分類候補
+N0218,CAT0047,A09,A09-03,国際決済ブランド,比較表,,https://my-best.com/11292,分類候補
+N0218,CAT0047,A13,A13-01,旅行保険,比較表,,https://my-best.com/11292,分類候補
+N0218,CAT0047,A13,A13-17,ポイント期限,比較表,,https://my-best.com/11292,分類候補
+N0128,CAT0087,A04,A04-02,停電時,見出し,,https://my-best.com/18106,分類候補
+N0128,CAT0087,A10,A10-04,宅配水型,絞り込み,,https://my-best.com/18106,分類候補
+N0128,CAT0087,A14,A14-02,天然水・RO水,絞り込み,,https://my-best.com/18106,分類候補
+N0128,CAT0087,A10,A10-09,ボトル設置位置,絞り込み,,https://my-best.com/18106,分類候補
+N0128,CAT0087,A01,A01-06,月間電気料金,比較表,,https://my-best.com/18106,分類候補
+N0128,CAT0087,A13,A13-05,休止可否,比較表,,https://my-best.com/18106,分類候補
+N0128,CAT0087,A08,A08-07,清掃の容易さ,比較表,,https://my-best.com/18106,分類候補
+N0128,CAT0087,A13,A13-19,置き配,比較表,,https://my-best.com/18106,分類候補
+N1063,CAT0092,A06,A06-02,新生児対応,比較表,,https://my-best.com/3114,分類候補
+N1063,CAT0092,A15,A15-04,対応身長・体重,比較表,,https://my-best.com/3114,分類候補
+N1063,CAT0092,A10,A10-09,ISOFIX固定,比較表,,https://my-best.com/3114,分類候補
+N1063,CAT0092,A16,A16-03,R129,比較表,,https://my-best.com/3114,分類候補
+N1063,CAT0092,A08,A08-07,洗濯機対応,比較表,,https://my-best.com/3114,分類候補
+N1063,CAT0092,A08,A08-08,乗降の容易さ,比較表,,https://my-best.com/3114,分類候補
+N1057,CAT0122,A10,A10-04,専門業者,絞り込み,,https://my-best.com/6437,分類候補
+N1057,CAT0122,A04,A04-01,戸建て・集合住宅,比較表,,https://my-best.com/6437,分類候補
+N1057,CAT0122,A08,A08-03,施工対象箇所,絞り込み,,https://my-best.com/6437,分類候補
+N1057,CAT0122,A16,A16-03,保有資格,絞り込み,,https://my-best.com/6437,分類候補
+N1057,CAT0122,A17,A17-02,保証期間,絞り込み,,https://my-best.com/6437,分類候補
+N1057,CAT0122,A17,A17-02,定期点検,比較表,,https://my-best.com/6437,分類候補
+N1057,CAT0122,A18,A18-02,営業日,比較表,,https://my-best.com/6437,分類候補
+N1038,CAT0128,A08,A08-04,体圧分散,選び方,,https://my-best.com/34,分類候補
+N1038,CAT0128,A10,A10-08,硬さ,選び方,,https://my-best.com/34,分類候補
+N1038,CAT0128,A10,A10-03,厚み,選び方,,https://my-best.com/34,分類候補
+N1038,CAT0128,A10,A10-06,ウレタン・コイル,選び方,,https://my-best.com/34,分類候補
+N1038,CAT0128,A15,A15-04,体型,選び方,,https://my-best.com/34,分類候補
+N1038,CAT0128,A04,A04-02,寝姿勢,選び方,,https://my-best.com/34,分類候補
+N1064,CAT0146,A08,A08-04,処理速度,比較表,,https://my-best.com/16210?sort=4369%3AResearch,分類候補
+N1064,CAT0146,A08,A08-04,写真品質,比較表,,https://my-best.com/16210?sort=4369%3AResearch,分類候補
+N1064,CAT0146,A08,A08-09,電池持ち,比較表,,https://my-best.com/16210?sort=4369%3AResearch,分類候補
+N1064,CAT0146,A08,A08-04,充電速度,比較表,,https://my-best.com/16210?sort=4369%3AResearch,分類候補
+N1064,CAT0146,A09,A09-03,eSIM,比較表,,https://my-best.com/16210?sort=4369%3AResearch,分類候補
+N1064,CAT0146,A10,A10-02,ストレージ容量,比較表,,https://my-best.com/16210?sort=4369%3AResearch,分類候補
+N1064,CAT0146,A16,A16-02,生体認証,比較表,,https://my-best.com/16210?sort=4369%3AResearch,分類候補
+N1064,CAT0146,A13,A13-18,取扱キャリア,絞り込み,,https://my-best.com/16210?sort=4369%3AResearch,分類候補
+N1065,CAT0163,A01,A01-01,5万円未満,見出し,,https://my-best.com/1404,分類候補
+N1065,CAT0163,A09,A09-03,QZSS対応,選び方,,https://my-best.com/1404,分類候補
+N1065,CAT0163,A08,A08-04,心拍計測精度,比較表,,https://my-best.com/1404,分類候補
+N1065,CAT0163,A08,A08-09,GPS利用時の電池持ち,比較表,,https://my-best.com/1404,分類候補
+N1065,CAT0163,A09,A09-01,運動記録アプリ連携,比較表,,https://my-best.com/1404,分類候補
+N1065,CAT0163,A08,A08-08,トレーニング時の操作性,比較表,,https://my-best.com/1404,分類候補
+N1066,CAT0169,A05,A05-03,初心者,見出し,,https://my-best.com/566,分類候補
+N1066,CAT0169,A10,A10-05,電子制御・電動,選び方,,https://my-best.com/566,分類候補
+N1066,CAT0169,A08,A08-05,文字縫い,比較表,,https://my-best.com/566,分類候補
+N1066,CAT0169,A08,A08-01,自動糸切り,比較表,,https://my-best.com/566,分類候補
+N1066,CAT0169,A10,A10-07,フットペダル,比較表,,https://my-best.com/566,分類候補
+N1066,CAT0169,A03,A03-01,通園用品作り,選び方,,https://my-best.com/566,分類候補
+N1067,CAT0181,A09,A09-02,Nintendo Switch,見出し,,https://my-best.com/4535,分類候補
+N1067,CAT0181,A16,A16-03,CERO区分,比較表,,https://my-best.com/4535,分類候補
+N1067,CAT0181,A11,A11-03,RPG,比較表,,https://my-best.com/4535,分類候補
+N1067,CAT0181,A04,A04-03,プレイ人数,比較表,,https://my-best.com/4535,分類候補
+N1067,CAT0181,A08,A08-02,オンライン協力プレイ,比較表,,https://my-best.com/4535,分類候補
+N1067,CAT0181,A12,A12-04,発売日,比較表,,https://my-best.com/4535,分類候補
+N1068,CAT0187,A11,A11-03,本格・社会派,絞り込み,,https://my-best.com/2133,分類候補
+N1068,CAT0187,A02,A02-03,著者,比較表,,https://my-best.com/2133,分類候補
+N1068,CAT0187,A02,A02-01,作品シリーズ,比較表,,https://my-best.com/2133,分類候補
+N1068,CAT0187,A16,A16-04,文学賞,絞り込み,,https://my-best.com/2133,分類候補
+N1068,CAT0187,A10,A10-04,文庫・電子書籍,比較表,,https://my-best.com/2133,分類候補
+N1068,CAT0187,A11,A11-04,映像化,絞り込み,,https://my-best.com/2133,分類候補
+N1068,CAT0187,A12,A12-04,発行年,比較表,,https://my-best.com/2133,分類候補
+N1069,CAT0204,A18,A18-04,1か月交換,見出し,,https://my-best.com/3351,分類候補
+N1069,CAT0204,A15,A15-03,目の乾燥,選び方,,https://my-best.com/3351,分類候補
+N1069,CAT0204,A14,A14-03,含水率,選び方,,https://my-best.com/3351,分類候補
+N1069,CAT0204,A08,A08-08,装用感,選び方,,https://my-best.com/3351,分類候補
+N1069,CAT0204,A08,A08-05,紫外線カット,見出し,,https://my-best.com/14519,分類候補
+N1069,CAT0204,A08,A08-04,酸素透過性,選び方,,https://my-best.com/14519,分類候補
+N1069,CAT0204,A10,A10-06,シリコーンハイドロゲル,選び方,,https://my-best.com/14519,分類候補
+N0031,CAT0228,A10,A10-03,L・XLサイズ,一覧テーマ,,https://my-best.com/categories/2403,分類候補
+N0031,CAT0228,A10,A10-06,ラテックス,一覧テーマ,,https://my-best.com/categories/2403,分類候補
+N0031,CAT0228,A05,A05-03,初心者向け,一覧テーマ,,https://my-best.com/categories/2403,分類候補
+N1070,CAT0228,A13,A13-18,iHerb取扱,一覧テーマ,,https://my-best.com/categories/2403,分類候補
+N1070,CAT0228,A13,A13-14,クーポン,一覧テーマ,,https://my-best.com/categories/2403,分類候補
+N0524,CAT0134,A06,A06-02,対象年齢,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,,,対象犬種,固定後検証,,https://my-best.com/33430,小分類未確定
+N0524,CAT0134,A10,A10-04,粒の形態,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,A07,A07-04,原産国,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,A14,A14-03,水分量,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,A14,A14-03,熱量,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,A14,A14-02,主原料,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,A14,A14-04,添加物不使用,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,A16,A16-03,ISO認証,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,A15,A15-03,食物アレルギーへの配慮,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,A15,A15-03,体重管理,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,A06,A06-01,避妊去勢後向け,固定後検証,,https://my-best.com/33430,分類候補
+N0524,CAT0134,,,表示の透明性,固定後検証,,https://my-best.com/33430,小分類未確定
+N1036,CAT0007,A01,A01-06,印刷コスト,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A08,A08-08,操作の容易さ,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A08,A08-04,静音性,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A08,A08-04,印刷品質,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A08,A08-04,印刷速度,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A10,A10-03,本体重量,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A10,A10-05,インク方式,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A10,A10-03,対応用紙寸法,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A10,A10-02,給紙容量,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A08,A08-05,両面印刷,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A09,A09-03,Wi-Fi対応,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A09,A09-02,スマホ対応,固定後検証,,https://my-best.com/26264,分類候補
+N1036,CAT0007,A08,A08-04,消費電力,固定後検証,,https://my-best.com/26264,分類候補
+N1035,CAT0025,A08,A08-04,洗浄力,固定後検証,,https://my-best.com/1249,分類候補
+N1035,CAT0025,A08,A08-04,消臭力,固定後検証,,https://my-best.com/1249,分類候補
+N1035,CAT0025,A08,A08-08,計量の手間,固定後検証,,https://my-best.com/1249,分類候補
+N1035,CAT0025,,,香り,固定後検証,,https://my-best.com/1249,小分類未確定
+N1035,CAT0025,A10,A10-04,洗剤の形態,固定後検証,,https://my-best.com/1249,分類候補
+N1035,CAT0025,A01,A01-02,コストパフォーマンス,固定後検証,,https://my-best.com/1249,分類候補
+N1035,CAT0025,A04,A04-02,部屋干し向け,固定後検証,,https://my-best.com/1249,分類候補
+N1039,CAT0098,A14,A14-01,焙煎度,選び方,,https://my-best.com/458,分類候補
+N1039,CAT0098,A08,A08-10,酸味,選び方,,https://my-best.com/458,分類候補
+N1039,CAT0098,A08,A08-10,苦味,選び方,,https://my-best.com/458,分類候補
+N1039,CAT0098,A08,A08-10,コク,選び方,,https://my-best.com/458,分類候補
+N1039,CAT0098,A08,A08-10,香り,選び方,,https://my-best.com/458,分類候補
+N1039,CAT0098,A07,A07-04,産地,選び方,,https://my-best.com/458,分類候補
+N1039,CAT0098,A04,A04-02,飲用場面,選び方,,https://my-best.com/458,分類候補
+N1041,CAT0063,A01,A01-01,パック料金,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A13,A13-10,料金体系,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A13,A13-01,無料オプション,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,,,保管期間,比較項目,,https://my-best.com/4952,小分類未確定
+N1041,CAT0063,A18,A18-03,最短仕上げ日数,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A13,A13-19,発送方法,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A13,A13-19,宅配ボックス受取,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A17,A17-02,再仕上げ保証,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A13,A13-09,支払方法,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A18,A18-02,受付時間,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A07,A07-03,対応地域,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A01,A01-06,会費,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A08,A08-03,高級衣類対応,比較項目,,https://my-best.com/4952,分類候補
+N1041,CAT0063,A16,A16-05,補償基準の開示,比較項目,,https://my-best.com/4952,分類候補
+,,A01,A01-01,価格,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A10,A10-02,電池容量,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A10,A10-05,モーター方式,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A08,A08-05,回生ブレーキ,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A08,A08-04,アシスト力,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A08,A08-04,耐久性,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A10,A10-03,タイヤ幅,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A08,A08-04,定格出力,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A10,A10-03,重量,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A10,A10-05,変速段数,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A08,A08-04,航続距離,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A08,A08-05,速度表示,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A08,A08-05,電池残量表示,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A10,A10-07,泥除け,比較項目,,https://my-best.com/23112,分類候補・品目未接続:電動アシスト自転車
+,,A13,A13-10,都度購入,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A01,A01-01,一食単価,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A08,A08-10,味,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A08,A08-03,メニュー数,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A14,A14-03,栄養バランス,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A07,A07-03,配達地域,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A10,A10-05,保存方式,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A13,A13-08,注文方法,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A13,A13-19,置き配,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A11,A11-03,料理ジャンル,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A17,A17-01,栄養士相談,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A13,A13-04,最低注文食数,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A18,A18-04,定期購入頻度,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A13,A13-05,休止条件,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当
+,,A14,A14-03,熱量,比較項目,,https://my-best.com/11617,分類候補・品目未接続:宅配弁当

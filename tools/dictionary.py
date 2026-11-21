@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """カテゴリ辞書の道具。リポジトリの直下で使う。
 
-  python3 tools/dictionary.py find <語>                          語に合うカテゴリを探す（カテゴリ名・起点語・ブランド名）
+  python3 tools/dictionary.py find <語>                          語に合うカテゴリを探す（辞書→体系の場所→マイベストの早見表）
   python3 tools/dictionary.py new <カテゴリ> <カテゴリ名>          新しいカテゴリの雛形を作る
   python3 tools/dictionary.py compose <カテゴリ> [<案件>]          lmq.py 用の辞書を work/ に組み立て、パスを出す
   python3 tools/dictionary.py add <カテゴリ> <種類> <内容> <出どころ>  候補を1件足す（同じ内容は足さない）
@@ -34,14 +34,56 @@ def jsave(p, x):
     open(p, 'a').write('\n')
 
 
+def _n(s):
+    return s.replace(' ', '').replace('　', '').lower()
+
+
+def _csv(name):
+    import csv
+    ps = sorted(glob.glob(f'{R}/reference/mybest/*/{name}'))
+    return list(csv.DictReader(open(ps[-1], encoding='utf-8-sig'))) if ps else []
+
+
 def find(word):
-    w = word.replace(' ', '').lower()
+    """1. 辞書のあるカテゴリ → 2. 体系の中の場所（同じ大カテゴリの辞書）→ 3. マイベストの早見表（品目・ブランド・検索軸）"""
+    w = _n(word); found = False
+    tax = jload(f'{R}/common/taxonomy.json', {}).get('placement', {})
+    print('■ 辞書のあるカテゴリ')
     for p in sorted(glob.glob(f'{R}/categories/*/dict.json')):
         d = json.load(open(p)); c = p.split('/')[-2]
         keys = [d.get('category', '')] + d.get('seeds', []) + list(d.get('brands', {})) + [n for b in d.get('brands', {}).values() for n in b.get('names', [])]
-        hit = [k for k in keys if k and (k.replace(' ', '').lower() in w or w in k.replace(' ', '').lower())]
+        hit = [k for k in keys if k and (_n(k) in w or w in _n(k))]
         if hit:
-            print(f'{c}\t{d.get("category")}\t一致: {"、".join(sorted(set(hit))[:5])}')
+            found = True
+            print(f'  {c}\t{d.get("category")}\t体系: {" > ".join(tax.get(c, []))}\t一致: {"、".join(sorted(set(hit))[:5])}')
+    if not found:
+        print('  なし')
+    items = [x for x in _csv('03_品目.csv') if _n(x['名称']) in w or w in _n(x['名称'])]
+    names = {_n(x['代表名称']): x for x in _csv('05_ブランド.csv') + _csv('04_企業.csv')}
+    bhit = [v['代表名称'] for k, v in names.items() if len(k) > 1 and (k in w or w in k)]
+    print('■ マイベストの早見表（未検証。辞書に入れる前にLMとLPで確かめる）')
+    if not items and not bhit:
+        print('  なし'); return
+    if bhit:
+        print(f'  ブランド・企業に一致: {"、".join(sorted(set(bhit))[:8])}')
+    bigs = sorted({x['大カテゴリ'] for x in items})
+    for b in bigs:
+        near = [c for c, t in tax.items() if t and t[0] == b]
+        print(f'  大カテゴリ: {b}\t同じ大カテゴリの辞書: {"、".join(near) or "なし"}')
+    ax = {a['小分類ID']: f"{a['大分類']}／{a['小分類']}" for a in _csv('08_検索軸辞書.csv')}
+    ab = {a['大分類ID']: a['大分類'] for a in _csv('08_検索軸辞書.csv')}
+    prods = _csv('07_商品.csv'); conds = _csv('10_品目条件根拠.csv')
+    for x in items[:8]:
+        ps = [p for p in prods if p['品目ID'] == x['新候補ID']]
+        brands = sorted({(p['ブランド候補'] or p['企業正規化']) for p in ps if (p['ブランド候補'] or p['企業正規化'])})
+        cs = [c for c in conds if c['品目ID'] == x['新候補ID']]
+        import collections
+        top = collections.Counter(ax.get(c['小分類ID']) or ab.get(c['大分類ID'], '') for c in cs).most_common(5)
+        print(f'  品目: {x["名称"]}（{x["状態"]}）商品{len(ps)}件')
+        if brands:
+            print(f'    ブランド・企業: {"、".join(brands[:15])}')
+        if top:
+            print(f'    よく出る検索軸: {"、".join(f"{k}({v})" for k, v in top if k)}')
 
 
 def new(c, name):
