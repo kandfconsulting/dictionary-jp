@@ -6,7 +6,7 @@ q3 <keyword_info> <自社表示名> <spec>      q4 <keyword_info(ads_metrics)> <
 q5 <ai_overview> <自社名|別名> <URLの先頭> <競合名|別名;...>
 q6 <keyword_info> [語|語...]  q7 <keyword_info(ads_metrics)>  q8/q9 <keyword_info(all)> [語数=30]
 q10/q13 <ai_overview>  q11 <keyword_info> [intent_list]  q12/q15 <keyword_info>  q14 <keyword_info> [...]
-q17 <keyword_info（各社の名前の関連語）> [比べる最低回数=1000]  q18 <path_finder（自社の名前）>
+q17 <keyword_info（各社の名前の関連語）> [比べる最低回数=1000]  q18 <path_finder（自社の名前）>  q19 <path_finder（カテゴリ語）> [載せる最低本数=3]
 補助: filter combos spec rivals store-words cache-words build-cache
 結果は Markdown（問い→答え3行→表→根拠）で標準出力に出す。"""
 import json,sys,re,collections,os
@@ -535,5 +535,36 @@ def q18(pp):
     for b,c in rows: print(f"| {b} | {f(c)} | {f(bef[b])} | {f(aft[b])} | {' ／ '.join(f'{w}（{k}）' for w,k in ex_[b].most_common(3))} |")
     foot(f"path_finder（自社の名前「{'」「'.join(DICT['brands'][own].get('words',[])[:1])}」、検索の流れ最大1,000本）。1本の流れに同じ競合が何度出ても1本と数える。数えているのは流れの本数で、検索の回数ではない。")
 
+def q19(pp,minn=3):
+    """何がきっかけで、このカテゴリを探し始めるか（カテゴリ語の検索の流れで、カテゴリ語より前に外から入ってきた語を、辞書のきっかけの型に当てる）"""
+    P=load(pp); seeds=[re.sub(r'\s','',w).lower() for w in DICT['seeds'][:1]]
+    cat_rx=DICT.get('cep_category_rx','保険')
+    TY=list(DICT.get('cep_types',{}).items())
+    def tys(w):   # 1語が複数の型に当たってよい（例：「猫 聴力 検査 費用」は症状と治療費の両方）
+        w2=re.sub(r'\s','',w).lower(); return [k for k,ts in TY if any(re.sub(r'\s','',t).lower() in w2 for t in ts)]
+    cnt=collections.Counter(); ex_=collections.defaultdict(collections.Counter); n_ext=0; unk=collections.Counter()
+    for p in P:
+        i=next((j for j,x in enumerate(p) if re.sub(r'\s','',x).lower() in seeds),None)
+        if not i: continue
+        ws=[x for x in p[:i] if not _brand_of(x) and not re.search(cat_rx,x)]
+        if not ws: continue
+        n_ext+=1
+        for k in {k for x in ws for k in tys(x)}: cnt[k]+=1
+        for x in set(ws):
+            ks=tys(x)
+            for k in ks: ex_[k][x]+=1
+            if not ks: unk[x]+=1
+    rows=[(k,c) for k,c in cnt.most_common() if c>=int(minn)]; small=[k for k,c in cnt.most_common() if c<int(minn)]
+    head("何がきっかけで、このカテゴリを探し始めるか")
+    if not rows:
+        print(f"- 外から入ってきた検索の流れが{n_ext}本しかなく、きっかけを言えるだけの材料がない。"); foot("path_finder（カテゴリ語）。"); return
+    print(f"- 「{DICT['seeds'][0]}」の前に、外から入ってきた検索の流れは{f(n_ext)}本。最も多いきっかけは「{rows[0][0]}」（{f(rows[0][1])}本）。")
+    if len(rows)>1: print(f"- 次いで「{rows[1][0]}」（{f(rows[1][1])}本）" + (f"、「{rows[2][0]}」（{f(rows[2][1])}本）。" if len(rows)>2 else "。"))
+    print(f"- どの型にも当てはまらない語を含む流れもある（主な語：{'、'.join(w for w,_ in unk.most_common(3))}）。\n" if unk else "\n")
+    print("| きっかけ | 流れ（本） | 主な語 |\n|---|---:|---|")
+    for k,c in rows: print(f"| {k} | {f(c)} | {' ／ '.join(f'{w}（{v}）' for w,v in ex_[k].most_common(3))} |")
+    if small: print(f"\n流れが{minn}本未満のため載せなかったきっかけ：{'、'.join(small)}")
+    foot(f"path_finder（カテゴリ語「{DICT['seeds'][0]}」、検索の流れ最大1,000本、1回）。カテゴリ語より前にある語のうち、会社名と「{cat_rx}」を含む語を除いたものを外から入ってきた語とし、辞書の cep_types に当てた。1本の流れで同じきっかけは1本と数え、1語が2つの型に当たるときは両方に数える。数えているのは流れの本数で、検索の回数ではない。")
+
 if __name__=='__main__':
-    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1])}[a[0]]()
+    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1]),'q19':lambda:q19(a[1],a[2] if len(a)>2 else 3)}[a[0]]()
