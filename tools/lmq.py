@@ -6,6 +6,7 @@ q3 <keyword_info> <自社表示名> <spec>      q4 <keyword_info(ads_metrics)> <
 q5 <ai_overview> <自社名|別名> <URLの先頭> <競合名|別名;...>
 q6 <keyword_info> [語|語...]  q7 <keyword_info(ads_metrics)>  q8/q9 <keyword_info(all)> [語数=30]
 q10/q13 <ai_overview>  q11 <keyword_info> [intent_list]  q12/q15 <keyword_info>  q14 <keyword_info> [...]
+q17 <keyword_info（各社の名前の関連語）> [比べる最低回数=1000]  q18 <path_finder（自社の名前）>
 補助: filter combos spec rivals store-words cache-words build-cache
 結果は Markdown（問い→答え3行→表→根拠）で標準出力に出す。"""
 import json,sys,re,collections,os
@@ -462,5 +463,77 @@ def spec():
 def rivals():
     print(';'.join('|'.join([k]+v['names']) for k,v in DICT['brands'].items() if not v.get('own')))
 
+def _brand_of(w):
+    """語に含まれるブランド（辞書の名前。長い名前から照合。2文字の名前も照合する）"""
+    nw=re.sub(r'\s','',w).lower(); out=[]
+    for k,b in DICT['brands'].items():
+        ns=sorted({k}|set(b.get('names',[])),key=len,reverse=True)
+        if b.get('own'): ns+=DICT.get('own_products',{}).get('include',[])
+        if any(len(re.sub(r'\s','',x))>=2 and re.sub(r'\s','',x).lower() in nw for x in ns): out.append(k)
+    return out
+def _brand_themes():
+    th=DICT.get('brand_themes')
+    if th: return list(th.items())
+    return [('加入後の手続き',DICT.get('after',[]))]+list(DICT['anxiety'].items())
+def q17(pk,minv=1000):
+    """自社と競合は、それぞれどんなことと一緒に関心を持たれているか（会社名だけの検索を除いた中の割合）"""
+    TH=_brand_themes(); ex=DICT.get('brand_themes_exclude',[])
+    rs=_dedupe([x for x in load(pk) if not any(e in x['keyword'] for e in ex)])
+    M=collections.defaultdict(collections.Counter); ex_=collections.defaultdict(list); name_only=collections.Counter()
+    for x in rs:
+        w=x['keyword']; b=_brand_of(w)
+        if not b: continue
+        b=b[0]; v=_avg12(x)
+        t=next((k for k,ts in TH if any(y in w.lower() for y in ts)),None)
+        if t is None: name_only[b]+=v; continue
+        M[b][t]+=v; ex_[(b,t)].append((v,w))
+    own=[k for k,b in DICT['brands'].items() if b.get('own')][0]
+    tot={b:sum(c.values()) for b,c in M.items()}
+    bs=[b for b in sorted(tot,key=lambda b:-tot[b]) if tot[b]>=float(minv) or b==own]
+    themes=[k for k,_ in TH]
+    head("自社と競合は、それぞれどんなことと一緒に関心を持たれているか")
+    def top(b,n=2): return [(t,M[b][t]/tot[b]*100) for t,_ in M[b].most_common(n)]
+    lead=[b for b in bs if b!=own][:3]
+    print(f"- 比べた{len(bs)}社のうち、"+"、".join(f"{b}は「{top(b,1)[0][0]}」（{top(b,1)[0][1]:.0f}％）" for b in lead)+"が最も大きい。")
+    if own in bs: print(f"- 自社（{own}）は「{top(own,1)[0][0]}」が{top(own,1)[0][1]:.0f}％で最も大きく、次いで「{top(own,2)[1][0]}」（{top(own,2)[1][1]:.0f}％）。" if len(M[own])>1 else f"- 自社（{own}）は「{top(own,1)[0][0]}」が最も大きい。")
+    print(f"- 割合は、会社名だけの検索を除き、会社名と一緒に使われた言葉の中で比べた。\n")
+    print("| ブランド | 目立つ関心 | 一緒の関心（月の回数） | "+" | ".join(themes)+" | 会社名だけ（月の回数） |\n|---|---|---:|"+"---:|"*len(themes)+"---:|")
+    for b in bs:
+        nm=f"**{b}**" if b==own else b
+        tops='、'.join(t for t,v in top(b))
+        print(f"| {nm} | {tops} | {f(tot[b])} | "+" | ".join(f"{M[b][t]/tot[b]*100:.0f}％" if M[b][t] else '―' for t in themes)+f" | {f(name_only[b])} |")
+    print("\n| ブランド | 関心 | 主な語 |\n|---|---|---|")
+    for b in bs:
+        for t,_ in M[b].most_common(2):
+            print(f"| {'**'+b+'**' if b==own else b} | {t} | {' ／ '.join(f'{w}（{f(v)}）' for v,w in sorted(ex_[(b,t)],reverse=True)[:3])} |")
+    small=[b for b in tot if b not in bs]
+    if small: print(f"\n関心の語が少ない（月{f(float(minv))}回未満）ため比べなかった会社：{'、'.join(small)}")
+    foot("intent_finder（各社の名前）→ keyword_info（ads_info）。回数は直近12ヶ月の月平均。内容の分け方は辞書の brand_themes（なければ不安の分け方と加入後の語）。1語は表の左の内容から順に1つだけに数える。")
+def q18(pp):
+    """ネットで自社と比べられている競合はどこか（自社の名前を通る検索の流れの前後に出る競合）"""
+    P=load(pp); own=[k for k,b in DICT['brands'].items() if b.get('own')][0]
+    bef=collections.Counter(); aft=collections.Counter(); ex_=collections.defaultdict(collections.Counter); n=0
+    for p in P:
+        idx=[i for i,x in enumerate(p) if own in _brand_of(x)]
+        if not idx: continue
+        n+=1
+        for x in set(p[:idx[0]]):
+            for b in _brand_of(x):
+                if b!=own: bef[b]+=1; ex_[b][x]+=1
+        for x in set(p[idx[-1]+1:]):
+            for b in _brand_of(x):
+                if b!=own: aft[b]+=1; ex_[b][x]+=1
+    allb=collections.Counter(); allb.update(bef); allb.update(aft)
+    rows=allb.most_common()
+    head("ネットで自社と比べられている競合はどこか")
+    if not rows:
+        print("- 自社の名前を通る検索の流れに、競合の名前は出てこなかった。"); foot("path_finder（自社の名前）。"); return
+    print(f"- 自社（{own}）の名前を通る検索の流れ{f(n)}本のうち、最も多く一緒に出る競合は「{rows[0][0]}」（{f(rows[0][1])}本）。")
+    if len(rows)>1: print(f"- 次いで「{rows[1][0]}」（{f(rows[1][1])}本）" + (f"、「{rows[2][0]}」（{f(rows[2][1])}本）。" if len(rows)>2 else "。"))
+    print(f"- 自社より前に出る流れは{f(sum(bef.values()))}本、後に出る流れは{f(sum(aft.values()))}本。\n")
+    print("| 競合 | 一緒に出た流れ（本） | 自社より前 | 自社より後 | 主な語 |\n|---|---:|---:|---:|---|")
+    for b,c in rows: print(f"| {b} | {f(c)} | {f(bef[b])} | {f(aft[b])} | {' ／ '.join(f'{w}（{k}）' for w,k in ex_[b].most_common(3))} |")
+    foot(f"path_finder（自社の名前「{'」「'.join(DICT['brands'][own].get('words',[])[:1])}」、検索の流れ最大1,000本）。1本の流れに同じ競合が何度出ても1本と数える。数えているのは流れの本数で、検索の回数ではない。")
+
 if __name__=='__main__':
-    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1])}[a[0]]()
+    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1])}[a[0]]()

@@ -187,8 +187,10 @@ function barChart(t,spec){
  if(src.length>rows.length)spec=Object.assign({},spec,{denom:(spec.denom||'')+'　表示は上位'+rows.length+'件（全件は根拠に）。'});
  return wrapChart(spec,s)}
 function quoteChart(t,spec){const q=el('div','quotes');t.rows.slice(0,5).forEach(r=>{const d=el('div','quote'+(isOwn(r[0])?' own':''));d.append(el('b',null,strip(r[0])),el('span',null,(r[2].split(' ／ ').sort((a,b)=>b.length-a.length)[0])||'（紹介なし）'));q.append(d)});return wrapChart(spec,q)}
+function cardChart(t,spec){const q=el('div','quotes');t.rows.forEach(r=>{const d=el('div','quote'+(isOwn(r[0])?' own':''));d.append(el('b',null,strip(r[0])),el('span',null,strip(r[spec.cards])));q.append(d)});return wrapChart(spec,q)}
 function chartFor(it){
  const t=it.tables[(it.chart&&it.chart.table)||0]||it.tables[0];if(!t)return el('div','na','このデータでは答えられない問い');
+ if(it.chart&&it.chart.cards!=null)return cardChart(t,it.chart);
  if(/^\d\d-\d\d$/.test(t.header[1]||''))return monthChart(t,it.chart);
  if(/書かれ方/.test(t.header[2]||''))return quoteChart(t,it.chart);
  return barChart(t,it.chart)||el('div','na','図にできるデータなし')}
