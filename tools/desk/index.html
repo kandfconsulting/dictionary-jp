@@ -9,7 +9,7 @@
    IDEA: 調査の依頼票。上に案件の定義、下に「何を調べるか」の札が並ぶ
    PICTURE: 押すとコピーされる依頼の札と、その下に積み上がる結果のリンク
    COLOUR and TYPE: 既存の関心レポートと同じ緑（--acc）と自社のオレンジ。Hiragino／Noto Sans JP
-   LAYOUT: 定義の帯 → 1 基本機能（3枚の札）→ 2 問いのメニュー（①②の2列） */
+   LAYOUT: 定義の帯 → 1 基本機能（3枚の札）→ 2 消費者理解（①②の2列） */
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#14181d);--card:light-dark(#fff,#1d232a);--ink:light-dark(#1d2433,#e8ebf0);--sub:light-dark(#5b6474,#a3acb9);--line:light-dark(#e3e6ec,#2f3742);--acc:light-dark(#0f7b6c,#4cc3b0);--acc-soft:light-dark(#e3f2ef,#1d3a36);--own:light-dark(#c75f17,#f0995a);--own-soft:light-dark(#fdeee3,#3a2a1e);--band:light-dark(#0f3d38,#0c2b28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -71,7 +71,7 @@ footer{margin-top:34px;font-size:12px;color:var(--sub)}
  <p class="lead">調べる語を選んで、調べたいことの名前を押すと、依頼の文がコピーされます。チャットに貼って送ると調べます（語は貼ったあとで書き換えられます）。結果は下に積み上がり、押すと別のタブで開きます。</p>
  <div class="words" id="words"></div>
  <div class="tools" id="tools"></div>
- <h2><span class="no">2</span>問いのメニュー</h2>
+ <h2><span class="no">2</span>消費者理解</h2>
  <p class="lead">問いを押すと依頼の文がコピーされます。調べる語は、この案件のカテゴリ・自社・競合を使います。「答えの例」は、どんな形の答えが出るかの例です（実際の答えではありません）。答えた問いは「回答済み（答えと根拠を見る）」から開きます。</p>
  <div class="menu" id="menu"></div>
  <footer>検索数・関連語・検索の流れ・AIOは ListeningMind のデータです。取得データは社外に共有しないでください。新しい案件は、チャットで「【LM調査】開始 LPのURL サービス名」と送ると作れます。</footer>
