@@ -8,7 +8,7 @@ q6 <keyword_info> [語|語...]  q7 <keyword_info(ads_metrics)>  q8/q9 <keyword_i
 q10/q13 <ai_overview>  q11 <keyword_info> [intent_list]  q12/q15 <keyword_info>  q14 <keyword_info> [...]
 q17 <keyword_info（各社の名前の関連語）> [比べる最低回数=1000]  q18 <path_finder（自社の名前）>  q19 <path_finder（カテゴリ語）> [載せる最低本数=3]  q20/q21 <関連語リスト> <keyword_info|keyword_info...>
 q16 <path_finder（自社の名前）|...>  q22/q23 <path_finder（カテゴリ語）|...>  q24 <path_finder（カテゴリ語）|...> [載せる最低本数=5]
-q25 <path_finder（カテゴリ語）|...> <keyword_info|...>  q26 <関連語リスト> <keyword_info|...> <path_finder（カテゴリ語）|...>  q27 <LPの文.txt> <関連語リスト> <keyword_info|...>
+q25 <path_finder（カテゴリ語）|...> <keyword_info|...>  q26 <関連語リスト> <keyword_info|...> <path_finder（カテゴリ語）|...>
 補助: filter combos spec rivals store-words cache-words build-cache
 結果は Markdown（問い→答え3行→表→根拠）で標準出力に出す。"""
 import json,sys,re,collections,os
@@ -750,7 +750,7 @@ def q24(pp,minn=5):
     if small: print(f"\n流れが{minn}本未満のため載せなかった悩み：{'、'.join(small)}")
     foot(f"path_finder（{_src(pp)}。同じ流れは1本にまとめた）。会社の名前を含まない語を辞書の不安の分け方に当て、そのあと最初に出る会社の名前を数えた。1本の流れで同じ悩みは1回。1語に2社の名前があるときは両方に数えるため、割合の合計が100％を超えることがある。数えているのは流れの本数で、検索の回数ではない。")
 
-# ---- 追加3問（Q25〜Q27、既存の答えの組み合わせ） ----
+# ---- 追加2問（Q25・Q26、既存の答えの組み合わせ） ----
 def _prev12(x):
     mv=x.get('monthly_volume') or []; return sum(m.get('total',0) for m in mv[-24:-12])/12 if len(mv)>=24 else 0
 def _vmap(pkis):
@@ -840,37 +840,5 @@ def q26(plist,pkis,pp):
     for k,a,sh,b,tr,cr,orr,n,lv,got in rows: print(f"| {k} | {lv} | {f(a)} | {sh:.0f}％ | {pct((a/b-1)*100 if b else None)} | {tr} | {'―' if cr is None else f'{cr:.0f}％'} | {'―' if orr is None else f'{orr:.0f}％'} | {n} | {' ／ '.join(f'{w}（{f(v)}）' for v,w in got[:2])} |")
     foot(f"悩みの大きさと伸びはQ3（q21）と同じ集計（関連語から会社名・申し込む場所の語を除き、辞書の不安の分け方に当てる→keyword_info、直近12ヶ月と前の12ヶ月の月平均）。競合・自社に届く割合はQ16（q24）と同じ集計（{_src(pp)}）。流れが5本未満の悩みは届く割合を出さない。優先度は、関心が大きく、かつ「競合に届いている」か「伸びている」なら高、どれか1つなら中、どれでもなければ低。")
 
-def q27(lp_txt,plist,pkis,minv=500):
-    """LPは、よく調べられている疑問に答えているか（疑問ごとに、関心のうちLPにある言葉で調べられている割合）"""
-    T=_norm(open(lp_txt).read()); kw=load(plist); V=_vmap(pkis)
-    st=[t for ts in (DICT.get('stores') or {}).values() for t in ts]; exr=DICT.get('anxiety_exclude_rx')
-    groups=[('悩み',k,ts) for k,ts in DICT['anxiety'].items()]
-    cc=DICT.get('choice_conditions') or {}
-    if isinstance(cc,dict): groups+=[('選ぶ条件',k,(v.get('terms',v) if isinstance(v,dict) else v)) for k,v in cc.items()]
-    skip=set(DICT.get('lp_check_exclude',[]))   # 問いではなく対象を表す分け方（動物・年齢など）
-    rows=[]
-    for g,k,ts in groups:
-        if k in skip: continue
-        ts=[t for t in ts if isinstance(t,str)]
-        ws=[w for w in kw if not _brand_of(w) and not any(x in w.lower() for x in st) and not (exr and re.search(exr,w)) and any(_norm(t) in _norm(w) for t in ts)]
-        a,b,got=_sum_words(ws,V)
-        if a<float(minv): continue
-        hitv=0; miss=collections.Counter(); hitw=collections.Counter()
-        for v,w in got:
-            m=[t for t in ts if _norm(t) in _norm(w)]
-            if any(_norm(t) in T for t in m): hitv+=v; hitw.update(t for t in m if _norm(t) in T)
-            else: miss.update({t:v for t in m})
-        rows.append((g,k,a,hitv/a*100,hitw,miss,got))
-    rows.sort(key=lambda r:-r[2])
-    head("LPは、よく調べられている疑問に答えているか")
-    if not rows: print("- 比べられるだけの疑問がなかった。"); foot("LPの文＋関連語＋keyword_info。"); return
-    low=[r for r in rows if r[3]<50]; tot=sum(r[2] for r in rows)
-    print(f"- よく調べられている疑問の関心のうち、LPにある言葉で調べられているのは{sum(r[2]*r[3]/100 for r in rows)/tot*100:.0f}％。")
-    print("- LPの言葉で半分も拾えていない疑問は"+("、".join(f"「{r[1]}」（{r[3]:.0f}％）" for r in low[:4]) if low else "なし")+"。")
-    print("- 言葉が出てくるかどうかで見ており、答えの中身や分かりやすさは見ていない。\n")
-    print("| 種類 | 疑問 | 関心の大きさ（月の回数） | LPの言葉で拾える割合 | LPにある言葉 | LPにない主な言葉 |\n|---|---|---:|---:|---|---|")
-    for g,k,a,c,hw,ms,got in rows: print(f"| {g} | {k} | {f(a)} | {c:.0f}％ | {'、'.join(t for t,_ in hw.most_common(5)) or '―'} | {'、'.join(f'{t}（{f(v)}）' for t,v in ms.most_common(4)) or '―'} |")
-    foot(f"LPの文に、辞書の不安の分け方と選ぶ条件の言葉が出てくるかを見た。疑問ごとに、関連語（keyword_info、直近12ヶ月の月平均、同じ検索数の言い換えは1つ）のうち、使われている辞書の言葉がLPにある語の関心を「拾える」とした。月{f(float(minv))}回未満の疑問と、辞書の lp_check_exclude の分け方は除いた。")
-
 if __name__=='__main__':
-    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1]),'q19':lambda:q19(a[1],a[2] if len(a)>2 else 3),'q20':lambda:q20(a[1],a[2]),'q21':lambda:q21(a[1],a[2]),'q16':lambda:q16(a[1]),'q22':lambda:q22(a[1]),'q23':lambda:q23(a[1]),'q24':lambda:q24(a[1],a[2] if len(a)>2 else 5),'q25':lambda:q25(a[1],a[2]),'q26':lambda:q26(a[1],a[2],a[3]),'q27':lambda:q27(a[1],a[2],a[3],a[4] if len(a)>4 else 500)}[a[0]]()
+    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1]),'q19':lambda:q19(a[1],a[2] if len(a)>2 else 3),'q20':lambda:q20(a[1],a[2]),'q21':lambda:q21(a[1],a[2]),'q16':lambda:q16(a[1]),'q22':lambda:q22(a[1]),'q23':lambda:q23(a[1]),'q24':lambda:q24(a[1],a[2] if len(a)>2 else 5),'q25':lambda:q25(a[1],a[2]),'q26':lambda:q26(a[1],a[2],a[3])}[a[0]]()
