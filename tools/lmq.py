@@ -840,5 +840,156 @@ def q26(plist,pkis,pp):
     for k,a,sh,b,tr,cr,orr,n,lv,got in rows: print(f"| {k} | {lv} | {f(a)} | {sh:.0f}％ | {pct((a/b-1)*100 if b else None)} | {tr} | {'―' if cr is None else f'{cr:.0f}％'} | {'―' if orr is None else f'{orr:.0f}％'} | {n} | {' ／ '.join(f'{w}（{f(v)}）' for v,w in got[:2])} |")
     foot(f"悩みの大きさと伸びはQ3（q21）と同じ集計（関連語から会社名・申し込む場所の語を除き、辞書の不安の分け方に当てる→keyword_info、直近12ヶ月と前の12ヶ月の月平均）。競合・自社に届く割合はQ16（q24）と同じ集計（{_src(pp)}）。流れが5本未満の悩みは届く割合を出さない。優先度は、関心が大きく、かつ「競合に届いている」か「伸びている」なら高、どれか1つなら中、どれでもなければ低。")
 
+# ---- ③ 消費者に何が見えているか（検索結果 serp。q28〜q32） ----
+def _serps(pp):
+    """serpのファイルを「|」区切りで受ける。{keyword, collected_at, data} の形（serp-save で作る）"""
+    out=[]
+    for x in pp.split('|'):
+        d=json.load(open(x))
+        if isinstance(d,list): d={'keyword':os.path.basename(x),'collected_at':'','data':d}
+        out.append(d)
+    return out
+def _blocks(sp,t): return [b for b in sp['data'] if b.get('type')==t]
+def _org(sp,n=10): return sorted([b for b in _blocks(sp,'organic_results') if b.get('position',99)<=n],key=lambda b:b['position'])
+def _txt(o):
+    if isinstance(o,str): return o
+    if isinstance(o,list): return ' '.join(_txt(x) for x in o)
+    if isinstance(o,dict): return ' '.join(_txt(v) for k,v in o.items() if k in ('snippet','list','text_blocks','title','question','answer','text'))
+    return ''
+def _site(b):
+    """検索結果1件のサイトの種類（自社の公式／競合の公式／比較・ランキング／Q&A・掲示板 など）"""
+    u=(b.get('url') or '').lower(); m=re.match(r'https?://([^/]+)',u); host=(m.group(1) if m else '').replace('www.','')
+    own=_own(); ob=DICT['brands'][own]
+    if ob.get('url') and ob['url'].lower() in u: return '自社の公式サイト',own
+    if any(x in host for x in DICT.get('compare_domains',[])): return '比較・ランキング',None
+    for k,ts in DOMTYPE.items():
+        if any(t in u for t in ts):
+            if k in ('SNS','動画') and own in _brand_of((b.get('site_name') or '')+' '+u): return '自社のSNS・動画',own
+            return k,None
+    if re.search(r'vet|animal-?hosp|dobutsu|doubutsu',host): return '医療機関・薬局',None
+    for k,v in DICT['brands'].items():
+        if v.get('url') and v['url'].lower() in u: return '競合の公式サイト',k
+    nm=(b.get('site_name') or '')+' '+(b.get('title') or '')
+    bs=[x for x in _brand_of(b.get('site_name') or '') if x!=own]
+    if bs: return '競合の公式サイト',bs[0]
+    if any(x in host for x in DICT.get('rival_domains',[])): return '競合の公式サイト',(b.get('site_name') or host)
+    st=[t for ts in (DICT.get('stores') or {}).values() for t in ts]
+    if any(t in nm.lower() for t in st) or re.search(r'docomo|au-|coop|kyosai|nifty',host): return '販売・代理店・通信会社',None
+    return 'その他（メディア・個人・企業サイト）',None
+def _when(sps): return '、'.join(sorted({(sp.get('collected_at') or '')[:10] for sp in sps if sp.get('collected_at')}))
+def _aio_has(sp,names):
+    t=_norm(' '.join(_txt(b) for b in _blocks(sp,'ai_overview')))
+    return bool(t) and any(_norm(n) in t for n in names)
+def _own_names():
+    b=DICT['brands'][_own()]; return [_own()]+b.get('names',[])
+
+def q28(pp):
+    """主要な語の検索結果で、自社のサイトは何位に出ているか"""
+    S=_serps(pp); own=_own(); rows=[]
+    for sp in S:
+        org=_org(sp,20); r=[b['position'] for b in org if _site(b)[0]=='自社の公式サイト']
+        top=org[0] if org else None
+        above=[ _site(b)[1] for b in org if _site(b)[0]=='競合の公式サイト' and (not r or b['position']<r[0])]
+        aio=_blocks(sp,'ai_overview')
+        rows.append((sp['keyword'],r[0] if r else None,(top.get('site_name') if top else '―'),len(set(above)),('出る' if _aio_has(sp,_own_names()) else '出ない') if aio else 'AIの答えなし'))
+    head("主要な語の検索結果で、自社のサイトは何位に出ているか")
+    inn=[x for x in rows if x[1] and x[1]<=10]
+    print(f"- 調べた{len(rows)}語のうち、自社のサイトが上位10位に入るのは{len(inn)}語。"+("最も上は「"+min(inn,key=lambda x:x[1])[0]+f"」の{min(x[1] for x in inn)}位。" if inn else ""))
+    out=[x for x in rows if not x[1] or x[1]>10]
+    if out: print("- 上位10位に入らない語は"+"、".join(f"「{x[0]}」（{str(x[1])+'位' if x[1] else '20位以内になし'}）" for x in out)+"。")
+    tp=collections.Counter(_site(_org(sp,1)[0])[0] for sp in S if _org(sp,1))
+    print("- 1位のサイトの種類は"+"、".join(f"{k}（{c}語）" for k,c in tp.most_common())+"。\n")
+    print("| 調べた語 | 自社の順位 | 1位のサイト | 自社より上の競合の公式（社数） | AIの答えに自社の名前 |\n|---|---:|---|---:|---|")
+    for k,r,t,a,ai in rows: print(f"| {k} | {str(r)+'位' if r else '20位以内になし'} | {t} | {a} | {ai} |")
+    foot(f"serp（Googleのスマホの検索結果、通常の検索結果の上位20件）。保存済みの結果で、収集日は{_when(S)}。順位は通常の検索結果の中の順位で、広告やAIの答えは数えない。")
+
+def q29(pp,n=10):
+    """検索結果の上位には、どんな種類のサイトが多いか"""
+    S=_serps(pp); C=collections.Counter(); per=collections.defaultdict(collections.Counter); tot=0
+    for sp in S:
+        for b in _org(sp,int(n)):
+            t,who=_site(b); C[t]+=1; tot+=1; per[t][who or b.get('site_name') or '']+=1
+    head("検索結果の上位には、どんな種類のサイトが多いか")
+    if not tot: print("- 検索結果がなかった。"); foot("serp。"); return
+    r=C.most_common()
+    print(f"- 調べた{len(S)}語の上位{n}件、計{tot}件のうち、最も多いのは「{r[0][0]}」（{r[0][1]/tot*100:.0f}％）。"+(f"次いで「{r[1][0]}」（{r[1][1]/tot*100:.0f}％）。" if len(r)>1 else ""))
+    print(f"- 自社の公式サイトは{C['自社の公式サイト']}件（{C['自社の公式サイト']/tot*100:.0f}％）、競合の公式サイトは{C['競合の公式サイト']}件（{C['競合の公式サイト']/tot*100:.0f}％）。\n")
+    print("| サイトの種類 | 件数 | 割合 | 主なサイト |\n|---|---:|---:|---|")
+    for k,c in r: print(f"| {k} | {c} | {c/tot*100:.0f}％ | {'、'.join(h for h,_ in per[k].most_common(4))} |")
+    foot(f"serp（通常の検索結果の上位{n}件）。収集日は{_when(S)}。種類はURLとサイト名から決めた（自社・競合は辞書のブランド、比較サイトは辞書の compare_domains）。")
+
+def q30(pp):
+    """検索結果の上位で、各社は何を伝えているか（各社の公式サイトのタイトル・抜粋に出る言葉）"""
+    S=_serps(pp); G=[]
+    for k,ts in DICT['anxiety'].items(): G.append(('悩み',k,ts))
+    for k,v in (DICT.get('choice_conditions') or {}).items(): G.append(('選ぶ条件',k,(v.get('terms',v) if isinstance(v,dict) else v)))
+    M=collections.defaultdict(collections.Counter); W=collections.defaultdict(collections.Counter); N=collections.Counter()
+    for sp in S:
+        for b in _org(sp,20):
+            t,who=_site(b)
+            if t not in ('自社の公式サイト','競合の公式サイト'): continue
+            who=who or b.get('site_name'); N[who]+=1
+            tx=_norm((b.get('title') or '')+' '+(b.get('snippet') or ''))
+            for g,k,ts in G:
+                hit=[x for x in ts if isinstance(x,str) and len(_norm(x))>=2 and _norm(x) in tx]
+                if hit: M[who][k]+=1; W[who].update(hit)
+    head("検索結果の上位で、各社は何を伝えているか")
+    if not N: print("- 上位に自社・競合の公式サイトがなかった。"); foot("serp。"); return
+    own=_own(); order=sorted(N,key=lambda x:(x!=own,-N[x]))
+    for w in order[:3]:
+        top=[k for k,_ in M[w].most_common(2)]
+        print(f"- {w}：" + ("「"+"」「".join(top)+"」にふれている。" if top else "辞書の言葉は出てこない。"))
+    print("- タイトルと抜粋に、辞書の悩み・選ぶ条件の言葉が出るかで見た。各社が書いた文で、消費者の声ではない。\n")
+    print("| 会社 | 上位に出た件数 | ふれている内容（件数） | 出てきた言葉 |\n|---|---:|---|---|")
+    for w in order: print(f"| {'**'+w+'**' if w==own else w} | {N[w]} | {'、'.join(f'{k}（{c}）' for k,c in M[w].most_common(4)) or '―'} | {'、'.join(x for x,_ in W[w].most_common(6)) or '―'} |")
+    foot(f"serp（通常の検索結果の上位20件）のうち、自社・競合の公式サイトのタイトルと抜粋。収集日は{_when(S)}。内容の分け方は辞書の不安の分け方と選ぶ条件。")
+
+def q31(pp):
+    """「他の人はこちらも質問」にどんな質問が出て、その答えにどの会社が出てくるか"""
+    S=_serps(pp); own=_own(); Q={}; 
+    for sp in S:
+        for b in _blocks(sp,'people_also_ask_for'):
+            for it in b.get('items',[]):
+                q=it.get('question','').strip()
+                if not q: continue
+                a=it.get('answer') or {}; ok=bool(a) and not a.get('is_failed')
+                bs=_brand_of(_txt(a)) if ok else []
+                e=Q.setdefault(q,{'kw':[],'b':set(),'ok':False}); e['kw'].append(sp['keyword']); e['b'].update(bs); e['ok']=e['ok'] or ok
+    head("「他の人はこちらも質問」にどんな質問が出て、その答えにどの会社が出てくるか")
+    if not Q: print("- 質問欄が出ていなかった。"); foot("serp。"); return
+    C=collections.Counter(b for e in Q.values() for b in e['b'])
+    wo=[q for q,e in Q.items() if own in e['b']]
+    print(f"- 調べた{len(S)}語で、質問は{len(Q)}件。答えに名前が最も多く出る会社は"+("、".join(f"「{b}」（{c}件）" for b,c in C.most_common(3)) if C else "なし")+"。")
+    print(f"- 自社の名前が出る答えは{len(wo)}件"+(f"（「{wo[0]}」など）。" if wo else "。"))
+    nf=sum(1 for e in Q.values() if not e['ok'])
+    print(f"- 答えの中身が取れた質問は{len(Q)-nf}件"+(f"（{nf}件は取得時に答えが表示されず、会社は数えていない）。" if nf else "。")+"\n")
+    print("| 質問 | 出た語 | 答えに出る会社 | 自社 |\n|---|---|---|---|")
+    for q,e in sorted(Q.items(),key=lambda x:(-len(x[1]['kw']),x[0])): print(f"| {q} | {'、'.join(dict.fromkeys(e['kw']))} | {('、'.join(sorted(e['b'],key=lambda b:b!=own)) or 'なし') if e['ok'] else '（答えが取れていない）'} | {'出る' if own in e['b'] else ('―' if e['ok'] else '？')} |")
+    foot(f"serp の「他の人はこちらも質問」の質問と、その答え（AIの答え）。収集日は{_when(S)}。会社の名前は辞書のブランドで照合した。")
+
+def q32(pp):
+    """自社の名前で調べた人には、何が見えているか"""
+    S=_serps(pp); own=_own()
+    head("自社の名前で調べた人には、何が見えているか")
+    for sp in S:
+        org=_org(sp,10); ty=[(b['position'],)+_site(b)+(b.get('site_name') or '',) for b in org]
+        mine=[x for x in ty if x[1]=='自社の公式サイト']; rv=[x for x in ty if x[1]=='競合の公式サイト']
+        rev=[x for x in ty if x[1] in ('口コミサイト','Q&A・掲示板','比較・ランキング')]
+        aio=_blocks(sp,'ai_overview'); paa=[it.get('question') for b in _blocks(sp,'people_also_ask_for') for it in b.get('items',[])]
+        print(f"- 「{sp['keyword']}」：上位10件のうち自社の公式サイトは{len(mine)}件"+(f"（最上位は{mine[0][0]}位）" if mine else "")+f"、比較・口コミ・Q&Aのサイトは{len(rev)}件、競合の公式サイトは{len(rv)}件。")
+        print(f"- AIの答えは"+("出ていて、"+("自社の名前がある。" if _aio_has(sp,_own_names()) else "自社の名前はない。") if aio else "出ていない。")+(f"質問欄には「{paa[0]}」など{len(paa)}件。" if paa else ""))
+    print("\n| 調べた語 | 順位 | サイトの種類 | サイト名 |\n|---|---|---|---|")
+    for sp in S:
+        for b in _org(sp,10): t,w=_site(b); print(f"| {sp['keyword']} | {b['position']}位 | {t} | {b.get('site_name') or ''} |")
+    for sp in S:
+        paa=[it.get('question') for b in _blocks(sp,'people_also_ask_for') for it in b.get('items',[])]
+        if paa: print(f"\n「{sp['keyword']}」の質問欄："+"／".join(paa))
+    foot(f"serp（自社の名前で調べたときの、通常の検索結果の上位10件・AIの答え・質問欄）。収集日は{_when(S)}。")
+
+def serp_save(raw,kw,at,out):
+    """serp の取得ファイルを、調べた語と収集日つきの形で保存する"""
+    json.dump({'keyword':kw,'collected_at':at,'data':json.load(open(raw))},open(out,'w'),ensure_ascii=False)
+    print(out)
+
 if __name__=='__main__':
-    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1]),'q19':lambda:q19(a[1],a[2] if len(a)>2 else 3),'q20':lambda:q20(a[1],a[2]),'q21':lambda:q21(a[1],a[2]),'q16':lambda:q16(a[1]),'q22':lambda:q22(a[1]),'q23':lambda:q23(a[1]),'q24':lambda:q24(a[1],a[2] if len(a)>2 else 5),'q25':lambda:q25(a[1],a[2]),'q26':lambda:q26(a[1],a[2],a[3])}[a[0]]()
+    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1]),'q19':lambda:q19(a[1],a[2] if len(a)>2 else 3),'q20':lambda:q20(a[1],a[2]),'q21':lambda:q21(a[1],a[2]),'q16':lambda:q16(a[1]),'q22':lambda:q22(a[1]),'q23':lambda:q23(a[1]),'q24':lambda:q24(a[1],a[2] if len(a)>2 else 5),'q25':lambda:q25(a[1],a[2]),'q28':lambda:q28(a[1]),'q29':lambda:q29(a[1],a[2] if len(a)>2 else 10),'q30':lambda:q30(a[1]),'q31':lambda:q31(a[1]),'q32':lambda:q32(a[1]),'serp-save':lambda:serp_save(a[1],a[2],a[3],a[4]),'q26':lambda:q26(a[1],a[2],a[3])}[a[0]]()
