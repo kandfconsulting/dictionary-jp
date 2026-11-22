@@ -9,7 +9,7 @@
    IDEA: 調査の依頼票。上に案件の定義、下に「何を調べるか」の札が並ぶ
    PICTURE: 押すとコピーされる依頼の札と、その下に積み上がる結果のリンク
    COLOUR and TYPE: 既存の関心レポートと同じ緑（--acc）と自社のオレンジ。Hiragino／Noto Sans JP
-   LAYOUT: 定義の帯 → 1 基本機能（3枚の札）→ 2 消費者理解（①②の2列） */
+   LAYOUT: 定義の帯 → 1 基本機能（3枚の札）→ 1 消費者理解（①②③） */
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#14181d);--card:light-dark(#fff,#1d232a);--ink:light-dark(#1d2433,#e8ebf0);--sub:light-dark(#5b6474,#a3acb9);--line:light-dark(#e3e6ec,#2f3742);--acc:light-dark(#0f7b6c,#4cc3b0);--acc-soft:light-dark(#e3f2ef,#1d3a36);--own:light-dark(#c75f17,#f0995a);--own-soft:light-dark(#fdeee3,#3a2a1e);--band:light-dark(#0f3d38,#0c2b28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -78,8 +78,8 @@ footer{margin-top:34px;font-size:12px;color:var(--sub)}
 <body>
 <header class="def"><div class="in" id="def"></div></header>
 <main class="wrap">
- <h2><span class="no">1</span>消費者理解</h2>
- <p class="lead">問いを押すと依頼の文がコピーされます。調べる語は、この案件のカテゴリ・自社・競合を使います。「答えの例」は、どんな形の答えが出るかの例です（実際の答えではありません）。答えた問いは「回答済み（答えと根拠を見る）」から開きます。</p>
+ <h2><span class="no">1</span>消費者理解と、消費者に見えているもの</h2>
+ <p class="lead">①②は、消費者が調べている言葉から、消費者の困りごとと、自社・競合の受け止められ方を見ます。③は、検索したときに消費者に見えているもの（検索結果・AIの答え）を見ます。問いを押すと依頼の文がコピーされます。調べる語は、この案件のカテゴリ・自社・競合を使います。「答えの例」は、どんな形の答えが出るかの例です（実際の答えではありません）。答えた問いは「回答済み（答えと根拠を見る）」から開きます。</p>
  <div class="menu" id="menu"></div>
  <h2><span class="no">2</span>仮説を確かめる</h2>
  <p class="lead">確かめたい仮説を1文で書いて押すと、依頼の文がコピーされます。検索データで「裏付けあり／裏付けなし／判定できない」を、根拠の言葉と数字つきで返します。性別・年代・気持ち・人数など、検索データで分からないことは「判定できない」になります。</p>

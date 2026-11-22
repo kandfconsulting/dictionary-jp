@@ -146,6 +146,34 @@
    "source": "lm-quick-answers Q16・Q22〜Q24の試行（2026-11-22）",
    "found": "2026-11-22",
    "status": "未確認"
+  },
+  {
+   "kind": "other",
+   "text": "rival_domains に hs-sonpo（エイチ・エス損保）を足す。今は公式の記事が『その他』に入る",
+   "source": "③検索結果の問い（q28〜q32）の試行（2026-11-22）",
+   "found": "2026-11-22",
+   "status": "未確認"
+  },
+  {
+   "kind": "other",
+   "text": "compare_domains に pi-xy（ペット保険比較のピクシー）、konohoken（コのほけん！）、money.it-trend（ITトレンド Money）、hoken.smart-navi 等（スマート保険ナビ）を足す",
+   "source": "③検索結果の問い（q28〜q32）の試行（2026-11-22）",
+   "found": "2026-11-22",
+   "status": "未確認"
+  },
+  {
+   "kind": "other",
+   "text": "smbc（三井住友銀行）は保険の販売・代理店。サイトの種類を『販売・代理店・通信会社』にする判定語に足す",
+   "source": "③検索結果の問い（q28〜q32）の試行（2026-11-22）",
+   "found": "2026-11-22",
+   "status": "未確認"
+  },
+  {
+   "kind": "other",
+   "text": "brands の url（rakuten-ssi＝楽天、animal-sompo＝アニコムの別ドメイン？）を足すと、競合の公式サイトに会社名が出る",
+   "source": "③検索結果の問い（q28〜q32）の試行（2026-11-22）",
+   "found": "2026-11-22",
+   "status": "未確認"
   }
  ]
 }
