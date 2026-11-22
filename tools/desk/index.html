@@ -78,14 +78,10 @@ footer{margin-top:34px;font-size:12px;color:var(--sub)}
 <body>
 <header class="def"><div class="in" id="def"></div></header>
 <main class="wrap">
- <h2><span class="no">1</span>ListeningMindで調べる</h2>
- <p class="lead">調べる語を選んで、調べたいことの名前を押すと、依頼の文がコピーされます。チャットに貼って送ると調べます（語は貼ったあとで書き換えられます）。結果は下に積み上がり、押すと別のタブで開きます。</p>
- <div class="words" id="words"></div>
- <div class="tools" id="tools"></div>
- <h2><span class="no">2</span>消費者理解</h2>
+ <h2><span class="no">1</span>消費者理解</h2>
  <p class="lead">問いを押すと依頼の文がコピーされます。調べる語は、この案件のカテゴリ・自社・競合を使います。「答えの例」は、どんな形の答えが出るかの例です（実際の答えではありません）。答えた問いは「回答済み（答えと根拠を見る）」から開きます。</p>
  <div class="menu" id="menu"></div>
- <h2><span class="no">3</span>仮説を確かめる</h2>
+ <h2><span class="no">2</span>仮説を確かめる</h2>
  <p class="lead">確かめたい仮説を1文で書いて押すと、依頼の文がコピーされます。検索データで「裏付けあり／裏付けなし／判定できない」を、根拠の言葉と数字つきで返します。性別・年代・気持ち・人数など、検索データで分からないことは「判定できない」になります。</p>
  <div class="hypbox"><textarea id="hyp" rows="2" placeholder="例：シニアのペット向けの関心は伸びている"></textarea><button class="hb" id="hypb">依頼の文をコピー</button></div>
  <div class="hyplist" id="hyplist"></div>
@@ -99,7 +95,6 @@ const D=JSON.parse(document.getElementById('desk').textContent);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tag=`【LM調査:${D.proj}】`;
-let word=D.seed;
 
 $('def').innerHTML=`<div class="k">LM調査｜調べる商材の定義</div><h1>${esc(D.service)}</h1><dl class="dl">
 <div><dt>LP</dt><dd>${/^https?:/.test(D.lp)?`<a href="${esc(D.lp)}">${esc(D.lp.replace(/^https?:\/\//,''))}</a>`:esc(D.lp)}</dd></div>
@@ -107,20 +102,6 @@ $('def').innerHTML=`<div class="k">LM調査｜調べる商材の定義</div><h1>
 <div><dt>自社</dt><dd>${esc(D.own)}</dd></div>
 <div><dt>競合（${D.rivals.length}社）</dt><dd>${D.rivals.map(esc).join('、')}</dd></div>
 <div><dt>カテゴリ辞書</dt><dd>${esc(D.dict_status||'案')}${D.data_date?`｜検索数 ${esc(D.data_date)} 時点`:''}</dd></div></dl>`;
-
-const W=[['カテゴリ',D.seed,''],['自社',D.own,'own'],...D.rivals.map(r=>['競合',r,''])];
-$('words').innerHTML='<span class="l">調べる語：</span>'+W.map(([k,w,c],i)=>`<button class="wb ${c} ${i?'':'on'}" data-w="${esc(w)}" title="${k}">${esc(w)}</button>`).join('');
-$('words').addEventListener('click',e=>{const b=e.target.closest('.wb');if(!b)return;word=b.dataset.w;document.querySelectorAll('.wb').forEach(x=>x.classList.toggle('on',x===b));drawTools()});
-
-const TOOLS=[['cooccur','共起語を調べる',w=>`「${w}」と一緒に検索されるキーワード（「${w}」を含む検索のすべて）を、検索数の多い順に出します。`],
- ['path','検索の流れを調べる',w=>`「${w}」の前と後に、どんな言葉が続けて検索されているかを出します。`],
- ['aio','AIOを調べる',w=>`「${w}」に関わる語で、GoogleのAIの答えに何が書かれ、どのサイトが引用されているかを出します。`]];
-function drawTools(){
- $('tools').innerHTML=TOOLS.map(([k,t,d])=>{const rs=D.results.filter(r=>r.kind===k);
-  return `<article class="tool"><button class="run" data-copy="${esc(tag+D.kinds[k].name+' '+word)}">${t}</button><p>${esc(d(word))}</p>
-  <div class="cost">ListeningMindの使用：${D.kinds[k].lm}回（${esc(D.kinds[k].calls)}）</div>
-  <div class="res"><h4>調査結果</h4>${rs.length?rs.map(r=>`<a href="results.html#${r.id}" target="_blank" rel="noopener"><b>${esc(r.word)}</b><span>${r.date}｜${r.count.toLocaleString()}件</span></a>`).join(''):'<div class="none">まだありません</div>'}</div></article>`}).join('')}
-drawTools();
 
 $('menu').innerHTML=D.menu.map(([g,qs])=>`<section class="grp"><h3>${esc(g)}</h3>${qs.map(q=>{const n='Q'+q.no;
  return `<div class="qrow ${q.na?'na':''}"><button class="q" data-copy="${esc(tag+n)}"><span class="n">${n}</span><span class="t">${esc(q.title)}</span><span class="h">${q.na?'このカテゴリでは対象外':'<b>答えの例：</b>'+esc(q.example)}</span></button>${q.answered?`<a class="ans" href="results.html#ans-${q.id}" target="_blank" rel="noopener">回答済み（答えと根拠を見る）→</a>`:''}</div>`}).join('')}</section>`).join('');
