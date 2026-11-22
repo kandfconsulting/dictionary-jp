@@ -17,6 +17,12 @@
    "name": "q7_store_words",
    "value": "128",
    "memo": "買う場所の語（keyword_info 1回）"
+  },
+  {
+   "date": "2026-11-22",
+   "name": "q22_自社到達率",
+   "value": "0.1%",
+   "memo": "カテゴリ語2,000本中2本（PS保険）"
   }
  ]
 }
