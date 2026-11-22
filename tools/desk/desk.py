@@ -7,7 +7,7 @@
   python3 tools/desk/desk.py build <案件>
       work/<案件>/desk/ に index.html（調査ツール）・results.html（結果を見るページ）・results/<id>.json を作る（Excelはページの中で作る）。
   python3 tools/desk/desk.py hyp <案件> <仮説の設定.json>
-      仮説を取得済みのデータで判定し、結果に足す（設定：hypothesis, kind=growth|compare|na, name, terms, exclude, expect, other, reason, limits）。
+      仮説を取得済みのデータで判定し、結果に足す（設定：hypothesis, kind=growth|compare|na, name, brand（会社の語に絞る）, terms, exclude, expect, other, reason, limits）。
   python3 tools/desk/desk.py words <案件>
       調べる語の候補（カテゴリ・自社・競合）を出す。
 
@@ -198,14 +198,16 @@ def _vol(x, back=0):
     return sum(m.get('total', 0) for m in seg) / 12 if len(seg) == 12 else None
 
 
-def _group(C, words, V, terms, exclude=()):
+def _group(C, words, V, terms, exclude=(), brand=None):
     nn = lambda w: re.sub(r'\s', '', w).lower()
     ts = [nn(t) for t in terms]; ex = [nn(t) for t in exclude]
     seen = set(); rows = []; a = b = 0; nb = 0
     for w in words:
-        if brand_of(w, C) or w not in V: continue
+        if w not in V: continue
+        bw = brand_of(w, C)
+        if (brand and brand not in bw) or (not brand and bw): continue   # brand を指定したときはその会社の語だけ、なければ会社名の語を除く
         w2 = nn(w)
-        if not any(t in w2 for t in ts) or any(e in w2 for e in ex): continue
+        if (ts and not any(t in w2 for t in ts)) or any(e in w2 for e in ex): continue
         cur, prev = _vol(V[w]), _vol(V[w], 12)
         if cur is None: continue
         key = (round(cur), round(prev or 0))
@@ -224,9 +226,9 @@ def hyp(proj, spec_path):
     if kind == 'na':
         verdict, sentence = '判定できない', sp.get('reason', '検索データでは確かめられない仮説。'); groups = []
     else:
-        g = _group(C, words, V, sp['terms'], sp.get('exclude', [])); g['name'] = sp.get('name', '仮説の言葉'); groups = [g]
+        g = _group(C, words, V, sp['terms'], sp.get('exclude', []), sp.get('brand')); g['name'] = sp.get('name', '仮説の言葉'); groups = [g]
         if kind == 'compare':
-            o = sp['other']; g2 = _group(C, words, V, o['terms'], o.get('exclude', [])); g2['name'] = o['name']; groups.append(g2)
+            o = sp['other']; g2 = _group(C, words, V, o['terms'], o.get('exclude', []), o.get('brand')); g2['name'] = o['name']; groups.append(g2)
         short = [x for x in groups if x['n'] < HYP_MIN_WORDS or x['vol'] < HYP_MIN_VOL]
         if short:
             verdict = '判定できない'
@@ -238,7 +240,7 @@ def hyp(proj, spec_path):
                 state = '伸びている' if y >= HYP_UP else ('縮んでいる' if y <= HYP_DOWN else '横ばい')
                 ok = (y >= HYP_UP) if up else (y <= HYP_DOWN)
                 verdict = '裏付けあり' if ok else ('裏付けなし（横ばい）' if state == '横ばい' else '裏付けなし（逆）')
-                sentence = f"関心は前の年より{state}（{y:+.0f}%）。"
+                sentence = f"関心は前の年より{state}（{y:+.1f}%）。"
         else:
             a, b = groups
             ok = a['vol'] > b['vol'] * 1.1; tie = abs(a['vol'] - b['vol']) <= b['vol'] * 0.1
