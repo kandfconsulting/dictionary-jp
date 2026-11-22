@@ -125,6 +125,27 @@
    "source": "CEP検証（検索の流れ）",
    "found": "2026-11-21",
    "status": "未確認"
+  },
+  {
+   "kind": "brand",
+   "text": "コストコ（『コストコ ペット保険 口コミ』。販売・代理店の可能性。役割の判定が要る）",
+   "source": "lm-quick-answers Q16・Q22〜Q24の試行（2026-11-22）",
+   "found": "2026-11-22",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "ペット 保険 終身（カテゴリの語に入った。補償の分け方に入れるか）",
+   "source": "lm-quick-answers Q16・Q22〜Q24の試行（2026-11-22）",
+   "found": "2026-11-22",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "ペット保険 改悪（カテゴリの語に入った。保険料か信用か）",
+   "source": "lm-quick-answers Q16・Q22〜Q24の試行（2026-11-22）",
+   "found": "2026-11-22",
+   "status": "未確認"
   }
  ]
 }

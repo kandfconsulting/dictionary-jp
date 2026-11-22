@@ -7,6 +7,7 @@ q5 <ai_overview> <自社名|別名> <URLの先頭> <競合名|別名;...>
 q6 <keyword_info> [語|語...]  q7 <keyword_info(ads_metrics)>  q8/q9 <keyword_info(all)> [語数=30]
 q10/q13 <ai_overview>  q11 <keyword_info> [intent_list]  q12/q15 <keyword_info>  q14 <keyword_info> [...]
 q17 <keyword_info（各社の名前の関連語）> [比べる最低回数=1000]  q18 <path_finder（自社の名前）>  q19 <path_finder（カテゴリ語）> [載せる最低本数=3]  q20/q21 <関連語リスト> <keyword_info|keyword_info...>
+q16 <path_finder（自社の名前）|...>  q22/q23 <path_finder（カテゴリ語）|...>  q24 <path_finder（カテゴリ語）|...> [載せる最低本数=5]
 補助: filter combos spec rivals store-words cache-words build-cache
 結果は Markdown（問い→答え3行→表→根拠）で標準出力に出す。"""
 import json,sys,re,collections,os
@@ -625,5 +626,128 @@ def q21(plist,pkis):
     for k,v in rows: print(f"| {k} | {f(v)} | {pct((v/Pv[k]-1)*100 if Pv[k] else None)} | {nw[k]} | {' ／ '.join(f'{w}（{f(a)}）' for a,w in sorted(ex_[k],reverse=True)[:3])} |")
     foot("intent_finder（カテゴリ語の関連語）から会社名・申し込む場所の語を除き、辞書の不安の分け方に当てた → keyword_info。回数は直近12ヶ月の月平均で、同じ検索数の言い換えは1つにまとめた。")
 
+# ---- 追加4問（Q16・Q22〜Q24、検索の流れ） ----
+def _paths(pp):
+    """path_finderのファイルを「|」区切りで受け、同じ流れは1本にまとめる"""
+    out=[];seen=set()
+    for x in pp.split('|'):
+        for p in load(x):
+            t=tuple(p)
+            if t not in seen: seen.add(t); out.append(list(p))
+    return out
+def _own(): return [k for k,b in DICT['brands'].items() if b.get('own')][0]
+def _norm(w): return re.sub(r'\s','',w).lower()
+def _seed_i(p):
+    ss={_norm(w) for w in DICT['seeds']}
+    return next((j for j,x in enumerate(p) if _norm(x) in ss),None)
+def _theme(w):
+    """ブランドを含まない語を、辞書の不安の分け方に当てる（上から1つ）"""
+    w2=_norm(w)
+    return next((k for k,ts in DICT['anxiety'].items() if any(_norm(t) in w2 for t in ts)),None)
+def _kind(w):
+    b=_brand_of(w); own=_own()
+    if own in b: return '自社の語'
+    if b: return '競合の名前'
+    if _theme(w): return _theme(w)
+    if any(_norm(t) in _norm(w) for t in DICT.get('product_search',[])): return '商品探し（おすすめ・比較）'
+    if any(_norm(t) in _norm(w) for t in DICT.get('category_terms',[])+DICT['seeds']): return 'カテゴリの語'
+    return 'その他'
+def _src(pp): return '・'.join(os.path.basename(x).rsplit('_',1)[0].replace('path_','') for x in pp.split('|'))
+
+def q16(pp):
+    """自社の名前を検索する直前に、何が調べられているか（自社の名前の1つ前の語）"""
+    P=_paths(pp); own=_own(); K=collections.Counter(); ex_=collections.defaultdict(collections.Counter); n=0; first=0
+    for p in P:
+        i=next((j for j,x in enumerate(p) if own in _brand_of(x)),None)
+        if i is None: continue
+        if i==0: first+=1; continue
+        n+=1; w=p[i-1]; k=_kind(w); K[k]+=1; ex_[k][w]+=1
+    head("自社の名前を検索する直前に、何が調べられているか")
+    if n<10:
+        print(f"- 自社の名前の前に語がある検索の流れが{n}本しかなく、言えるだけの材料がない。"); foot("path_finder。"); return
+    r=K.most_common()
+    print(f"- 自社（{own}）の名前の直前の語がわかる検索の流れは{f(n)}本。最も多い直前の語は「{r[0][0]}」（{r[0][1]/n*100:.0f}％）。")
+    if len(r)>1: print("- 次いで"+"、".join(f"「{k}」（{c/n*100:.0f}％）" for k,c in r[1:3])+"。")
+    print(f"- 直前の語は全部で{sum(len(c) for c in ex_.values())}種類。\n")
+    print("| 直前に調べられていること | 流れ（本） | 割合 | 主な語 |\n|---|---:|---:|---|")
+    for k,c in r: print(f"| {k} | {f(c)} | {c/n*100:.0f}％ | {' ／ '.join(f'{w}（{v}）' for w,v in ex_[k].most_common(3))} |")
+    foot(f"path_finder（{_src(pp)}。同じ流れは1本にまとめた）。自社の名前が最初に出る位置の1つ前の語を、辞書で 競合の名前／自社の語／不安の分け方／商品探し／カテゴリの語／その他 に分けた。自社の名前で始まる流れ（{f(first)}本）は除いた。数えているのは流れの本数で、検索の回数ではない。")
+
+def _after_seed(P):
+    for p in P:
+        i=_seed_i(p)
+        if i is not None: yield p,i
+def q22(pp):
+    """カテゴリの検索から、自社まで届いている割合（カテゴリ語のあとに各社の名前が出る流れの割合と、届く道の数）"""
+    P=_paths(pp); own=_own(); R=collections.Counter(); routes=collections.defaultdict(set); n=0
+    for p,i in _after_seed(P):
+        n+=1; seen=set()
+        for j in range(i+1,len(p)):
+            for b in _brand_of(p[j]):
+                if b in seen: continue
+                seen.add(b); R[b]+=1; routes[b].add(p[j-1] if j-1>i else '（カテゴリ語のすぐ後）')
+    head("カテゴリの検索から、自社まで届いている割合")
+    if n<30:
+        print(f"- カテゴリ語のあとに続く検索の流れが{n}本しかなく、言えるだけの材料がない。"); foot("path_finder。"); return
+    rows=R.most_common(); rank=[b for b,_ in rows]
+    o=R[own]
+    if o: print(f"- 「{DICT['seeds'][0]}」などカテゴリ語のあとに続く検索の流れ{f(n)}本のうち、自社（{own}）の名前まで届くのは{o/n*100:.1f}％（{f(o)}本）で、{rank.index(own)+1}番目。")
+    else: print(f"- 「{DICT['seeds'][0]}」などカテゴリ語のあとに続く検索の流れ{f(n)}本の中に、自社（{own}）の名前まで届く流れはなかった。")
+    print(f"- 最も届いているのは「{rows[0][0]}」（{rows[0][1]/n*100:.0f}％）。"+(f"自社に届く道（直前の語）は{len(routes[own])}通り、" if o else "")+f"{rows[0][0]}に届く道は{len(routes[rows[0][0]])}通り。")
+    print("- 道が多いほど、いろいろな調べ方から届いている。\n")
+    print("| ブランド | 届く流れ（本） | 割合 | 届く道（直前の語の数） |\n|---|---:|---:|---:|")
+    for b,c in rows[:12]+([(own,o)] if own in rank[12:] else []): print(f"| {'**'+b+'**' if b==own else b} | {f(c)} | {c/n*100:.1f}％ | {len(routes[b])} |")
+    foot(f"path_finder（{_src(pp)}。同じ流れは1本にまとめた）。辞書の起点語（seeds）が出る流れのうち、その後ろに各社の名前が出るものを数えた。1本の流れで同じ会社は1回。届く道は、その会社の名前の直前の語の種類の数。数えているのは流れの本数で、検索の回数ではない。")
+
+def q23(pp):
+    """カテゴリ語のあと、最初に探されるブランドはどれか（カテゴリ語の後で最初に出る会社の名前）"""
+    P=_paths(pp); own=_own(); F=collections.Counter(); ex_=collections.defaultdict(collections.Counter); n=0; nob=0
+    for p,i in _after_seed(P):
+        n+=1
+        hit=next(((j,_brand_of(p[j])) for j in range(i+1,len(p)) if _brand_of(p[j])),None)
+        if not hit: nob+=1; continue
+        j,bs=hit
+        for b in bs: F[b]+=1; ex_[b][p[j]]+=1
+    tot=sum(F.values())
+    head("カテゴリ語のあと、最初に探されるブランドはどれか")
+    if tot<30:
+        print(f"- カテゴリ語のあとに会社の名前が出る検索の流れが{tot}本しかなく、言えるだけの材料がない。"); foot("path_finder。"); return
+    r=F.most_common(); rk=[b for b,_ in r]
+    print(f"- カテゴリ語のあとで最初に探される会社は「{r[0][0]}」が最も多い（{r[0][1]/tot*100:.0f}％）。次いで"+"、".join(f"「{b}」（{c/tot*100:.0f}％）" for b,c in r[1:3])+"。")
+    print(f"- 自社（{own}）は"+(f"{F[own]/tot*100:.1f}％で{rk.index(own)+1}番目。" if F[own] else "最初に探される会社としては出てこない。"))
+    print(f"- カテゴリ語のあとに続く流れ{f(n)}本のうち、会社の名前まで行かない流れは{nob/n*100:.0f}％。\n")
+    print("| ブランド | 最初に探された流れ（本） | 割合 | 主な語 |\n|---|---:|---:|---|")
+    for b,c in r[:12]+([(own,F[own])] if own in rk[12:] else []): print(f"| {'**'+b+'**' if b==own else b} | {f(c)} | {c/tot*100:.1f}％ | {' ／ '.join(f'{w}（{v}）' for w,v in ex_[b].most_common(2))} |")
+    foot(f"path_finder（{_src(pp)}。同じ流れは1本にまとめた）。辞書の起点語のあと、最初に会社の名前が出た語を数えた。1語に2社の名前があるときは両方に数える。割合は、最初に会社の名前が出た流れの中での割合。数えているのは流れの本数で、検索の回数ではない。")
+
+def q24(pp,minn=5):
+    """どの悩みの検索が、自社ではなく競合に届いているか（悩み・不安の語のあとに最初に出る会社の名前）"""
+    P=_paths(pp); own=_own(); M=collections.defaultdict(collections.Counter); N=collections.Counter(); ex_=collections.defaultdict(collections.Counter)
+    for p in P:
+        done=set()
+        for i,w in enumerate(p):
+            if _brand_of(w): continue
+            t=_theme(w)
+            if not t or t in done: continue
+            nxt=next((_brand_of(p[j]) for j in range(i+1,len(p)) if _brand_of(p[j])),None)
+            done.add(t); N[t]+=1; ex_[t][w]+=1
+            if not nxt: M[t]['（会社の名前まで行かない）']+=1; continue
+            for b in nxt: M[t]['自社' if b==own else b]+=1
+    rows=[(t,c) for t,c in N.most_common() if c>=int(minn)]; small=[t for t,c in N.items() if c<int(minn)]
+    head("どの悩みの検索が、自社ではなく競合に届いているか")
+    if not rows:
+        print("- 悩み・不安の語を含む検索の流れが少なく、言えるだけの材料がない。"); foot("path_finder。"); return
+    def comp(t): return sum(c for k,c in M[t].items() if k not in ('自社','（会社の名前まで行かない）'))
+    worst=max(rows,key=lambda r:comp(r[0])/r[1])
+    top=lambda t:next((k for k,_ in M[t].most_common() if k not in ('自社','（会社の名前まで行かない）')),'―')
+    print(f"- 競合に届く割合が最も高い悩みは「{worst[0]}」（{comp(worst[0])/worst[1]*100:.0f}％、最も多いのは{top(worst[0])}）。")
+    ow=[(t,M[t]['自社']) for t,_ in rows if M[t]['自社']]
+    print("- 自社に届いている悩みは"+("、".join(f"「{t}」（{c}本）" for t,c in ow) if ow else "なかった")+"。")
+    print("- 悩みの語のあと、最初に出る会社の名前で数えた。\n")
+    print("| 悩み・不安 | 流れ（本） | 競合に届く | 自社に届く | 会社まで行かない | 最も多い競合 | 主な語 |\n|---|---:|---:|---:|---:|---|---|")
+    for t,c in rows: print(f"| {t} | {f(c)} | {comp(t)/c*100:.0f}％ | {M[t]['自社']/c*100:.0f}％ | {M[t]['（会社の名前まで行かない）']/c*100:.0f}％ | {top(t)} | {' ／ '.join(f'{w}（{v}）' for w,v in ex_[t].most_common(2))} |")
+    if small: print(f"\n流れが{minn}本未満のため載せなかった悩み：{'、'.join(small)}")
+    foot(f"path_finder（{_src(pp)}。同じ流れは1本にまとめた）。会社の名前を含まない語を辞書の不安の分け方に当て、そのあと最初に出る会社の名前を数えた。1本の流れで同じ悩みは1回。1語に2社の名前があるときは両方に数えるため、割合の合計が100％を超えることがある。数えているのは流れの本数で、検索の回数ではない。")
+
 if __name__=='__main__':
-    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1]),'q19':lambda:q19(a[1],a[2] if len(a)>2 else 3),'q20':lambda:q20(a[1],a[2]),'q21':lambda:q21(a[1],a[2])}[a[0]]()
+    a=sys.argv[1:]; {'q1':lambda:q1(a[1],a[2]),'q2':lambda:q2(a[1],int(a[2]) if len(a)>2 else 100),'q3':lambda:q3(a[1],a[2],a[3]),'q4':lambda:q4(a[1],a[2],a[3] if len(a)>3 else ''),'q5':lambda:q5(a[1],a[2],a[3],a[4]),'filter':lambda:filt(a[1],a[2] if len(a)>2 else 50),'combos':combos,'spec':spec,'rivals':rivals,'cache-words':lambda:cache_words(a[1] if len(a)>1 else None),'build-cache':lambda:build_cache(*a[1:]),'q6':lambda:q6(a[1],a[2] if len(a)>2 else ''),'store-words':lambda:store_words(a[1]),'q7':lambda:q7(a[1]),'q8':lambda:q8(a[1],a[2] if len(a)>2 else 30),'q9':lambda:q9(a[1],a[2] if len(a)>2 else 30),'q10':lambda:q10(a[1]),'q11':lambda:q11(a[1],a[2] if len(a)>2 else None),'q12':lambda:q12(a[1]),'q13':lambda:q13(a[1]),'q14':lambda:q14(*a[1:]),'q15':lambda:q15(a[1]),'q17':lambda:q17(a[1],a[2] if len(a)>2 else 1000),'q18':lambda:q18(a[1]),'q19':lambda:q19(a[1],a[2] if len(a)>2 else 3),'q20':lambda:q20(a[1],a[2]),'q21':lambda:q21(a[1],a[2]),'q16':lambda:q16(a[1]),'q22':lambda:q22(a[1]),'q23':lambda:q23(a[1]),'q24':lambda:q24(a[1],a[2] if len(a)>2 else 5)}[a[0]]()
