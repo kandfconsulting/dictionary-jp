@@ -6,6 +6,8 @@
       種類：cooccur（共起語：intent_finder＋keyword_info）／path（検索の流れ：path_finder）／aio（AIO：ai_overview）
   python3 tools/desk/desk.py build <案件>
       work/<案件>/desk/ に index.html（調査ツール）・results.html（結果を見るページ）・results/<id>.json を作る（Excelはページの中で作る）。
+  python3 tools/desk/desk.py hyp <案件> <仮説の設定.json>
+      仮説を取得済みのデータで判定し、結果に足す（設定：hypothesis, kind=growth|compare|na, name, brand（会社の語に絞る）, terms, exclude, expect, other, reason, limits）。
   python3 tools/desk/desk.py words <案件>
       調べる語の候補（カテゴリ・自社・競合）を出す。
 
@@ -18,18 +20,24 @@ R = dictionary.R
 HERE = os.path.dirname(os.path.abspath(__file__))
 TODAY = datetime.date.today().isoformat()
 KINDS = {
-    'cooccur': {'name': '共起語', 'calls': 'intent_finder（関連語の上限まで）＋keyword_info（上位300語の検索数）', 'lm': 2},
+    'cooccur': {'name': '共起語', 'calls': 'intent_finder（関連語の上限まで）＋keyword_info all（上位300語：検索数・4年分の月次・検索意図・検索結果の表示）', 'lm': 2},
     'path': {'name': '検索の流れ', 'calls': 'path_finder（経路の上限1,000本）', 'lm': 1},
     'aio': {'name': 'AIO', 'calls': 'ai_overview（関連語のうち検索数の多い50語）', 'lm': 1},
+    'hyp': {'name': '仮説', 'calls': '取得済みのデータ（足りないときだけ keyword_info 1回）', 'lm': 0},
 }
+# 仮説の判定の決まり
+HYP_MIN_WORDS, HYP_MIN_VOL, HYP_UP, HYP_DOWN = 10, 1000, 10, -10
 TITLES = {"q1": "関心は伸びているか、縮んでいるか", "q11": "この市場にどれくらい関心があるか", "q2": "前の年より伸びている話題は何か",
           "q6": "月ごとに、関心はどう変わるか", "q4": "自社の名前と一緒に、何が気にされているか（検討の段階）", "q14": "〇〇と一緒に調べられる言葉",
           "q7": "買う場所への関心", "q15": "自社の名前と一緒の、利用中の手続き・解約への関心", "q3": "競合と比べて、どれくらい注目されているか",
-          "q12": "自社はどんなことと一緒に関心を持たれているか（手続きを含む全体）", "q5": "GoogleのAIの答えに、自社は出てくるか",
+          "q12": "自社はどんなことと一緒に関心を持たれているか（手続きを含む全体）", "q21": "〇〇に関する悩みや不安は何か", "q20": "どんな目的の人が探しているか（ジョブ別のペルソナ）", "q19": "何がきっかけで、このカテゴリを探し始めるか", "q17": "自社と競合は、それぞれどんなことと一緒に関心を持たれているか", "q18": "ネットで自社と比べられている競合はどこか", "q5": "GoogleのAIの答えに、自社は出てくるか",
           "q10": "AIは何を根拠に答えているか", "q13": "AIは自社と競合をどう紹介しているか"}
 # 問いのメニュー。番号はメニューの並び順（Q1〜Q13）。依頼の文「Q<番号>」は、右の内部の問い（lmq.py の q〇）で答える。
 MENU = [
     ['① 消費者は何に困り、何を求めているか', [
+        ['q19', '治療費の負担をきっかけに探し始める流れが最も多く、次いで病気や症状。'],
+        ['q20', '最も大きいのは「入るべきか迷っている人」。次いで「高齢のペットに入れたい人」。'],
+        ['q21', '最も大きいのは「入るべきか」。「請求のしやすさ」は小さいが、前の年より大きくなっている。'],
         ['q11', '「〇〇」そのものへの関心と、会社名から探す関心が、ほぼ同じ大きさで並ぶ。'],
         ['q1', '1年で見ると前の年より大きい。ただし直近の月は、前の年の同じ月を下回った。'],
         ['q2', '「〇〇 比較」と、ある会社への関心が最も伸びている。'],
@@ -39,7 +47,8 @@ MENU = [
         ['q7', '通販サイトで買うことへの関心が最も大きく、店で買うことはその半分ほど。']]],
     ['② 自社・競合はどう認識されているか', [
         ['q3', '最も注目されているのはA社。自社は3番手で、前の年より注目が高まっている。'],
-        ['q12', '自社は、手続きのしやすさと一緒に関心を持たれていることが最も多い。'],
+        ['q18', '自社と一緒に最も多く調べられている競合はA社で、自社を調べたあとにA社を調べる流れが多い。'],
+        ['q17', 'A社は保険料、B社は補償の内容、自社は請求などの手続きと一緒の関心が大きい。'],
         ['q15', '利用中の手続きへの関心が大きく、解約への関心は小さい。'],
         ['q5', '自社はAIの答えに出てくるが、A社の半分ほどにとどまる。'],
         ['q13', 'AIはA社を「窓口で精算できる」点で紹介し、自社は一覧の中の1社として出ることが多い。'],
@@ -170,17 +179,159 @@ def t_aio(C, rec):
 
 
 
+def _kwdata(C):
+    """カテゴリの取得済みデータから、語の一覧と検索数（月次つき）を集める"""
+    dd = f'{R}/categories/{C["brand"]["category"]}/data'; words = []; V = {}
+    for f in sorted(os.listdir(dd)):
+        try: x = json.load(open(f'{dd}/{f}'))
+        except Exception: continue
+        if isinstance(x, dict) and 'records' in x: x = x['records']
+        if isinstance(x, list) and x and isinstance(x[0], str) and not f.startswith('path'): words += x
+        elif isinstance(x, list) and x and isinstance(x[0], dict) and 'monthly_volume' in x[0]:
+            for r in x: V[r['keyword']] = r
+    return list(dict.fromkeys(words + list(V))), V
+
+
+def _vol(x, back=0):
+    mv = x.get('monthly_volume') or []
+    seg = mv[-12 - back:len(mv) - back] if back else mv[-12:]
+    return sum(m.get('total', 0) for m in seg) / 12 if len(seg) == 12 else None
+
+
+def _group(C, words, V, terms, exclude=(), brand=None):
+    nn = lambda w: re.sub(r'\s', '', w).lower()
+    ts = [nn(t) for t in terms]; ex = [nn(t) for t in exclude]
+    seen = set(); rows = []; a = b = 0; nb = 0
+    for w in words:
+        if w not in V: continue
+        bw = brand_of(w, C)
+        if (brand and brand not in bw) or (not brand and bw): continue   # brand を指定したときはその会社の語だけ、なければ会社名の語を除く
+        w2 = nn(w)
+        if (ts and not any(t in w2 for t in ts)) or any(e in w2 for e in ex): continue
+        cur, prev = _vol(V[w]), _vol(V[w], 12)
+        if cur is None: continue
+        key = (round(cur), round(prev or 0))
+        if key in seen: continue
+        seen.add(key); a += cur
+        if prev: b += prev; nb += 1
+        rows.append([w, round(cur), round(prev) if prev else '', round((cur / prev - 1) * 100) if prev else ''])
+    rows.sort(key=lambda r: -r[1])
+    return {'n': len(rows), 'vol': a, 'prev': b, 'yoy': (a / b - 1) * 100 if b else None, 'rows': rows}
+
+
+def hyp(proj, spec_path):
+    """仮説を判定して結果に足す。spec：{hypothesis, kind: growth|compare|na, terms, exclude, expect: up|down, other:{name,terms,exclude}, reason}"""
+    C = ctx(proj); sp = json.load(open(spec_path)); words, V = _kwdata(C)
+    H = sp['hypothesis']; kind = sp.get('kind', 'growth'); out = {'hypothesis': H, 'spec': sp}
+    if kind == 'na':
+        verdict, sentence = '判定できない', sp.get('reason', '検索データでは確かめられない仮説。'); groups = []
+    else:
+        g = _group(C, words, V, sp['terms'], sp.get('exclude', []), sp.get('brand')); g['name'] = sp.get('name', '仮説の言葉'); groups = [g]
+        if kind == 'compare':
+            o = sp['other']; g2 = _group(C, words, V, o['terms'], o.get('exclude', []), o.get('brand')); g2['name'] = o['name']; groups.append(g2)
+        short = [x for x in groups if x['n'] < HYP_MIN_WORDS or x['vol'] < HYP_MIN_VOL]
+        if short:
+            verdict = '判定できない'
+            sentence = '根拠の言葉が足りない（' + '、'.join(f"{x['name']}：{x['n']}語・月{round(x['vol']):,}回" for x in short) + f'。{HYP_MIN_WORDS}語以上かつ月{HYP_MIN_VOL:,}回以上が必要）。'
+        elif kind == 'growth':
+            y = g['yoy']; up = sp.get('expect', 'up') == 'up'
+            if y is None: verdict, sentence = '判定できない', '前の年の検索数がない。'
+            else:
+                state = '伸びている' if y >= HYP_UP else ('縮んでいる' if y <= HYP_DOWN else '横ばい')
+                ok = (y >= HYP_UP) if up else (y <= HYP_DOWN)
+                verdict = '裏付けあり' if ok else ('裏付けなし（横ばい）' if state == '横ばい' else '裏付けなし（逆）')
+                sentence = f"関心は前の年より{state}（{y:+.1f}%）。"
+        else:
+            a, b = groups
+            ok = a['vol'] > b['vol'] * 1.1; tie = abs(a['vol'] - b['vol']) <= b['vol'] * 0.1
+            verdict = '裏付けあり' if ok else ('裏付けなし（同じくらい）' if tie else '裏付けなし（逆）')
+            sentence = f"「{a['name']}」は「{b['name']}」の{a['vol'] / b['vol']:.1f}倍の関心。"
+    out.update(verdict=verdict, sentence=sentence, groups=groups,
+               limits=sp.get('limits', []) + ['関心の大きさは検索の回数で、人数ではない。', '検索数が分かる語だけを数えた（取得済みのデータの範囲）。'])
+    rid = 'h-' + hashlib.sha1((H + TODAY).encode()).hexdigest()[:8]
+    dk = jl(P(proj) + '/desk.json', {'results': []})
+    dk['results'] = [r for r in dk['results'] if r['id'] != rid]
+    fn = f'hyp_{rid[2:]}_{TODAY[:7]}.json'
+    js(f'{R}/categories/{C["brand"]["category"]}/data/{fn}', out)
+    dk['results'].insert(0, {'id': rid, 'kind': 'hyp', 'word': H, 'date': TODAY, 'data': f'categories/{C["brand"]["category"]}/data/{fn}'})
+    js(P(proj) + '/desk.json', dk)
+    print(rid, verdict, sentence)
+
+
+def t_hyp(C, rec):
+    head = ['語', '月の回数（直近12ヶ月平均）', '前の年', '前年比（%）', 'まとまり']
+    rows = [r + [g['name']] for g in rec['groups'] for r in g['rows']]
+    summ = [f"判定：{rec['verdict']}", rec['sentence']] + [f"{g['name']}：{g['n']}語、月{round(g['vol']):,}回" + (f"、前年比{g['yoy']:+.0f}%" if g.get('yoy') is not None else '') for g in rec['groups']]
+    return head, rows, summ, []
+
+
+def raw_sheets(kind, rec):
+    """取得したデータを、加工せずに全項目そのまま表にする（ExcelのRAWシート用）"""
+    out = []
+    if kind == 'cooccur':
+        out.append(['RAW_関連語', [['順位', 'キーワード']] + [[i, w] for i, w in enumerate(rec['raw'], 1)]])
+        vs = rec.get('volumes') or []
+        def flat(r):
+            o = {}
+            for k, v in r.items():
+                if k in ('keyword', 'monthly_volume', 'monthly_volume_flat', 'rep_info'): continue
+                if isinstance(v, dict):
+                    for k2, v2 in v.items(): o[f'{k}.{k2}'] = v2 if not isinstance(v2, (dict, list)) else json.dumps(v2, ensure_ascii=False)
+                elif isinstance(v, list): o[k] = ' ／ '.join(map(str, v))
+                else: o[k] = v
+            return o
+        fl = [flat(r) for r in vs]
+        keys = sorted({k for o in fl for k in o}, key=lambda k: (not k.startswith('ads_metrics'), not k.startswith('intents'), k))
+        out.append(['RAW_検索数', [['keyword'] + keys] + [[r['keyword']] + [o.get(k, '') for k in keys] for r, o in zip(vs, fl)]])
+        months = sorted({m['month'] for r in vs for m in (r.get('monthly_volume') or [])})
+        if months:
+            out.append(['RAW_月次', [['keyword'] + months] + [[r['keyword']] + [{m['month']: m.get('total', '') for m in (r.get('monthly_volume') or [])}.get(mo, '') for mo in months] for r in vs]])
+        rep = [['keyword', 'rep_info']] + [[r['keyword'], json.dumps(r['rep_info'], ensure_ascii=False)] for r in vs if r.get('rep_info')]
+        if len(rep) > 1: out.append(['RAW_代表語', rep])
+    elif kind == 'path':
+        mx = max((len(p) for p in rec['raw']), default=0)
+        out.append(['RAW_経路', [['番号'] + [f'step{k + 1}' for k in range(mx)]] + [[i] + p for i, p in enumerate(rec['raw'], 1)]])
+    elif kind == 'aio':
+        raw = rec['raw']; raw = raw.get('data', raw) if isinstance(raw, dict) else raw
+        body = [['keyword', 'volume', 'collected_at', 'sequence', 'block_no', 'block_type', 'item_no', 'text']]
+        refs = [['keyword', 'ref_no', 'title', 'source', 'url', 'snippet']]
+        links = [['keyword', 'block_no', 'item_no', 'text', 'url']]
+        for it in raw:
+            d = it.get('data', {}); kw = it.get('keyword', '')
+            for bi, b in enumerate(d.get('text_blocks', []) or [], 1):
+                items = [b] if b.get('snippet') else []
+                items += b.get('list', []) or []
+                for ii, x in enumerate(items, 1):
+                    body.append([kw, it.get('volume', ''), it.get('collected_at', ''), d.get('sequence', ''), bi, b.get('type', ''), ii, x.get('snippet', '')])
+                    for l in x.get('snippet_links', []) or []:
+                        links.append([kw, bi, ii, l.get('text', ''), l.get('url', '')])
+            for ri, r in enumerate(d.get('references', []) or [], 1):
+                refs.append([kw, ri, r.get('title', ''), r.get('source', ''), r.get('url', ''), r.get('snippet', '')])
+        out += [['RAW_AIO本文', body], ['RAW_引用元', refs], ['RAW_本文内リンク', links]]
+    return out
+
+
 def build(proj):
     C = ctx(proj); W = f'{R}/work/{proj}/desk'; os.makedirs(W + '/results', exist_ok=True)
     dk = jl(P(proj) + '/desk.json', {'results': []}); lst = []
     for r in dk['results']:
         rec = json.load(open(f'{R}/{r["data"]}'))
-        head, rows, summ, sides = {'cooccur': t_cooccur, 'path': t_path, 'aio': t_aio}[r['kind']](C, rec)
+        head, rows, summ, sides = {'cooccur': t_cooccur, 'path': t_path, 'aio': t_aio, 'hyp': t_hyp}[r['kind']](C, rec)
+        if r['kind'] == 'hyp':
+            meta = [['仮説', r['word']], ['判定', rec['verdict']], ['判定の決まり', f'根拠の言葉{HYP_MIN_WORDS}語以上かつ月{HYP_MIN_VOL:,}回以上。伸びは前年比+{HYP_UP}%以上で伸び、{HYP_DOWN}%以下で縮み、その間は横ばい。比べるときは1.1倍以上で差あり。'],
+                    ['まとまりの言葉', ' ／ '.join(f"{g['name']}：{'、'.join(rec['spec'].get('terms', []) if i == 0 else rec['spec']['other']['terms'])}" for i, g in enumerate(rec['groups']))],
+                    ['読むときの注意', ' '.join(rec['limits'])], ['案件', C['cfg'].get('service', proj)], ['取得日', r['date']],
+                    ['出典', '検索数は ListeningMind のデータ。社外への共有・再配布はしない。']]
+            out = dict(r, name='仮説', head=head, rows=rows, summary=summ, sides=[], meta=meta, count=len(rows), raw=[], verdict=rec['verdict'], sentence=rec['sentence'], limits=rec['limits'], groups=[{k: g[k] for k in ('name', 'n', 'vol', 'yoy')} for g in rec['groups']])
+            js(f'{W}/results/{r["id"]}.json', out)
+            lst.append({k: out[k] for k in ('id', 'kind', 'name', 'word', 'date', 'count', 'verdict')}); continue
         meta = [['調べたこと', KINDS[r['kind']]['name']], ['調べた語', r['word']], ['案件', C['cfg'].get('service', proj)],
                 ['取得日', r['date']], ['データの取得', 'ListeningMind ' + rec['calls']],
                 ['出典', '検索数・関連語・検索の流れ・AIOは ListeningMind のデータ。社外への共有・再配布はしない。']]
-        out = dict(r, name=KINDS[r['kind']]['name'], head=head, rows=rows, summary=summ, sides=sides, meta=meta, count=len(rows))
+        out = dict(r, name=KINDS[r['kind']]['name'], head=head, rows=rows, summary=summ, sides=sides, meta=meta, count=len(rows),
+                   raw=raw_sheets(r['kind'], rec))
         js(f'{W}/results/{r["id"]}.json', out)
+        json.dump(rec, open(f'{W}/results/{r["id"]}.raw.json', 'w'), ensure_ascii=False)   # 取得したデータそのもの
         lst.append({k: out[k] for k in ('id', 'kind', 'name', 'word', 'date', 'count')})
     cfg = C['cfg']
     items = answers(proj) if cfg.get('questions') else []
@@ -239,4 +390,5 @@ if __name__ == '__main__':
     if a[0] == 'add': add(a[1], a[2], a[3], a[4], a[5] if len(a) > 5 else None)
     elif a[0] == 'build': build(a[1])
     elif a[0] == 'words': words(a[1])
+    elif a[0] == 'hyp': hyp(a[1], a[2])
     else: sys.exit(__doc__)

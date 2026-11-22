@@ -1,6 +1,41 @@
 {
  "results": [
   {
+   "id": "h-8ec53a55",
+   "kind": "hyp",
+   "word": "楽天ペット保険は、新規獲得が課題になっている",
+   "date": "2026-11-22",
+   "data": "categories/pet-insurance/data/hyp_8ec53a55_2026-11.json"
+  },
+  {
+   "id": "h-c6af189d",
+   "kind": "hyp",
+   "word": "主な検討者は30〜40代の女性である",
+   "date": "2026-11-21",
+   "data": "categories/pet-insurance/data/hyp_c6af189d_2026-11.json"
+  },
+  {
+   "id": "h-c5b66970",
+   "kind": "hyp",
+   "word": "比較・ランキングで選ぶ人が増えている",
+   "date": "2026-11-21",
+   "data": "categories/pet-insurance/data/hyp_c5b66970_2026-11.json"
+  },
+  {
+   "id": "h-ba42dae2",
+   "kind": "hyp",
+   "word": "窓口精算へのニーズは高まっている",
+   "date": "2026-11-21",
+   "data": "categories/pet-insurance/data/hyp_ba42dae2_2026-11.json"
+  },
+  {
+   "id": "h-0844de61",
+   "kind": "hyp",
+   "word": "シニア（高齢）のペット向けの関心は伸びている",
+   "date": "2026-11-21",
+   "data": "categories/pet-insurance/data/hyp_0844de61_2026-11.json"
+  },
+  {
    "id": "r-20261121-cooccur-09d6d",
    "kind": "cooccur",
    "word": "ペット保険",
