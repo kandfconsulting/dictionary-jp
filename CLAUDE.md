@@ -11,6 +11,7 @@ ListeningMind（LM）を使う作業では、必ずこのリポジトリのカ�
    当てはめた先（カテゴリと体系の場所）は、自社・競合の確認と一緒に一度だけ確認してもらう。新しく作る辞書は「共通の軸（common/axes.json）→ ポータルでブランドと選ぶ条件 → 知恵袋で不安 → LMで言葉と量 → 人の確認」の順で作る（lm-quick-answers の「辞書の作り方」）。妊娠・授乳などの「対象」の語は、心配の語が付いたときだけ不安に入れる。
 2. **辞書を組み立てる**：`python3 tools/dictionary.py compose <カテゴリ> [<案件>]` が出すパスを `LMQ_DICT` に使う。案件の自社ブランドは `projects/<案件>/brand.json`（なければ作る）。
 3. **作業する**（集計・ページ・その他のLMの作業）。LMから新しく取ったデータは `categories/<カテゴリ>/data/` に `<中身>_YYYY-MM.json` で置く。検索数を取り直したら `cache_YYYY-MM.json`。
+   - **辞書に足す検索数は48か月分の月別にする**（2026-11-25 利用者が決定）。keyword_info は `data_type: ads_info`（または `all`）で取り、`monthly_volume` の48か月が入っていることを確かめてから cache に置く。直近3か月平均・12か月合計だけ（`ads_metrics`）の取得は辞書のデータにしない。
 4. **候補を足す**：作業中に見つけたものは `add` か `from-lmq` で candidates.json に足す。
    - 辞書に当てはまらなかった語（unmatched）、辞書にないブランド（brand）、口コミや声で見つかった新しい話題（theme）、別ジャンルの語（exclude）、グラフの項目名の直し（label）
 5. **記録する**：分類できなかった割合など、育ち具合を `metric` で残す。
