@@ -35,6 +35,12 @@
    "name": "q16_直前の語がわかる流れ",
    "value": "10",
    "memo": "自社の名前で始まる流れが1,005本と大半"
+  },
+  {
+   "date": "2026-11-26",
+   "name": "lp_parts_unconfirmed_words",
+   "value": "85",
+   "memo": "LPパーツDB mametetsu：4LP・74パーツで辞書にない言葉85語（うち27語を候補に追加）"
   }
  ]
 }
