@@ -13,5 +13,45 @@
   ],
   "names_for_combo": []
  },
- "category": "iron-supplement"
+ "category": "iron-supplement",
+ "own_entries": [
+  {
+   "kind": "自社",
+   "name": "レピール（Lepeel Organics）",
+   "type": "ブランド",
+   "names": [
+    "レピール",
+    "lepeel"
+   ]
+  },
+  {
+   "kind": "自社",
+   "name": "レピールまめ鉄",
+   "type": "商品",
+   "names": [
+    "まめ鉄",
+    "豆鉄"
+   ],
+   "note": "他社も使う語だが自社として扱う"
+  },
+  {
+   "kind": "自社",
+   "name": "フェルビー（feileB）",
+   "type": "社名",
+   "names": [
+    "フェルビー",
+    "feileb"
+   ]
+  },
+  {
+   "kind": "自社他商品",
+   "name": "レピール葉酸（F葉酸）",
+   "type": "商品",
+   "names": [
+    "レピール 葉酸",
+    "f葉酸"
+   ],
+   "note": "対象外（自社の他商品）"
+  }
+ ]
 }
