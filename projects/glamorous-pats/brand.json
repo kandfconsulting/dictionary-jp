@@ -1,0 +1,11 @@
+{
+ "own_brand": "グラマラスパッツ",
+ "url": "https://ybl-store.net/lp?u=pnaitr",
+ "own": true,
+ "category": "compression-leggings",
+ "own_entries": [
+  {"kind": "自社", "name": "グラマラスパッツ", "type": "商品", "names": ["グラマラスパッツ", "グラマラスパンツ", "グラマラススパッツ", "glamorouspats", "グラマラスシリーズ", "glamorous series"], "note": "派生モデル（ヒートシェイプ・コールドシェイプ・ノーストライプ等）も自社に含む"},
+  {"kind": "自社", "name": "YB-LAB", "type": "社名", "names": ["yb-lab", "yblab", "ybラボ", "ワイビーラボ"], "note": "社名単体も自社KW"},
+  {"kind": "自社他商品", "name": "グラマラスリムガードル・メディカルケアシリーズ", "type": "商品", "names": ["グラマラスリムガードル", "グラマラスガードル"], "note": "対象外（自社の他商品）"}
+ ]
+}
