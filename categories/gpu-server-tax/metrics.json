@@ -1,3 +1,10 @@
 {
- "runs": []
+ "runs": [
+  {
+   "date": "2026-12-02",
+   "name": "lp_words_unmatched_ratio",
+   "value": "0.75",
+   "memo": "公式LP3本・パーツ35。消費者の言葉は不安の分類名だけ当たり、選ぶ条件の語はchoice_conditionsが無いため全て辞書外"
+  }
+ ]
 }
