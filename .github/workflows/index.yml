@@ -1,0 +1,25 @@
+name: 索引を作り直す
+on:
+  push:
+    branches: [main]
+    paths: ["categories/**", "projects/**", "common/**", "tools/build_index.py"]
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/build_index.py
+      - name: 変わっていたらコミット
+        run: |
+          if ! git diff --quiet -- INDEX.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add INDEX.md
+            git commit -m "索引（INDEX.md）を作り直した"
+            git push
+          fi
