@@ -29,6 +29,230 @@
    "status": "OK（2026-11-20）",
    "kind": "other",
    "found": "2026-11-20"
+  },
+  {
+   "kind": "theme",
+   "text": "選ぶ条件（choice_conditions）が未定義。LPで比べられていた条件の候補：即時償却／税額控除／申請・手続きの支援（税理士）／想定利回り・収益（3年120%）／収益の受取（毎月）／購入価格・機種（L40S等）／運用・保守の委託先／適用期限（2027年3月31日）／故障保証・税務調査の対応",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "即時償却",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "税額控除",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "一括償却",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "全額経費計上",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "経営力向上計画",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "中小企業経営強化税制",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "特別税制",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "工業認定設備",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "想定事業収益",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "満期時想定利率",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "残価",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "中古価格",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "利用料",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "申請代行",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "提携税理士法人",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "無償保証",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "稼働実績証明書",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "維持管理費",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "適用期限",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "決算直前",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "節税したい利益額",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "上場企業",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "東証プライム",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "東証グロース",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "法人生命保険",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "航空機リース",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "コンテナリース",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "unmatched",
+   "text": "コインランドリー",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "brand",
+   "text": "KLab（KLab GPU AIクラウド・klabgpu.cloud／直接競合）",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "brand",
+   "text": "ゼロフィールド（Minerfield・minerfield.com／直接競合）",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
+  },
+  {
+   "kind": "brand",
+   "text": "アースコム（KLabの認定代理店・earthcom-eco.jp／競合にしない）",
+   "source": "lm-business-db iore-gpu-server 2026-12-02（公式LP3本）",
+   "found": "2026-12-02",
+   "status": "未確認"
   }
  ]
 }
