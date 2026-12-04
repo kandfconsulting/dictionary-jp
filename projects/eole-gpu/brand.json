@@ -80,5 +80,17 @@
    "gpuサーバー"
   ]
  },
- "category": "gpu-server-tax"
+ "category": "gpu-server-tax",
+ "own_entries": [
+  {
+   "kind": "自社",
+   "name": "イオレ",
+   "type": "ブランド",
+   "names": [
+    "イオレ"
+   ],
+   "id": "own01",
+   "category_brand_id": "b001"
+  }
+ ]
 }

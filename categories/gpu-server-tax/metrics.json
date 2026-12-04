@@ -5,6 +5,12 @@
    "name": "lp_words_unmatched_ratio",
    "value": "0.75",
    "memo": "公式LP3本・パーツ35。消費者の言葉は不安の分類名だけ当たり、選ぶ条件の語はchoice_conditionsが無いため全て辞書外"
+  },
+  {
+   "date": "2026-12-04",
+   "name": "候補の自動判定",
+   "value": "自動保留 2",
+   "memo": "tools/autojudge.py"
   }
  ]
 }

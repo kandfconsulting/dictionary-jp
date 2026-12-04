@@ -24,7 +24,8 @@
    "names": [
     "ビットフライヤー",
     "bitflyer"
-   ]
+   ],
+   "id": "b001"
   },
   "Coincheck": {
    "words": [
@@ -34,7 +35,8 @@
    "names": [
     "コインチェック",
     "coincheck"
-   ]
+   ],
+   "id": "b002"
   },
   "GMOコイン": {
    "words": [
@@ -44,7 +46,8 @@
    "names": [
     "gmoコイン",
     "gmo"
-   ]
+   ],
+   "id": "b003"
   },
   "bitbank": {
    "words": [
@@ -54,7 +57,8 @@
    "names": [
     "ビットバンク",
     "bitbank"
-   ]
+   ],
+   "id": "b004"
   },
   "SBI VCトレード": {
    "words": [
@@ -66,14 +70,16 @@
     "vcトレード",
     "vctrade",
     "sbi"
-   ]
+   ],
+   "id": "b005"
   },
   "BITPOINT": {
    "words": [],
    "names": [
     "bitpoint",
     "ビットポイント"
-   ]
+   ],
+   "id": "b006"
   },
   "楽天ウォレット": {
    "words": [
@@ -83,14 +89,16 @@
    "names": [
     "楽天ウォレット",
     "楽天"
-   ]
+   ],
+   "id": "b007"
   },
   "BitTrade": {
    "words": [],
    "names": [
     "bittrade",
     "ビットトレード"
-   ]
+   ],
+   "id": "b008"
   },
   "メルコイン（メルカリ）": {
    "words": [
@@ -100,7 +108,8 @@
    "names": [
     "メルカリ",
     "メルコイン"
-   ]
+   ],
+   "id": "b009"
   },
   "Binance Japan": {
    "words": [
@@ -110,7 +119,8 @@
    "names": [
     "バイナンス",
     "binance"
-   ]
+   ],
+   "id": "b010"
   }
  },
  "product_names": [
