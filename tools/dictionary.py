@@ -345,7 +345,7 @@ def from_kwdb(c, src, source, proj=None):
         cv = dict(zip(cs['項目'], cs['内容']))
         ts = [w for w in _terms(cv.get('商品語', '')) + _terms(cv.get('カテゴリ語', '')) if len(_n(w)) >= 2]
         if ts:
-            d['category_rx'] = '|'.join(re.escape(_n(w)) for w in sorted(set(ts), key=lambda w: -len(_n(w))))
+            d['category_rx'] = '|'.join(re.escape(w) for w in sorted({_n(w) for w in ts}, key=lambda w: (-len(w), w)))
             d['category_rx_source'] = f'{TODAY} {source} の case.tsv（商品語・カテゴリ語）から自動で作った。直してよい'
             print('category_rx を作った：' + d['category_rx'])
     jsave(p, d)
