@@ -144,6 +144,8 @@ def other_src(C):
 
 def judge(c, write=True):
     C, D, own, comp, is_cat, vol, allkw, paths = load(c)
+    if not D.get('category_rx'):
+        print('⚠ category_rx がない：カテゴリ名を seeds だけで判定する（甘くなる）')
     ctx = contexts(own, comp, is_cat, allkw, paths)
     osrc = other_src(C)
     rows = []
@@ -179,6 +181,7 @@ def report(c, D, rows, ctx, vol, own, out):
     lc = collections.Counter(r['lev'] for r in rows)
     L = [f'# 文脈判定：{D.get("category", c)}（{c}）', '', f'- 判定日：{TODAY}',
          f'- カテゴリ名：`{D.get("category_rx") or "seeds"}`／自社の表記：{len(own)}語／検索数：月{MIN_VOL}以上',
+         *([] if D.get('category_rx') else ['- ⚠ category_rx がないので、カテゴリ名は seeds だけで判定している（甘くなる）。dict.json に category_rx を足すか、プロセス1の conf から from-kwdb で作る']),
          f'- LMの検索語 {len(ctx)}語の文脈：' + '、'.join(f'{k} {kc[k]}' for k in SPEC + ['自社', '文脈なし']),
          f'- 検索数{MIN_VOL}以上の検索語：{sum(1 for k in ctx if vol.get(k, 0) >= MIN_VOL)}語', '',
          '## 語の判定', '', '| 判定 | 語数 | 辞書での扱い |', '|---|---|---|']
