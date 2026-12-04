@@ -8,10 +8,12 @@
   python3 tools/dictionary.py from-lmq <カテゴリ> <lmqの出力.md> <出どころ>  lmq.py の出力から候補を拾う
   python3 tools/dictionary.py metric <カテゴリ> <名前> <値> [<メモ>]  育ち具合を記録する
   python3 tools/dictionary.py status <カテゴリ>                    未確認の候補と記録の要約
+  python3 tools/dictionary.py from-kwdb <カテゴリ> <p1/conf か 基本DB.xlsx> <出どころ> [<案件>]  案件で確定したプロセス1の設定を辞書に取り込む（自社のルール・シードは案件へ）
   python3 tools/dictionary.py ids                                 ブランドにIDを付ける（カテゴリ b001…・案件の自社 own01…）
   python3 tools/dictionary.py brand <カテゴリ|案件>/<ID>            キーでブランドを呼び出す（案件なら brand_terms も出す）
   python3 tools/dictionary.py export <カテゴリ> <案件|-> <形式> <出力>  ブランドを各スキルの形で書き出す
       形式：brands-tsv（lm-search-kw-database の conf/brands.tsv）／brand-md（ブランド辞書_<カテゴリ>.md）
+            ／tags-tsv・rules-tsv・seeds-tsv（lm-search-kw-database の conf/tags.tsv・rules.tsv・seeds.tsv の初版）
             ／research-conf（lm-research-kw-dictionary の conf.json の brands・exclude）
 
 ブランドの正本はこのリポジトリ。カテゴリの dict.json の brands（競合・他社）と makers、案件の projects/<案件>/brand.json（自社）。
@@ -25,7 +27,7 @@
 種類（候補の kind）：unmatched（辞書に当てはまらなかった語）／brand（辞書にないブランド）／theme（新しい話題・分類）
   ／exclude（別ジャンルの語）／label（グラフの項目名）／other
 """
-import json, sys, os, glob, re, datetime
+import json, sys, os, glob, re, datetime, collections
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.date.today().isoformat()
@@ -254,8 +256,148 @@ def brand(key):
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
+def _kw_conf(src):
+    """案件のプロセス1の設定を読む。src は p1/conf フォルダか、基本DBのExcel（KW分類表・対象外ルール・シードKW のシート）"""
+    import pandas as pd
+    if os.path.isdir(src):
+        rd = lambda f: pd.read_csv(os.path.join(src, f), sep='\t', dtype=str, keep_default_na=False) if os.path.exists(os.path.join(src, f)) else pd.DataFrame()
+        return rd('tags.tsv'), rd('rules.tsv'), rd('seeds.tsv')
+    x = pd.ExcelFile(src)
+    rd = lambda s: x.parse(s, dtype=str).fillna('') if s in x.sheet_names else pd.DataFrame()
+    r = rd('対象外ルール').rename(columns={'例外（外さない語）': '例外'})
+    return rd('KW分類表'), r, rd('シードKW')
+
+
+def _terms(s):
+    """「／」で区切る。かっこの中の「／」は区切らない（lm_kit の kwdb.py と同じ。例：フェリチン.*(低い／不足)）"""
+    out, cur, depth = [], '', 0
+    for ch in str(s or ''):
+        if ch in '(（': depth += 1
+        if ch in ')）': depth -= 1
+        if ch == '／' and depth == 0:
+            out.append(cur); cur = ''
+        else:
+            cur += ch
+    out.append(cur)
+    return [x.strip() for x in out if x.strip()]
+
+
+def from_kwdb(c, src, source, proj=None):
+    """案件で確定したプロセス1の設定（①-bのタグ・⑤の対象外ルール・カテゴリのシードKW）を辞書の kw_tags・kw_rules・kw_seeds に取り込む。
+    同じ区分・タグ（ルール）は判定語を足し合わせる。自社に関わるもの（自社の他商品のルール・自社と競合のシード）は取り込まない。
+    「要確認→対象外／有効」は案件の判断なので「要確認」に戻して持つ（次の案件で決め直す）。
+    proj（dictionary-jp の案件名）を渡すと、自社に関わるルール・自社のシードは projects/<案件>/brand.json の kw_rules・kw_seeds に置く。"""
+    C = cat_dir(c); p = C + '/dict.json'; d = json.load(open(p))
+    tags, rules, seeds = _kw_conf(src)
+    own = set()
+    for b in glob.glob(f'{R}/projects/*/brand.json'):
+        bj = json.load(open(b))
+        if bj.get('category') == c:
+            own |= {_n(x) for e in bj.get('own_entries', []) for x in [e['name']] + e.get('names', []) if len(_n(x)) >= 2}
+    def no_own(ws): return [w for w in ws if not any(o in _n(w) for o in own)]
+    def merge(lst, keyf, row, cols):
+        k = keyf(row); hit = next((x for x in lst if keyf(x) == k), None)
+        if hit is None:
+            lst.append(row); return 1
+        for col in cols:
+            hit[col] = '／'.join(dict.fromkeys(_terms(hit.get(col, '')) + _terms(row.get(col, ''))))
+        hit['出どころ'] = '、'.join(dict.fromkeys(hit.get('出どころ', '').split('、') + [source]))
+        return 0
+    n = collections.Counter()
+    kt = d.setdefault('kw_tags', [])
+    for _, r in tags.iterrows():
+        if str(r.get('追加した段階', '')) == '既定' or not r.get('タグ'):
+            continue
+        ws = no_own(_terms(r['判定語']))
+        if not ws: continue
+        n['tags'] += merge(kt, lambda x: (x['区分'], x['タグ']), dict(区分=r['区分'], タグ=r['タグ'], 判定語='／'.join(ws), 例外=r.get('例外', ''),
+                                                                        除いて照合=r.get('除いて照合', ''), 出どころ=source), ['判定語', '例外', '除いて照合'])
+    kr = d.setdefault('kw_rules', [])
+    pj = json.load(open(f'{R}/projects/{proj}/brand.json')) if proj else None
+    for _, r in rules.iterrows():
+        if '自社' in r['ルール']:
+            if pj is not None:
+                ws = _terms(r['判定語'])
+                n['own_rules'] += merge(pj.setdefault('kw_rules', []), lambda x: x['ルール'],
+                                        dict(判定=r['判定'], ルール=r['ルール'], 判定語='／'.join(ws), かつ=r.get('かつ', ''), 例外=r.get('例外', ''), 出どころ=source),
+                                        ['判定語', 'かつ', '例外'])
+            continue
+        # 説明文が判定語に入っている古い行（「〜など」「目視で判定」「〇〇の判定語＋…」）は判定語として働かないので取り込まない
+        ws = [w for w in no_own(_terms(r['判定語'])) if not re.search(r'など|目視|判定語', w)]
+        if not ws: continue
+        j = '要確認' if r['判定'].startswith('要確認') or '今回' in r['ルール'] else r['判定']   # 「今回は除外」はその案件の判断なので決め直す
+        n['rules'] += merge(kr, lambda x: x['ルール'], dict(判定=j, ルール=r['ルール'], 判定語='／'.join(ws), かつ=r.get('かつ', ''),
+                                                           例外=r.get('例外', ''), 出どころ=source), ['判定語', 'かつ', '例外'])
+    ks = d.setdefault('kw_seeds', [])
+    for _, r in seeds.iterrows():
+        if pj is not None and r['区分'] == '自社' and r['KW'] and not any(_n(x['KW']) == _n(r['KW']) for x in pj.setdefault('kw_seeds', [])):
+            pj['kw_seeds'].append(dict(軸=r.get('軸', ''), KW=r['KW'], 必須KW=r.get('必須KW', ''), 経路の起点=r.get('経路の起点', ''), 出どころ=source)); n['own_seeds'] += 1
+        if r['区分'] != 'カテゴリ' or not r['KW'] or any(o in _n(r['KW']) for o in own):
+            continue
+        if any(_n(x['KW']) == _n(r['KW']) for x in ks):
+            continue
+        ks.append(dict(軸=r.get('軸', ''), KW=r['KW'], 経路の起点=r.get('経路の起点', ''), 出どころ=source)); n['seeds'] += 1
+    jsave(p, d)
+    if pj is not None:
+        jsave(f'{R}/projects/{proj}/brand.json', pj)
+    print(f'取り込んだ（新しい行）：タグ{n["tags"]}・ルール{n["rules"]}・シード{n["seeds"]}・案件の自社ルール{n["own_rules"]}・自社シード{n["own_seeds"]}。'
+          f'いま kw_tags {len(kt)}・kw_rules {len(kr)}・kw_seeds {len(ks)}')
+
+
+def export_kw(c, proj, fmt, out):
+    """プロセス1（lm-search-kw-database）の conf の初版を書き出す。tags-tsv／rules-tsv／seeds-tsv"""
+    import csv
+    d = json.load(open(cat_dir(c) + '/dict.json'))
+    rows = []
+    if fmt == 'tags-tsv':
+        cols = ['区分', 'タグ', '判定語', '例外', '除いて照合', '追加した段階']
+        for t in d.get('kw_tags', []):
+            rows.append([t['区分'], t['タグ'], t['判定語'], t.get('例外', ''), t.get('除いて照合', ''), f"辞書（{t.get('出どころ', '')}）"])
+    elif fmt == 'rules-tsv':
+        cols = ['判定', 'ルール', '判定語', 'かつ', '例外', '追加した段階']
+        if proj:
+            b = json.load(open(f'{R}/projects/{proj}/brand.json'))
+            if b.get('kw_rules'):   # 案件で確定した自社のルール
+                for r in b['kw_rules']:
+                    rows.append([r['判定'], r['ルール'], r['判定語'], r.get('かつ', ''), r.get('例外', ''), f"S1（辞書：{proj}・{r.get('出どころ', '')}）"])
+            else:
+                oth = [x for e in b.get('own_entries', []) if e.get('kind') == '自社他商品' for x in e.get('names') or [e['name']]]
+                if oth: rows.append(['対象外', '自社の他商品', '／'.join(dict.fromkeys(oth)), '', '', 'S1（辞書：案件の自社他商品。表記を確かめる）'])
+        for r in d.get('kw_rules', []):
+            rows.append([r['判定'], r['ルール'], r['判定語'], r.get('かつ', ''), r.get('例外', ''), f"S1（辞書：{r.get('出どころ', '')}）"])
+        have = {_n(w) for r in d.get('kw_rules', []) for w in _terms(r['判定語'])}
+        ex = [w for w in d.get('exclude', []) if _n(w) not in have]
+        if ex: rows.append(['要確認', '別ジャンル・ターゲット外の候補（カテゴリ辞書の exclude）', '／'.join(ex), '', '', 'S1（辞書：exclude）'])
+    elif fmt == 'seeds-tsv':
+        cols = ['区分', '軸', 'KW', '必須KW', '経路の起点', '備考']
+        for s in d.get('kw_seeds', []):
+            rows.append(['カテゴリ', s.get('軸', ''), s['KW'], '', s.get('経路の起点', ''), f"辞書（{s.get('出どころ', '')}）"])
+        if not d.get('kw_seeds'):
+            for s in d.get('seeds', []):
+                rows.append(['カテゴリ', '中心', s, '', '', '辞書（seeds）'])
+        if proj:
+            b = json.load(open(f'{R}/projects/{proj}/brand.json'))
+            if b.get('kw_seeds'):   # 案件で確定した自社のシード
+                for s in b['kw_seeds']:
+                    rows.append(['自社', s.get('軸', ''), s['KW'], s.get('必須KW', ''), s.get('経路の起点', ''), f"辞書（{proj}・{s.get('出どころ', '')}）"])
+            else:
+                for e in b.get('own_entries', []):
+                    if e.get('kind') == '自社':
+                        rows.append(['自社', '', (e.get('names') or [e['name']])[0], '', '', f"辞書（{proj}/{e.get('id', '')}）"])
+        for k, v in d.get('brands', {}).items():
+            if isinstance(v, dict) and v.get('rival_type') in ('直接競合', '量販'):
+                if proj and any(_n(x) in {_n(y) for e in b.get('own_entries', []) for y in [e['name']] + e.get('names', [])} for x in [k] + v.get('names', [])):
+                    continue
+                rows.append(['競合', '', (v.get('words') or [k])[0], '', '', f"辞書（{c}/{v.get('id', '')}・{v['rival_type']}）"])
+    with open(out, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, delimiter='\t', quoting=csv.QUOTE_NONE, escapechar='\\'); w.writerow(cols); w.writerows(rows)
+    print(out, len(rows), '行')
+
+
 def export(c, proj, fmt, out):
     proj = None if proj in ('-', '') else proj
+    if fmt in ('tags-tsv', 'rules-tsv', 'seeds-tsv'):
+        return export_kw(c, proj, fmt, out)
     d, rows = _brand_rows(c, proj)
     if fmt == 'brands-tsv':
         import csv
@@ -285,7 +427,7 @@ def export(c, proj, fmt, out):
         x['exclude'] = [y['word'] if isinstance(y, dict) else y for y in d.get('brand_false_matches', [])]
         jsave(out, x)
     else:
-        sys.exit('形式は brands-tsv／brand-md／research-conf')
+        sys.exit('形式は brands-tsv／brand-md／research-conf／tags-tsv／rules-tsv／seeds-tsv')
     print(out, len(rows), '行')
 
 
@@ -296,4 +438,4 @@ if __name__ == '__main__':
     {'find': lambda: find(a[1]), 'new': lambda: new(a[1], a[2]), 'compose': lambda: compose(a[1], a[2] if len(a) > 2 else None),
      'add': lambda: print('足した' if add(a[1], a[2], a[3], a[4]) else 'すでにある'), 'from-lmq': lambda: from_lmq(a[1], a[2], a[3]),
      'metric': lambda: metric(a[1], a[2], a[3], a[4] if len(a) > 4 else ''), 'status': lambda: status(a[1]), 'export': lambda: export(a[1], a[2], a[3], a[4]),
-     'ids': lambda: ids(), 'brand': lambda: brand(a[1])}[a[0]]()
+     'ids': lambda: ids(), 'brand': lambda: brand(a[1]), 'from-kwdb': lambda: from_kwdb(a[1], a[2], a[3], a[4] if len(a) > 4 else None)}[a[0]]()
