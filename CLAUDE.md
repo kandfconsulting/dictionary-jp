@@ -56,6 +56,7 @@ LPとサービス名 → 候補の抽出 → **自社・競合の確認（ここ
 - 例外：利用者がチャットで直接決めたこと（「〇〇は除外」など）はそのまま反映し、reviews/ に記録する。
 
 ## 共通のもの
+- INDEX.md：どこに何があるかの索引。main にマージされるたびに GitHub Actions が `tools/build_index.py` で作り直す（手で直さない）。作業の最初に読み、当てはまるファイルだけを読む。
 - common/axes.json：選ぶ条件の共通の軸（大分類18・小分類94）。各カテゴリの choice_conditions は choice_axis_ids で軸のIDに結びつける。
 - common/taxonomy.json：カテゴリの体系（大カテゴリ41＋BtoB）と、各カテゴリの場所。
 - common/lp_elements.json：LPパーツDB（lp-parts-db）で使う業種共通の分類（パーツ種別・LPの訴求要素・表現手法）。消費者の言葉はここに置かず、各カテゴリの dict.json の選ぶ条件・不安を使う。LPで見つかった辞書にない言葉は candidates.json に足す。
