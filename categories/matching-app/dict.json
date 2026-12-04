@@ -27,7 +27,8 @@
    "names": [
     "ペアーズ",
     "pairs"
-   ]
+   ],
+   "id": "b001"
   },
   "with": {
    "words": [
@@ -37,21 +38,24 @@
    "names": [
     "with",
     "ウィズ"
-   ]
+   ],
+   "id": "b002"
   },
   "タップル": {
    "words": [],
    "names": [
     "タップル",
     "tapple"
-   ]
+   ],
+   "id": "b003"
   },
   "Omiai": {
    "words": [],
    "names": [
     "omiai",
     "オミアイ"
-   ]
+   ],
+   "id": "b004"
   },
   "Tinder": {
    "words": [
@@ -61,27 +65,31 @@
    "names": [
     "tinder",
     "ティンダー"
-   ]
+   ],
+   "id": "b005"
   },
   "マリッシュ": {
    "words": [],
    "names": [
     "マリッシュ",
     "marrish"
-   ]
+   ],
+   "id": "b006"
   },
   "ブライダルネット": {
    "words": [],
    "names": [
     "ブライダルネット"
-   ]
+   ],
+   "id": "b007"
   },
   "youbride": {
    "words": [],
    "names": [
     "ユーブライド",
     "youbride"
-   ]
+   ],
+   "id": "b008"
   },
   "Bumble": {
    "words": [
@@ -91,14 +99,16 @@
    "names": [
     "バンブル",
     "bumble"
-   ]
+   ],
+   "id": "b009"
   },
   "Dine": {
    "words": [],
    "names": [
     "dine",
     "ダイン"
-   ]
+   ],
+   "id": "b010"
   },
   "バチェラーデート": {
    "words": [
@@ -106,13 +116,15 @@
    ],
    "names": [
     "バチェラーデート"
-   ]
+   ],
+   "id": "b011"
   },
   "イヴイヴ": {
    "words": [],
    "names": [
     "イヴイヴ"
-   ]
+   ],
+   "id": "b012"
   },
   "Anemone": {
    "words": [
@@ -122,7 +134,8 @@
    "names": [
     "アネモネ",
     "anemone"
-   ]
+   ],
+   "id": "b013"
   },
   "iCoi": {
    "words": [
@@ -131,7 +144,8 @@
    ],
    "names": [
     "icoi"
-   ]
+   ],
+   "id": "b014"
   },
   "リンクル": {
    "words": [
@@ -140,7 +154,8 @@
    ],
    "names": [
     "リンクル"
-   ]
+   ],
+   "id": "b015"
   },
   "Ravit（ラビット）": {
    "words": [
@@ -150,25 +165,29 @@
    "names": [
     "ラビット",
     "ravit"
-   ]
+   ],
+   "id": "b016"
   },
   "tokimeco": {
    "words": [],
    "names": [
     "tokimeco"
-   ]
+   ],
+   "id": "b017"
   },
   "Goens": {
    "words": [],
    "names": [
     "goens"
-   ]
+   ],
+   "id": "b018"
   },
   "ハハロル": {
    "words": [],
    "names": [
     "ハハロル"
-   ]
+   ],
+   "id": "b019"
   }
  },
  "product_names": [

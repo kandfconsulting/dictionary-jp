@@ -1,3 +1,10 @@
 {
- "runs": []
+ "runs": [
+  {
+   "date": "2026-12-04",
+   "name": "候補の自動判定",
+   "value": "自動保留 2",
+   "memo": "tools/autojudge.py"
+  }
+ ]
 }

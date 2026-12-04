@@ -1,242 +1,297 @@
 {
-  "items": [
-    {
-      "kind": "unmatched",
-      "text": "赤み",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP こんな方におすすめ・口コミ（乾燥による赤み）",
-      "found": "2026-11-25",
-      "status": "OK（2026-11-25）"
-    },
-    {
-      "kind": "unmatched",
-      "text": "ヒリつき",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP こんな方におすすめ（※乾燥による）",
-      "found": "2026-11-25",
-      "status": "OK（2026-11-25）"
-    },
-    {
-      "kind": "unmatched",
-      "text": "エイジングサイン",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 誕生ストーリー・こんな方におすすめ・攻の見出し",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "unmatched",
-      "text": "大人肌",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 誕生ストーリー（敏感肌も大人肌も同時にケア）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "unmatched",
-      "text": "弾力",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 攻の成分・口コミ",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "unmatched",
-      "text": "ツヤ",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP キャッチ注記・口コミ（ツヤツヤ）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "unmatched",
-      "text": "バリア機能",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 守の成分（グリチルリチン酸2K）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "unmatched",
-      "text": "ターンオーバー",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 守・攻の成分",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "unmatched",
-      "text": "エクソソーム",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 攻の成分の筆頭（次世代のエイジングケア成分）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "unmatched",
-      "text": "無添加",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 不使用5項目（石油系合成界面活性剤・パラベン・合成香料・合成着色料・鉱物油）。見出し語はなし",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "theme",
-      "text": "守りと攻めの両立（敏感肌向けのエイジングケア）",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP MV・H1・特長の主軸。デリケートな肌にも使えるエイジングケアを探す人向け",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "theme",
-      "text": "サロン専売・エステティシャン起点",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 誕生ストーリー、サロンケアのBefore/After、購入先がサロンと公式オンラインショップ",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "theme",
-      "text": "季節や環境の変化で肌が不安定",
-      "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP こんな方におすすめ",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "theme",
-      "text": "成分・種類の選ぶ条件（レチノール、ナイアシンアミド、ビタミンC、アゼライン酸、針・ニードル、導入、トラネキサム酸、セラミド、ペプチド、PDRN、シカ、グリシルグリシンなど）。カテゴリ内の検索数の21%で、辞書に分類がない",
-      "source": "LM intent_finder・keyword_info 2026-11-25",
-      "found": "2026-11-25",
-      "status": "OK（2026-11-25・成分のみ。種類は未確認）"
-    },
-    {
-      "kind": "exclude",
-      "text": "まつげ・まつ毛・アイラッシュ・眉毛、髪・ヘア・頭皮・シャンプー（イオセラム、エルジューダ等）、ネイル・爪、リップ、ファンデーション・クッション・下地、ハンド、日焼け止め。関連語の検索数の35%が別ジャンル",
-      "source": "LM intent_finder・keyword_info 2026-11-25",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "other",
-      "text": "一般の修飾語（おすすめ、ランキング、人気、韓国、無印、ダイソー）が辞書にない。カテゴリ内の検索数の6%",
-      "source": "LM intent_finder・keyword_info 2026-11-25",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "アヌア",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "メラノCC",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "キュレル",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "肌美精",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "トリデン",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "ユンス",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "メディキューブ",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "エリクシール",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "ラロッシュポゼ",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "オバジ",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "コスメデコルテ",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "カタン",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "SK-II",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "資生堂",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "HAKU",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "ランコム",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "brand",
-      "text": "ピュアメル",
-      "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
-      "found": "2026-11-25",
-      "status": "未確認"
-    },
-    {
-      "kind": "label",
-      "text": "ハリッチ（ブランド名）が悩み「ハリ」に誤って当たる。ブランド登録で解消",
-      "source": "LM intent_finder・keyword_info 2026-11-25",
-      "found": "2026-11-25",
-      "status": "未確認"
-    }
-  ]
+ "items": [
+  {
+   "kind": "unmatched",
+   "text": "赤み",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP こんな方におすすめ・口コミ（乾燥による赤み）",
+   "found": "2026-11-25",
+   "status": "OK（2026-11-25）"
+  },
+  {
+   "kind": "unmatched",
+   "text": "ヒリつき",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP こんな方におすすめ（※乾燥による）",
+   "found": "2026-11-25",
+   "status": "OK（2026-11-25）"
+  },
+  {
+   "kind": "unmatched",
+   "text": "エイジングサイン",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 誕生ストーリー・こんな方におすすめ・攻の見出し",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "unmatched",
+   "text": "大人肌",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 誕生ストーリー（敏感肌も大人肌も同時にケア）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "unmatched",
+   "text": "弾力",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 攻の成分・口コミ",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "unmatched",
+   "text": "ツヤ",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP キャッチ注記・口コミ（ツヤツヤ）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "unmatched",
+   "text": "バリア機能",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 守の成分（グリチルリチン酸2K）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "unmatched",
+   "text": "ターンオーバー",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 守・攻の成分",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "unmatched",
+   "text": "エクソソーム",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 攻の成分の筆頭（次世代のエイジングケア成分）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "LM由来（カテゴリ特有）。入れる分類は人が決める（分類待ち）",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "unmatched",
+   "text": "無添加",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 不使用5項目（石油系合成界面活性剤・パラベン・合成香料・合成着色料・鉱物油）。見出し語はなし",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "theme",
+   "text": "守りと攻めの両立（敏感肌向けのエイジングケア）",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP MV・H1・特長の主軸。デリケートな肌にも使えるエイジングケアを探す人向け",
+   "found": "2026-11-25",
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
+  },
+  {
+   "kind": "theme",
+   "text": "サロン専売・エステティシャン起点",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP 誕生ストーリー、サロンケアのBefore/After、購入先がサロンと公式オンラインショップ",
+   "found": "2026-11-25",
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
+  },
+  {
+   "kind": "theme",
+   "text": "季節や環境の変化で肌が不安定",
+   "source": "LPパーツDB（ladire・2026-11-25）：ドクターリセラ ラディールLP こんな方におすすめ",
+   "found": "2026-11-25",
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
+  },
+  {
+   "kind": "theme",
+   "text": "成分・種類の選ぶ条件（レチノール、ナイアシンアミド、ビタミンC、アゼライン酸、針・ニードル、導入、トラネキサム酸、セラミド、ペプチド、PDRN、シカ、グリシルグリシンなど）。カテゴリ内の検索数の21%で、辞書に分類がない",
+   "source": "LM intent_finder・keyword_info 2026-11-25",
+   "found": "2026-11-25",
+   "status": "OK（2026-11-25・成分のみ。種類は未確認）"
+  },
+  {
+   "kind": "exclude",
+   "text": "まつげ・まつ毛・アイラッシュ・眉毛、髪・ヘア・頭皮・シャンプー（イオセラム、エルジューダ等）、ネイル・爪、リップ、ファンデーション・クッション・下地、ハンド、日焼け止め。関連語の検索数の35%が別ジャンル",
+   "source": "LM intent_finder・keyword_info 2026-11-25",
+   "found": "2026-11-25",
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
+  },
+  {
+   "kind": "other",
+   "text": "一般の修飾語（おすすめ、ランキング、人気、韓国、無印、ダイソー）が辞書にない。カテゴリ内の検索数の6%",
+   "source": "LM intent_finder・keyword_info 2026-11-25",
+   "found": "2026-11-25",
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
+  },
+  {
+   "kind": "brand",
+   "text": "アヌア",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（20語。例：アヌア美容液 / アヌアダークスポットセラム）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "メラノCC",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（7語。例：メラノcc美容液 / メラノccプレミアム美容液）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "キュレル",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（4語。例：美容液キュレル / キュレル美容液）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "肌美精",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（2語。例：肌美精美容液 / 肌美精薬用リンクル美容液）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "トリデン",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（3語。例：トリデン美容液 / トリデンダイブインセラム）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "ユンス",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（4語。例：ユンス美容液 / ユンス美容液使い方）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "メディキューブ",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（4語。例：メディキューブ美容液 / メディキューブピンクセラム）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "エリクシール",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（5語。例：エリクシール美容液 / 美容液エリクシール）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "ラロッシュポゼ",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（4語。例：ラロッシュポゼ美容液 / ラロッシュポゼメラb3セラム）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "オバジ",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（4語。例：オバジ美容液 / オバジc25セラムneo）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "コスメデコルテ",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（4語。例：コスメデコルテ美容液 / 美容液コスメデコルテ）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "カタン",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（4語。例：カタン美容液 / カタンダーマヒットセラム）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "SK-II",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "LMの検索語に出てこない"
+  },
+  {
+   "kind": "brand",
+   "text": "資生堂",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（11語。例：美容液資生堂 / 資生堂美容液）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "HAKU",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（1語。例：haku美容液）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "ランコム",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（2語。例：ランコム美容液 / ランコムジェニフィックアルティメセラム）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "brand",
+   "text": "ピュアメル",
+   "source": "LM intent_finder・keyword_info 2026-11-25（ブランド名を含む語の上位。役割の判定前）",
+   "found": "2026-11-25",
+   "status": "OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（1語。例：ピュアメルリセットvitac美容液）。競合の種別は未定",
+   "decision": "利用者が推奨案どおり確認（分類・競合の種別）"
+  },
+  {
+   "kind": "label",
+   "text": "ハリッチ（ブランド名）が悩み「ハリ」に誤って当たる。ブランド登録で解消",
+   "source": "LM intent_finder・keyword_info 2026-11-25",
+   "found": "2026-11-25",
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
+  }
+ ]
 }

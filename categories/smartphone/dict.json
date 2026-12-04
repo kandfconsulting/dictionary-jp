@@ -57,7 +57,8 @@
     "iphone",
     "apple",
     "アイフォン"
-   ]
+   ],
+   "id": "b001"
   },
   "Google Pixel": {
    "words": [],
@@ -65,7 +66,8 @@
     "pixel",
     "ピクセル",
     "google pixel"
-   ]
+   ],
+   "id": "b002"
   },
   "Samsung（Galaxy）": {
    "words": [
@@ -76,7 +78,8 @@
     "galaxy",
     "ギャラクシー",
     "samsung"
-   ]
+   ],
+   "id": "b003"
   },
   "シャープ（AQUOS）": {
    "words": [
@@ -87,7 +90,8 @@
     "aquos",
     "アクオス",
     "シャープ"
-   ]
+   ],
+   "id": "b004"
   },
   "ソニー（Xperia）": {
    "words": [
@@ -97,14 +101,16 @@
     "xperia",
     "エクスペリア",
     "ソニー"
-   ]
+   ],
+   "id": "b005"
   },
   "OPPO": {
    "words": [],
    "names": [
     "oppo",
     "オッポ"
-   ]
+   ],
+   "id": "b006"
   },
   "Xiaomi": {
    "words": [
@@ -115,7 +121,8 @@
     "xiaomi",
     "シャオミ",
     "redmi"
-   ]
+   ],
+   "id": "b007"
   },
   "モトローラ": {
    "words": [
@@ -125,7 +132,8 @@
     "motorola",
     "モトローラ",
     "moto"
-   ]
+   ],
+   "id": "b008"
   },
   "FCNT（arrows・らくらくスマートフォン）": {
    "words": [],
@@ -133,7 +141,8 @@
     "らくらく",
     "arrows",
     "fcnt"
-   ]
+   ],
+   "id": "b009"
   },
   "京セラ（BASIO・TORQUE）": {
    "words": [],
@@ -141,7 +150,8 @@
     "basio",
     "torque",
     "京セラ"
-   ]
+   ],
+   "id": "b010"
   },
   "ASUS（Zenfone・ROG Phone）": {
    "words": [],
@@ -149,13 +159,15 @@
     "zenfone",
     "rog phone",
     "asus"
-   ]
+   ],
+   "id": "b011"
   },
   "Nothing": {
    "words": [],
    "names": [
     "nothing phone"
-   ]
+   ],
+   "id": "b012"
   }
  },
  "product_names": [

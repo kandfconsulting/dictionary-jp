@@ -1,8 +1,19 @@
 {
-  "own_brand": "ドクターリセラ",
-  "url": "https://www.dr-recella.com/cosme/product/aqua-venus/ladire",
-  "category": "serum-cream",
-  "product_lines": [
-    "AQUA VENUS ラディール（セラム・ジェルクリーム）"
-  ]
+ "own_brand": "ドクターリセラ",
+ "url": "https://www.dr-recella.com/cosme/product/aqua-venus/ladire",
+ "category": "serum-cream",
+ "product_lines": [
+  "AQUA VENUS ラディール（セラム・ジェルクリーム）"
+ ],
+ "own_entries": [
+  {
+   "kind": "自社",
+   "name": "ドクターリセラ",
+   "type": "ブランド",
+   "names": [
+    "ドクターリセラ"
+   ],
+   "id": "own01"
+  }
+ ]
 }

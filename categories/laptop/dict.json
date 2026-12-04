@@ -27,7 +27,8 @@
     "mac",
     "apple",
     "アップル"
-   ]
+   ],
+   "id": "b001"
   },
   "Lenovo": {
    "words": [
@@ -39,7 +40,8 @@
     "レノボ",
     "ideapad",
     "thinkpad"
-   ]
+   ],
+   "id": "b002"
   },
   "HP": {
    "words": [
@@ -50,7 +52,8 @@
     "hp",
     "日本hp",
     "omnibook"
-   ]
+   ],
+   "id": "b003"
   },
   "Dell": {
    "words": [
@@ -61,7 +64,8 @@
     "dell",
     "デル",
     "inspiron"
-   ]
+   ],
+   "id": "b004"
   },
   "ASUS": {
    "words": [
@@ -71,7 +75,8 @@
    "names": [
     "asus",
     "エイスース"
-   ]
+   ],
+   "id": "b005"
   },
   "Acer": {
    "words": [
@@ -80,7 +85,8 @@
    "names": [
     "acer",
     "エイサー"
-   ]
+   ],
+   "id": "b006"
   },
   "MSI": {
    "words": [
@@ -89,7 +95,8 @@
    ],
    "names": [
     "msi"
-   ]
+   ],
+   "id": "b007"
   },
   "富士通（FMV）": {
    "words": [
@@ -100,7 +107,8 @@
     "富士通",
     "fmv",
     "lifebook"
-   ]
+   ],
+   "id": "b008"
   },
   "NEC（LAVIE）": {
    "words": [
@@ -111,7 +119,8 @@
     "nec",
     "lavie",
     "versapro"
-   ]
+   ],
+   "id": "b009"
   },
   "Dynabook": {
    "words": [
@@ -122,7 +131,8 @@
     "dynabook",
     "ダイナブック",
     "東芝"
-   ]
+   ],
+   "id": "b010"
   },
   "VAIO": {
    "words": [
@@ -132,7 +142,8 @@
    "names": [
     "vaio",
     "バイオ"
-   ]
+   ],
+   "id": "b011"
   },
   "パナソニック（レッツノート）": {
    "words": [
@@ -143,7 +154,8 @@
     "パナソニック",
     "レッツノート",
     "panasonic"
-   ]
+   ],
+   "id": "b012"
   },
   "マウスコンピューター": {
    "words": [
@@ -154,7 +166,8 @@
     "マウスコンピューター",
     "mouse",
     "daiv"
-   ]
+   ],
+   "id": "b013"
   },
   "GALLERIA（ドスパラ）": {
    "words": [
@@ -165,7 +178,8 @@
     "ドスパラ",
     "galleria",
     "ガレリア"
-   ]
+   ],
+   "id": "b014"
   },
   "Microsoft（Surface）": {
    "words": [
@@ -177,7 +191,8 @@
     "サーフェス",
     "microsoft",
     "マイクロソフト"
-   ]
+   ],
+   "id": "b015"
   },
   "LG": {
    "words": [
@@ -186,7 +201,8 @@
    ],
    "names": [
     "lg"
-   ]
+   ],
+   "id": "b016"
   },
   "iiyama PC": {
    "words": [
@@ -195,7 +211,8 @@
    "names": [
     "iiyama",
     "iiyama pc"
-   ]
+   ],
+   "id": "b017"
   }
  },
  "product_names": [
