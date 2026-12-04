@@ -2,6 +2,28 @@
  "own_brand": "PS保険",
  "url": "pshoken.co.jp",
  "own": true,
- "own_products": {"include": ["ps", "ペットメディカルサポート"], "exclude": ["求人", "採用"], "names_for_combo": []},
- "category": "pet-insurance"
+ "own_products": {
+  "include": [
+   "ps",
+   "ペットメディカルサポート"
+  ],
+  "exclude": [
+   "求人",
+   "採用"
+  ],
+  "names_for_combo": []
+ },
+ "category": "pet-insurance",
+ "own_entries": [
+  {
+   "kind": "自社",
+   "name": "PS保険",
+   "type": "ブランド",
+   "names": [
+    "PS保険"
+   ],
+   "id": "own01",
+   "category_brand_id": "b001"
+  }
+ ]
 }

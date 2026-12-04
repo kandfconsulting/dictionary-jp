@@ -5,343 +5,392 @@
    "text": "ベルミス（BELMISE）｜直接競合｜S1で確定",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "フラミンゴレギンス｜直接競合｜S1で確定",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "SHAPEDAYS（シェイプデイズ・ローネジャパン）｜直接競合｜S1で確定",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "ライザップ 着圧レギンス｜直接競合｜単体はジムと重なる。組み合わせで数える",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "ファストノット｜直接競合｜S1で確定",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "検索はされているがカテゴリの文脈ではない（2語）"
   },
   {
    "kind": "brand",
    "text": "Beau-Acty（ピップ）｜直接競合｜S1で確定",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "メディキュット（ドクターショール）｜量販｜S1で確定",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "スリムウォーク（ピップ）｜量販｜S1で確定",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "レグエース（ロング・スパッツ）｜未判定｜経路の新出語で複数回",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "ペルシー（リセットレギンス）｜未判定｜経路の新出語",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "アツギ（着圧タイツ）｜未判定｜関連語",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "グンゼ（着圧レギンス）｜未判定｜関連語",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "ワコール（ヒップアップガードル）｜未判定｜関連語",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "すでに brands にある（反映済み）"
   },
   {
    "kind": "brand",
    "text": "ベルシリーズ（リブ着圧レギンス）｜未判定｜関連語",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（1語。例：ベルシリーズ着圧レギンス）。競合の種別は未定"
   },
   {
    "kind": "brand",
    "text": "しまむら・ワークマン・ダイソー・ドンキ｜販売店（量販のPB）｜関連語。ブランドか販売店かを判定",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "販売店・代理店の可能性がある。競合か販売かの役割の判定が要る"
   },
   {
    "kind": "exclude",
    "text": "運動・食事・マッサージ・体の他の部位・病名の悩み語（例：脚痩せ ストレッチ）",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "exclude",
    "text": "YouTuber・整体・エステの脚痩せ（例：なるねぇ 脚痩せ）",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "exclude",
    "text": "お笑いトリオ「ヒップアップ」の語（芸人・メンバー・島崎・川上）",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "exclude",
    "text": "着圧ソックス・ストッキング・医療用弾性ストッキング",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "exclude",
    "text": "メンズ・子ども",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "exclude",
    "text": "レギンスのコーデ（ファッションとしてのレギンス）",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "exclude",
    "text": "グラマー・スレンダーの違い、月へんに重い（腫）など言葉の語",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "theme",
    "text": "悩み：脚痩せ／むくみ／下半身太り／ぽっこりお腹／ヒップアップ／くびれ／骨盤／足の疲れ／こむら返り",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "theme",
    "text": "属性：産後／妊娠中／年代／更年期／立ち仕事／デスクワーク／旅行・飛行機／生理／大きいサイズ",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "theme",
    "text": "選ぶ条件：夜用・寝ながら／日中用／季節（夏・冬）／ハイウエスト／着圧の強さ（hPa）／サイズ／本物・偽物／色／価格／形・丈",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "theme",
    "text": "不安：偽物・正規品の見分け方、寝る時に履いてよいか、効果がない・嘘、破れる・電線、ステマ",
    "source": "グラマラスパッツ S1〜S3（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "brand",
    "text": "ベルスキニー｜未判定｜知恵袋（産後にグラマラスパッツと比較）",
    "source": "グラマラスパッツ P7知恵袋（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "LMの検索語に出てこない"
   },
   {
    "kind": "brand",
    "text": "ギュギュレギンス・キャットレッグスリム・アリスレッグ・マジカルシェリー・ベルスリープ｜未判定｜知恵袋で比較対象に出た着圧レギンス",
    "source": "グラマラスパッツ P7知恵袋（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "複数のブランドをまとめた候補。1つずつに分けて判定が要る"
   },
   {
    "kind": "theme",
    "text": "不安：締め付けで血流が悪くなり逆効果ではないか／妊娠中・産後にいつから履けるか／寝る時に履いてよいか／インスタのPR・宣伝は本当か",
    "source": "グラマラスパッツ P7知恵袋（2026-11-27）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "unmatched",
    "text": "補整",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L01 FV・補整の訴求（自社）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "履き心地",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L01 FV・L01-35（自社）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "フィット感",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L01-5・L01-23（自社）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "足首",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L01-23 足首までフィット（自社）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM由来（カテゴリ特有）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "贅肉",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L01-12 悩みアンケート（自社）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "セルライト",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L03-4・L03-13 レグエースのセット別のおすすめ・口コミ",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "重ね履き",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L03-8 レグエース",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "フリーサイズ",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L03-1・L03-15 レグエース",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "日本製",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L03-1 レグエース・L04 メディキュット",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "動きやすさ",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L01-19 お客様の声（自社）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "透け",
    "source": "事業者側DB（glamorous-pats・2026-11-27）：L01-22 透け防止（自社）",
    "found": "2026-11-27",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "細見え",
    "source": "事業者側DB（glamorous-pats・2026-11-28）：ベルミス スリムウォーマーLP POINT01・L02-11",
    "found": "2026-11-28",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "着太り",
    "source": "事業者側DB（glamorous-pats・2026-11-28）：ベルミスLP 口コミ・モデルの着レポ（L02-16・19）",
    "found": "2026-11-28",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "着膨れ",
    "source": "事業者側DB（glamorous-pats・2026-11-28）：ベルミスLP 悩みの提示（L02-20）",
    "found": "2026-11-28",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "冷え性",
    "source": "事業者側DB（glamorous-pats・2026-11-28）：ベルミスLP 悩みの提示・着レポ（L02-19・20）",
    "found": "2026-11-28",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "冷え",
    "source": "事業者側DB（glamorous-pats・2026-11-28）：ベルミスLP 専門家・悪循環（L02-21）",
    "found": "2026-11-28",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "透け感",
    "source": "事業者側DB（glamorous-pats・2026-11-28）：ベルミスLP POINT03・口コミ（L02-4・16）",
    "found": "2026-11-28",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "デニール",
    "source": "事業者側DB（glamorous-pats・2026-11-28）：ベルミスLP 1200デニール（L02-3・12）",
    "found": "2026-11-28",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "へそ丈",
    "source": "事業者側DB（glamorous-pats・2026-11-28）：ベルミスLP 着心地のこだわり（L02-22）",
    "found": "2026-11-28",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "スカート",
    "source": "事業者側DB（glamorous-pats・2026-11-28）：ベルミスLP 悩みの提示（寒い日でもスカートコーデ、L02-20）",
    "found": "2026-11-28",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   }
  ]
 }

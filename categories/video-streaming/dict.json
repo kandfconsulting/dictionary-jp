@@ -48,7 +48,8 @@
     "netflix",
     "ネットフリックス",
     "フリックス"
-   ]
+   ],
+   "id": "b001"
   },
   "Amazonプライム・ビデオ": {
    "words": [
@@ -60,21 +61,24 @@
     "プライム・ビデオ",
     "amazonプライム",
     "prime video"
-   ]
+   ],
+   "id": "b002"
   },
   "U-NEXT": {
    "words": [],
    "names": [
     "u-next",
     "ユーネクスト"
-   ]
+   ],
+   "id": "b003"
   },
   "Disney+": {
    "words": [],
    "names": [
     "ディズニープラス",
     "disney+"
-   ]
+   ],
+   "id": "b004"
   },
   "Hulu": {
    "words": [
@@ -83,7 +87,8 @@
    "names": [
     "hulu",
     "フールー"
-   ]
+   ],
+   "id": "b005"
   },
   "ABEMA": {
    "words": [
@@ -92,7 +97,8 @@
    "names": [
     "abema",
     "アベマ"
-   ]
+   ],
+   "id": "b006"
   },
   "DMM TV": {
    "words": [],
@@ -100,14 +106,16 @@
     "dmm tv",
     "dmmtv",
     "dmm"
-   ]
+   ],
+   "id": "b007"
   },
   "dアニメストア": {
    "words": [],
    "names": [
     "dアニメストア",
     "アニメストア"
-   ]
+   ],
+   "id": "b008"
   },
   "Lemino": {
    "words": [
@@ -117,14 +125,16 @@
    "names": [
     "lemino",
     "レミノ"
-   ]
+   ],
+   "id": "b009"
   },
   "TELASA": {
    "words": [],
    "names": [
     "telasa",
     "テラサ"
-   ]
+   ],
+   "id": "b010"
   },
   "FODプレミアム": {
    "words": [],
@@ -132,7 +142,8 @@
     "fod",
     "fodプレミアム",
     "FOD"
-   ]
+   ],
+   "id": "b011"
   },
   "WOWOWオンデマンド": {
    "words": [
@@ -141,7 +152,8 @@
    ],
    "names": [
     "wowow"
-   ]
+   ],
+   "id": "b012"
   },
   "J:COM STREAM": {
    "words": [
@@ -150,7 +162,8 @@
    ],
    "names": [
     "jcom"
-   ]
+   ],
+   "id": "b013"
   },
   "HBO Max": {
    "words": [
@@ -162,7 +175,8 @@
     "hbo max",
     "hbo",
     "Max"
-   ]
+   ],
+   "id": "b014"
   },
   "NHKオンデマンド": {
    "words": [
@@ -171,7 +185,8 @@
    ],
    "names": [
     "nhk"
-   ]
+   ],
+   "id": "b015"
   },
   "Apple TV": {
    "words": [
@@ -181,13 +196,15 @@
     "apple tv",
     "apple tv+",
     "Apple TV+"
-   ]
+   ],
+   "id": "b016"
   },
   "バンダイチャンネル": {
    "words": [],
    "names": [
     "バンダイチャンネル"
-   ]
+   ],
+   "id": "b017"
   },
   "釣りビジョンVOD": {
    "words": [
@@ -196,7 +213,8 @@
    ],
    "names": [
     "釣りビジョン"
-   ]
+   ],
+   "id": "b018"
   }
  },
  "product_names": [

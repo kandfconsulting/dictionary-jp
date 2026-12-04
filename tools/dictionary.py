@@ -8,6 +8,8 @@
   python3 tools/dictionary.py from-lmq <カテゴリ> <lmqの出力.md> <出どころ>  lmq.py の出力から候補を拾う
   python3 tools/dictionary.py metric <カテゴリ> <名前> <値> [<メモ>]  育ち具合を記録する
   python3 tools/dictionary.py status <カテゴリ>                    未確認の候補と記録の要約
+  python3 tools/dictionary.py ids                                 ブランドにIDを付ける（カテゴリ b001…・案件の自社 own01…）
+  python3 tools/dictionary.py brand <カテゴリ|案件>/<ID>            キーでブランドを呼び出す（案件なら brand_terms も出す）
   python3 tools/dictionary.py export <カテゴリ> <案件|-> <形式> <出力>  ブランドを各スキルの形で書き出す
       形式：brands-tsv（lm-search-kw-database の conf/brands.tsv）／brand-md（ブランド辞書_<カテゴリ>.md）
             ／research-conf（lm-research-kw-dictionary の conf.json の brands・exclude）
@@ -15,7 +17,10 @@
 ブランドの正本はこのリポジトリ。カテゴリの dict.json の brands（競合・他社）と makers、案件の projects/<案件>/brand.json（自社）。
   brands の各ブランド：words（数える語）・names（名前・表記ゆれ）・rival_type（直接競合／量販。任意）・type（ブランド／商品／社名。任意）・note
   dict.json：brand_false_matches（比較ブランドと部分一致するが別ブランドの語）・not_brands（ブランドではないと判定した語）
-  brand.json：own_entries（自社の表示名ごとの行。kind＝自社／自社他商品、name、type、names、note）
+  brand.json：own_entries（自社の表示名ごとの行。id＝own01…、kind＝自社／自社他商品、name、type、names、note、
+              category_brand_id＝カテゴリの brands にも同じブランドがあればそのID）
+              brand_terms（自社ブランドとだけ一緒に検索される語。own_entries の id ごとに、区分→分類→語。tools/context.py が書く）
+  brands の各ブランドには id（b001…）を付ける。キーは <カテゴリ>/<id>・<案件>/<id>
 
 種類（候補の kind）：unmatched（辞書に当てはまらなかった語）／brand（辞書にないブランド）／theme（新しい話題・分類）
   ／exclude（別ジャンルの語）／label（グラフの項目名）／other
@@ -116,7 +121,16 @@ def compose(c, proj=None):
         ob = d['brands'].setdefault(b['own_brand'], {"words": [], "names": [b['own_brand']]}); ob['own'] = True
         if b.get('url'): ob['url'] = b['url']
         for k, v in b.items():
-            if k not in ('own_brand', 'url', 'own', 'category'): d[k] = v
+            if k not in ('own_brand', 'url', 'own', 'category', 'brand_terms'): d[k] = v
+        # 自社ブランドとだけ一緒に出る語（brand_terms）を、案件の辞書ではカテゴリの分類に足し戻す（lmq.py は自社名を含む語に不安の分類を当てるため）
+        for terms in b.get('brand_terms', {}).values():
+            for sec, gs in terms.items():
+                for g, ws in gs.items():
+                    if isinstance(d.get(sec), dict):
+                        lst = d[sec].setdefault(g, [])
+                    else:
+                        lst = d.setdefault(sec, [])
+                    lst += [w for w in ws if w not in lst]
     caches = sorted(glob.glob(C + '/data/cache_*.json'))
     if caches: d['cache'] = json.load(open(caches[-1]))
     W = f'{R}/work/{name}'; os.makedirs(W, exist_ok=True)
@@ -187,6 +201,59 @@ def _brand_rows(c, proj):
     return d, rows
 
 
+def ids():
+    """ブランドにIDを付ける（すでにあるIDは変えない）。カテゴリの brands は b001…、案件の own_entries は own01…。
+    案件の自社ブランドがカテゴリの brands にもあれば category_brand_id で結ぶ。"""
+    n_cat = n_own = 0
+    for p in sorted(glob.glob(f'{R}/categories/*/dict.json')):
+        d = json.load(open(p)); bs = d.get('brands') or {}
+        used = {v.get('id') for v in bs.values() if isinstance(v, dict)}
+        k = 0; ch = False
+        for name, v in bs.items():
+            if not isinstance(v, dict) or v.get('id'):
+                continue
+            while f'b{k + 1:03d}' in used: k += 1
+            k += 1; v['id'] = f'b{k:03d}'; used.add(v['id']); ch = True; n_cat += 1
+        if ch: jsave(p, d)
+    for p in sorted(glob.glob(f'{R}/projects/*/brand.json')):
+        b = json.load(open(p)); ch = False
+        if not b.get('own_entries'):
+            b['own_entries'] = [{"kind": "自社", "name": b['own_brand'], "type": "ブランド", "names": [b['own_brand']]}]; ch = True
+        cat = jload(f'{R}/categories/{b.get("category")}/dict.json', {}).get('brands', {})
+        used = {e.get('id') for e in b['own_entries']}; k = 0
+        for e in b['own_entries']:
+            if not e.get('id'):
+                while f'own{k + 1:02d}' in used: k += 1
+                k += 1; e['id'] = f'own{k:02d}'; used.add(e['id']); ch = True; n_own += 1
+            if not e.get('category_brand_id'):
+                ns = {_n(x) for x in [e['name']] + e.get('names', [])}
+                hit = [v.get('id') for kk, v in cat.items() if isinstance(v, dict) and ({_n(kk)} | {_n(x) for x in v.get('names', [])}) & ns]
+                if hit: e['category_brand_id'] = hit[0]; ch = True
+        if ch: jsave(p, b)
+    print(f'カテゴリのブランド {n_cat}件・案件の自社ブランド {n_own}件にIDを付けた')
+
+
+def brand(key):
+    """キーでブランドを呼び出す。<カテゴリ>/<ID>（例 iron-supplement/b003）か <案件>/<ID>（例 lepeel-mamatetsu/own02）"""
+    a, i = key.split('/', 1)
+    if os.path.isdir(f'{R}/projects/{a}'):
+        b = json.load(open(f'{R}/projects/{a}/brand.json'))
+        e = next((x for x in b.get('own_entries', []) if x.get('id') == i), None)
+        if not e: sys.exit(f'{key} がない')
+        out = dict(key=key, category=b.get('category'), entry=e, brand_terms=b.get('brand_terms', {}).get(i, {}))
+        if e.get('category_brand_id'):
+            out['category_key'] = f"{b.get('category')}/{e['category_brand_id']}"
+    else:
+        d = json.load(open(cat_dir(a) + '/dict.json'))
+        hit = [(k, v) for k, v in d.get('brands', {}).items() if isinstance(v, dict) and v.get('id') == i]
+        if not hit: sys.exit(f'{key} がない')
+        k, v = hit[0]
+        own = [f"{p.split('/')[-2]}/{e['id']}" for p in glob.glob(f'{R}/projects/*/brand.json')
+               for e in json.load(open(p)).get('own_entries', []) if json.load(open(p)).get('category') == a and e.get('category_brand_id') == i]
+        out = dict(key=key, name=k, entry=v, own_in_projects=own)
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+
+
 def export(c, proj, fmt, out):
     proj = None if proj in ('-', '') else proj
     d, rows = _brand_rows(c, proj)
@@ -228,4 +295,5 @@ if __name__ == '__main__':
         sys.exit(__doc__)
     {'find': lambda: find(a[1]), 'new': lambda: new(a[1], a[2]), 'compose': lambda: compose(a[1], a[2] if len(a) > 2 else None),
      'add': lambda: print('足した' if add(a[1], a[2], a[3], a[4]) else 'すでにある'), 'from-lmq': lambda: from_lmq(a[1], a[2], a[3]),
-     'metric': lambda: metric(a[1], a[2], a[3], a[4] if len(a) > 4 else ''), 'status': lambda: status(a[1]), 'export': lambda: export(a[1], a[2], a[3], a[4])}[a[0]]()
+     'metric': lambda: metric(a[1], a[2], a[3], a[4] if len(a) > 4 else ''), 'status': lambda: status(a[1]), 'export': lambda: export(a[1], a[2], a[3], a[4]),
+     'ids': lambda: ids(), 'brand': lambda: brand(a[1])}[a[0]]()

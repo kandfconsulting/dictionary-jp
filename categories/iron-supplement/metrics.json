@@ -41,6 +41,18 @@
    "name": "lp_parts_unconfirmed_words",
    "value": "85",
    "memo": "LPパーツDB mametetsu：4LP・74パーツで辞書にない言葉85語（うち27語を候補に追加）"
+  },
+  {
+   "date": "2026-12-04",
+   "name": "文脈判定：LM由来（カテゴリ特有）の語",
+   "value": "223/265語",
+   "memo": "自社だけで案件（lepeel-mamatetsu の own02）へ移した37語・検索数10未満6語・LMになし36語（tools/context.py）"
+  },
+  {
+   "date": "2026-12-04",
+   "name": "候補の自動判定",
+   "value": "自動OK 20、自動保留 3",
+   "memo": "tools/autojudge.py"
   }
  ]
 }

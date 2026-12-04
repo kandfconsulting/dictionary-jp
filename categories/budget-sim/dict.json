@@ -23,7 +23,8 @@
    "names": [
     "楽天モバイル",
     "rakuten"
-   ]
+   ],
+   "id": "b001"
   },
   "ワイモバイル": {
    "words": [
@@ -34,7 +35,8 @@
     "ワイモバイル",
     "yモバイル",
     "y!mobile"
-   ]
+   ],
+   "id": "b002"
   },
   "UQモバイル": {
    "words": [
@@ -44,7 +46,8 @@
    "names": [
     "uqモバイル",
     "uq"
-   ]
+   ],
+   "id": "b003"
   },
   "ahamo": {
    "words": [
@@ -53,7 +56,8 @@
    ],
    "names": [
     "ahamo"
-   ]
+   ],
+   "id": "b004"
   },
   "povo": {
    "words": [
@@ -62,7 +66,8 @@
    ],
    "names": [
     "povo"
-   ]
+   ],
+   "id": "b005"
   },
   "LINEMO": {
    "words": [
@@ -70,7 +75,8 @@
    ],
    "names": [
     "linemo"
-   ]
+   ],
+   "id": "b006"
   },
   "IIJmio": {
    "words": [
@@ -80,7 +86,8 @@
    "names": [
     "iijmio",
     "iij"
-   ]
+   ],
+   "id": "b007"
   },
   "mineo": {
    "words": [
@@ -90,7 +97,8 @@
    "names": [
     "mineo",
     "マイネオ"
-   ]
+   ],
+   "id": "b008"
   },
   "日本通信SIM": {
    "words": [
@@ -99,7 +107,8 @@
    ],
    "names": [
     "日本通信"
-   ]
+   ],
+   "id": "b009"
   },
   "イオンモバイル": {
    "words": [
@@ -108,7 +117,8 @@
    ],
    "names": [
     "イオンモバイル"
-   ]
+   ],
+   "id": "b010"
   },
   "HISモバイル": {
    "words": [
@@ -117,13 +127,15 @@
    ],
    "names": [
     "his"
-   ]
+   ],
+   "id": "b011"
   },
   "NUROモバイル": {
    "words": [],
    "names": [
     "nuroモバイル"
-   ]
+   ],
+   "id": "b012"
   },
   "BIGLOBEモバイル": {
    "words": [
@@ -132,19 +144,22 @@
    "names": [
     "biglobe",
     "ビッグローブ"
-   ]
+   ],
+   "id": "b013"
   },
   "LIBMO": {
    "words": [],
    "names": [
     "libmo"
-   ]
+   ],
+   "id": "b014"
   },
   "LinksMate": {
    "words": [],
    "names": [
     "linksmate"
-   ]
+   ],
+   "id": "b015"
   },
   "J:COMモバイル": {
    "words": [
@@ -153,28 +168,32 @@
    ],
    "names": [
     "jcom"
-   ]
+   ],
+   "id": "b016"
   },
   "y.u mobile": {
    "words": [],
    "names": [
     "y.u",
     "yumobile"
-   ]
+   ],
+   "id": "b017"
   },
   "エキサイトモバイル": {
    "words": [],
    "names": [
     "エキサイト",
     "excite"
-   ]
+   ],
+   "id": "b018"
   },
   "ロケットモバイル": {
    "words": [],
    "names": [
     "ロケモバ",
     "rokemoba"
-   ]
+   ],
+   "id": "b019"
   }
  },
  "product_names": [

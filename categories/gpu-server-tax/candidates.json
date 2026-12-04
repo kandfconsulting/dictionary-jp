@@ -3,9 +3,10 @@
   {
    "text": "競合ブランドが検索データに見当たらない（BtoBのため）。競合名は人が入れる必要がある",
    "source": "review_open（作成時）",
-   "status": "保留（2026-11-20）",
+   "status": "自動保留（2026-12-04）",
    "kind": "other",
-   "found": "2026-11-20"
+   "found": "2026-11-20",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "text": "『イオレ』は株価・IRの検索が大半。自社商品の語だけに絞った",
@@ -17,9 +18,10 @@
   {
    "text": "競合の候補（AIの回答の引用元サイトから。人が会社名を確認する）：asset-support.co.jp、s-finance.co.jp、minerfield.com、ai-datacenter-toushi.jp、delight-solutions.co.jp、wealthy-inv.com。比較サイト：setsuzei-hikaku.com、setsuzei-soudan.com",
    "source": "review_open（作成時）",
-   "status": "保留（2026-11-20）",
+   "status": "自動保留（2026-12-04）",
    "kind": "other",
-   "found": "2026-11-20"
+   "found": "2026-11-20",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "text": "「即時償却」「経営力向上計画」は不安ではなく調べている制度の名前として扱った",

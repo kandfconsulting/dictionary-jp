@@ -208,21 +208,24 @@
    "text": "ベア（Bé-A）",
    "source": "自社・競合の自動判定の試行で採用（関連語・AIの答えに出る。検索結果で鉄サプリのブランドと確認、2026-11-21）",
    "found": "2026-11-21",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "LMの検索語に出てこない"
   },
   {
    "kind": "brand",
    "text": "ハーバー（『ハーバー 鉄分グミ口コミ』。辞書にないため会社として数えられなかった）",
    "source": "lm-quick-answers Q16・Q22〜Q24の試行（2026-11-22）",
    "found": "2026-11-22",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "カテゴリの文脈で検索されている（1語。例：ハーバー鉄分グミ口コミ）。競合の種別は未定"
   },
   {
    "kind": "theme",
    "text": "食べ物から摂る（『鉄分 食物』『鉄分 あさり』『卵鉄分』。自社の名前の直前の語がすべてこれ）",
    "source": "lm-quick-answers Q16・Q22〜Q24の試行（2026-11-22）",
    "found": "2026-11-22",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "文で書かれた候補。人の判断が要る"
   },
   {
    "kind": "unmatched",
@@ -243,7 +246,8 @@
    "text": "吸収率",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L01-10・L03-9（フェリチン鉄の特長）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM由来（カテゴリ特有）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
@@ -278,56 +282,64 @@
    "text": "小粒",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L02-5",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "粒が苦手",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L04-17・L04-21",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "乳酸菌",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L02-5・L03-14",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM由来（カテゴリ特有）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "大豆イソフラボン",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L02-5・L03-14・L03-23（乳幼児・小児は避ける理由）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "つわり",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L01-15（妊娠中の飲みやすさ）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "部活",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L04-4（子どもの鉄不足）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "偏食",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L03-13",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "レバーが苦手",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L03-13",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
@@ -341,77 +353,88 @@
    "text": "加熱",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L01-16（使い方の注意）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動保留（2026-12-04）",
+   "auto_reason": "自社ブランドとだけ一緒に検索される。案件の brand_terms の候補"
   },
   {
    "kind": "unmatched",
    "text": "ヨーグルト",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L04-20（混ぜる先）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "オートミール",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L04-20（混ぜる先）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM由来（カテゴリ特有）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "コーヒー",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L01-16（混ぜる先）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM由来（カテゴリ特有）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "遺伝子組み換え",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L03-15・L04-12",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "甘味料",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L03-15（不使用の成分）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "えんどう豆",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L01-1・L01-11・L01-12（自社の原料）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "管理栄養士",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L03-4・L03-17",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "医師",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L02-6・L03-12",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "臨床試験",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L01-13",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   },
   {
    "kind": "unmatched",
    "text": "定期の縛りなし",
    "source": "LPパーツDB（mametetsu・2026-11-26）：L01-2（回数縛りなし）・L04-7（1回から解約OK）",
    "found": "2026-11-26",
-   "status": "未確認"
+   "status": "自動OK（2026-12-04）",
+   "auto_reason": "LM以外（LP）。入れる分類は人が決める（分類待ち）"
   }
  ]
 }

@@ -29,7 +29,8 @@
     "純正",
     "ジョイコン",
     "joy-con"
-   ]
+   ],
+   "id": "b001"
   },
   "ソニー（DualSense）": {
    "words": [
@@ -39,7 +40,8 @@
     "dualsense",
     "デュアルセンス",
     "ソニー"
-   ]
+   ],
+   "id": "b002"
   },
   "マイクロソフト（Xbox）": {
    "words": [
@@ -48,7 +50,8 @@
    ],
    "names": [
     "xbox"
-   ]
+   ],
+   "id": "b003"
   },
   "HORI": {
    "words": [
@@ -59,7 +62,8 @@
     "ホリ",
     "hori",
     "ホリパッド"
-   ]
+   ],
+   "id": "b004"
   },
   "GameSir": {
    "words": [
@@ -69,32 +73,37 @@
    "names": [
     "gamesir",
     "ゲームサー"
-   ]
+   ],
+   "id": "b005"
   },
   "8BitDo": {
    "words": [],
    "names": [
     "8bitdo"
-   ]
+   ],
+   "id": "b006"
   },
   "Razer": {
    "words": [],
    "names": [
     "razer"
-   ]
+   ],
+   "id": "b007"
   },
   "ロジクール": {
    "words": [],
    "names": [
     "ロジクール",
     "logicool"
-   ]
+   ],
+   "id": "b008"
   },
   "エレコム": {
    "words": [],
    "names": [
     "エレコム"
-   ]
+   ],
+   "id": "b009"
   },
   "サイバーガジェット": {
    "words": [
@@ -104,7 +113,8 @@
    "names": [
     "サイバーガジェット",
     "cyber"
-   ]
+   ],
+   "id": "b010"
   },
   "BEBONCOOL": {
    "words": [
@@ -112,7 +122,8 @@
    ],
    "names": [
     "beboncool"
-   ]
+   ],
+   "id": "b011"
   },
   "OPOLAR": {
    "words": [
@@ -120,31 +131,36 @@
    ],
    "names": [
     "opolar"
-   ]
+   ],
+   "id": "b012"
   },
   "Victrix": {
    "words": [],
    "names": [
     "victrix"
-   ]
+   ],
+   "id": "b013"
   },
   "SCUF": {
    "words": [],
    "names": [
     "scuf"
-   ]
+   ],
+   "id": "b014"
   },
   "Flydigi": {
    "words": [],
    "names": [
     "flydigi"
-   ]
+   ],
+   "id": "b015"
   },
   "Turtle Beach": {
    "words": [],
    "names": [
     "turtle beach"
-   ]
+   ],
+   "id": "b016"
   }
  },
  "product_names": [
