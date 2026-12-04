@@ -742,5 +742,7 @@
    "経路の起点": "○",
    "出どころ": "案件 iore-gpu-server（2026-12-02）"
   }
- ]
+ ],
+ "category_rx": "gpuサーバー節税|aiデータセンター|gpuサーバー|データセンター|gpuサーバー|サーバー|gpu",
+ "category_rx_source": "2026-12-04 案件 iore-gpu-server（2026-12-02） の case.tsv（商品語・カテゴリ語）から自動で作った。直してよい"
 }

@@ -9,7 +9,7 @@
   python3 tools/dictionary.py metric <カテゴリ> <名前> <値> [<メモ>]  育ち具合を記録する
   python3 tools/dictionary.py status <カテゴリ>                    未確認の候補と記録の要約
   python3 tools/dictionary.py from-kwdb <カテゴリ> <p1/conf か 基本DB.xlsx> <出どころ> [<案件>]  案件で確定したプロセス1の設定を辞書に取り込む（自社のルール・シードは案件へ）
-  python3 tools/dictionary.py from-kwdb-data <カテゴリ> <p1/st> <案件>  案件のプロセス1の取得データ（コピー・取り直しを含む）を data/ に取り込む
+  python3 tools/dictionary.py from-kwdb-data <カテゴリ> <p1/st か 基本DB.xlsx> <案件>  案件のプロセス1の取得データ（コピー・取り直しを含む）を data/ に取り込む
   python3 tools/dictionary.py ids                                 ブランドにIDを付ける（カテゴリ b001…・案件の自社 own01…）
   python3 tools/dictionary.py brand <カテゴリ|案件>/<ID>            キーでブランドを呼び出す（案件なら brand_terms も出す）
   python3 tools/dictionary.py export <カテゴリ> <案件|-> <形式> <出力>  ブランドを各スキルの形で書き出す
@@ -338,11 +338,49 @@ def from_kwdb(c, src, source, proj=None):
         if any(_n(x['KW']) == _n(r['KW']) for x in ks):
             continue
         ks.append(dict(区分=r['区分'], 軸=r.get('軸', ''), KW=r['KW'], 経路の起点=r.get('経路の起点', ''), 出どころ=source)); n['seeds'] += 1
+    # カテゴリ名の決まり（category_rx）がなければ、案件の case.tsv の商品語・カテゴリ語から作る（語の出どころの判定に使う）
+    if not d.get('category_rx') and os.path.isdir(src) and os.path.exists(os.path.join(src, 'case.tsv')):
+        import pandas as pd
+        cs = pd.read_csv(os.path.join(src, 'case.tsv'), sep='\t', dtype=str, keep_default_na=False)
+        cv = dict(zip(cs['項目'], cs['内容']))
+        ts = [w for w in _terms(cv.get('商品語', '')) + _terms(cv.get('カテゴリ語', '')) if len(_n(w)) >= 2]
+        if ts:
+            d['category_rx'] = '|'.join(re.escape(_n(w)) for w in sorted(set(ts), key=lambda w: -len(_n(w))))
+            d['category_rx_source'] = f'{TODAY} {source} の case.tsv（商品語・カテゴリ語）から自動で作った。直してよい'
+            print('category_rx を作った：' + d['category_rx'])
     jsave(p, d)
     if pj is not None:
         jsave(f'{R}/projects/{proj}/brand.json', pj)
     print(f'取り込んだ（新しい行）：タグ{n["tags"]}・ルール{n["rules"]}・シード{n["seeds"]}・案件の自社ルール{n["own_rules"]}・自社シード{n["own_seeds"]}。'
           f'いま kw_tags {len(kt)}・kw_rules {len(kr)}・kw_seeds {len(ks)}')
+
+
+def _kwdb_excel(xlsx):
+    """基本DBのExcelから、keyword_info と同じ形の記録（48か月以上の月別があるもの）・intent の語・経路を作る"""
+    import pandas as pd
+    x = pd.ExcelFile(xlsx)
+    k = x.parse('KW_RAW')
+    mc = [col for col in k.columns if str(col).startswith('検索数_')]
+    kw, short = {}, 0
+    for _, r in k.iterrows():
+        mv = [{"month": col[4:], "total": int(r[col])} for col in mc if pd.notna(r[col])]
+        if len(mv) < 48:
+            short += 1; continue
+        a = {}
+        if '検索数（直近3ヶ月平均）' in k.columns and pd.notna(r['検索数（直近3ヶ月平均）']): a['volume_avg'] = int(r['検索数（直近3ヶ月平均）'])
+        if '年間検索数' in k.columns and pd.notna(r['年間検索数']): a['volume_total'] = int(r['年間検索数'])
+        kw[_n(r['KW'])] = {"keyword": str(r['KW']), "ads_metrics": a, "monthly_volume": mv[-48:], "source": "基本DB（KW_RAW）"}
+    intent = []
+    if '全KW一覧' in x.sheet_names:
+        a = x.parse('全KW一覧', dtype=str).fillna('')
+        intent = list(a.loc[a['取得元'].str.startswith('intent'), 'KW'])
+    paths = []
+    if '経路_RAW' in x.sheet_names:
+        p = x.parse('経路_RAW', dtype=str)
+        sc = [col for col in p.columns if str(col).startswith('ステップ')]
+        paths = [[w for w in r[sc] if isinstance(w, str) and w.strip()] for _, r in p.iterrows()]
+        paths = [q for q in paths if q]
+    return kw, intent, paths, short
 
 
 def from_kwdb_data(c, st, proj):
@@ -351,8 +389,6 @@ def from_kwdb_data(c, st, proj):
     辞書のデータにまだない検索語の数を metrics.json に残す（2026-12-04 利用者が決定：新しいものは辞書にも返す）"""
     import pandas as pd
     C = cat_dir(c); D = C + '/data'; os.makedirs(D, exist_ok=True)
-    raw = os.path.join(st, 'raw')
-    m = pd.read_csv(os.path.join(raw, 'manifest.tsv'), sep='\t', dtype=str, keep_default_na=False)
     have = set()
     for p in glob.glob(D + '/*.json'):
         x = json.load(open(p)); rec = x.get('records') if isinstance(x, dict) else x
@@ -362,6 +398,12 @@ def from_kwdb_data(c, st, proj):
             elif isinstance(r, str): have.add(_n(r))
             elif isinstance(r, list): have |= {_n(w) for w in r if isinstance(w, str)}
     kw, intent, paths, short = {}, [], [], 0
+    if str(st).endswith('.xlsx'):   # 古い形式の案件（p1/st がなく基本DBのExcelだけ）：KW_RAW・経路_RAW・全KW一覧から読む
+        kw, intent, paths, short = _kwdb_excel(st)
+        m = pd.DataFrame(columns=['種類', 'ファイル'])
+    else:
+        raw = os.path.join(st, 'raw')
+        m = pd.read_csv(os.path.join(raw, 'manifest.tsv'), sep='\t', dtype=str, keep_default_na=False)
     for _, r in m.iterrows():
         d = json.load(open(os.path.join(raw, r['ファイル']), encoding='utf-8'))
         if r['種類'] == 'kwinfo':
