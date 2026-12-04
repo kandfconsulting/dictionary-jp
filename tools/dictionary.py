@@ -9,6 +9,7 @@
   python3 tools/dictionary.py metric <カテゴリ> <名前> <値> [<メモ>]  育ち具合を記録する
   python3 tools/dictionary.py status <カテゴリ>                    未確認の候補と記録の要約
   python3 tools/dictionary.py from-kwdb <カテゴリ> <p1/conf か 基本DB.xlsx> <出どころ> [<案件>]  案件で確定したプロセス1の設定を辞書に取り込む（自社のルール・シードは案件へ）
+  python3 tools/dictionary.py from-kwdb-data <カテゴリ> <p1/st> <案件>  案件のプロセス1の取得データ（コピー・取り直しを含む）を data/ に取り込む
   python3 tools/dictionary.py ids                                 ブランドにIDを付ける（カテゴリ b001…・案件の自社 own01…）
   python3 tools/dictionary.py brand <カテゴリ|案件>/<ID>            キーでブランドを呼び出す（案件なら brand_terms も出す）
   python3 tools/dictionary.py export <カテゴリ> <案件|-> <形式> <出力>  ブランドを各スキルの形で書き出す
@@ -332,16 +333,59 @@ def from_kwdb(c, src, source, proj=None):
     for _, r in seeds.iterrows():
         if pj is not None and r['区分'] == '自社' and r['KW'] and not any(_n(x['KW']) == _n(r['KW']) for x in pj.setdefault('kw_seeds', [])):
             pj['kw_seeds'].append(dict(軸=r.get('軸', ''), KW=r['KW'], 必須KW=r.get('必須KW', ''), 経路の起点=r.get('経路の起点', ''), 出どころ=source)); n['own_seeds'] += 1
-        if r['区分'] != 'カテゴリ' or not r['KW'] or any(o in _n(r['KW']) for o in own):
+        if r['区分'] not in ('カテゴリ', '競合') or not r['KW'] or any(o in _n(r['KW']) for o in own):
             continue
         if any(_n(x['KW']) == _n(r['KW']) for x in ks):
             continue
-        ks.append(dict(軸=r.get('軸', ''), KW=r['KW'], 経路の起点=r.get('経路の起点', ''), 出どころ=source)); n['seeds'] += 1
+        ks.append(dict(区分=r['区分'], 軸=r.get('軸', ''), KW=r['KW'], 経路の起点=r.get('経路の起点', ''), 出どころ=source)); n['seeds'] += 1
     jsave(p, d)
     if pj is not None:
         jsave(f'{R}/projects/{proj}/brand.json', pj)
     print(f'取り込んだ（新しい行）：タグ{n["tags"]}・ルール{n["rules"]}・シード{n["seeds"]}・案件の自社ルール{n["own_rules"]}・自社シード{n["own_seeds"]}。'
           f'いま kw_tags {len(kt)}・kw_rules {len(kr)}・kw_seeds {len(ks)}')
+
+
+def from_kwdb_data(c, st, proj):
+    """案件のプロセス1の取得データ（p1/st/raw。前の案件からのコピー・取り直しを含む）を辞書の data/ に取り込む。
+    keyword_info は48か月の月別があるものだけ（data/kwdb_<案件>_YYYY-MM.json）、intent の語と経路はそれぞれ別のファイル。
+    辞書のデータにまだない検索語の数を metrics.json に残す（2026-12-04 利用者が決定：新しいものは辞書にも返す）"""
+    import pandas as pd
+    C = cat_dir(c); D = C + '/data'; os.makedirs(D, exist_ok=True)
+    raw = os.path.join(st, 'raw')
+    m = pd.read_csv(os.path.join(raw, 'manifest.tsv'), sep='\t', dtype=str, keep_default_na=False)
+    have = set()
+    for p in glob.glob(D + '/*.json'):
+        x = json.load(open(p)); rec = x.get('records') if isinstance(x, dict) else x
+        if not isinstance(rec, list): continue
+        for r in rec:
+            if isinstance(r, dict) and 'keyword' in r: have.add(_n(r['keyword']))
+            elif isinstance(r, str): have.add(_n(r))
+            elif isinstance(r, list): have |= {_n(w) for w in r if isinstance(w, str)}
+    kw, intent, paths, short = {}, [], [], 0
+    for _, r in m.iterrows():
+        d = json.load(open(os.path.join(raw, r['ファイル']), encoding='utf-8'))
+        if r['種類'] == 'kwinfo':
+            for x in d:
+                if len(x.get('monthly_volume') or []) >= 48: kw[_n(x['keyword'])] = x   # 後のファイル（取り直し）を優先
+                else: short += 1
+        elif r['種類'] in ('intent', 'intent0'):
+            intent += [w for w in d if isinstance(w, str)]
+        elif r['種類'] == 'path':
+            paths += [p for p in d if isinstance(p, list)]
+    ym = TODAY[:7]
+    intent = list(dict.fromkeys(intent))
+    new_kw = [k for k in kw if k not in have]
+    new_words = {_n(w) for w in intent} | {_n(w) for p in paths for w in p}
+    new_words = {w for w in new_words | set(kw) if w not in have}
+    def dump(fn, x):   # データは大きいので空白を詰めて書く
+        json.dump(x, open(f'{D}/{fn}', 'w'), ensure_ascii=False, separators=(',', ':'))
+    dump(f'kwdb_{proj}_{ym}.json', {"fetched": TODAY, "note": f"lm_kit kw_db の取得データ（{proj}）。48か月の月別がある keyword_info だけ", "records": list(kw.values())})
+    dump(f'kwdb_intent_{proj}_{ym}.json', intent)
+    dump(f'kwdb_path_{proj}_{ym}.json', paths)
+    metric(c, 'プロセス1の取得データの取り込み', f'検索語{len(kw)}語（辞書に新しい語{len(new_kw)}）・intent {len(intent)}語・経路{len(paths)}本',
+           f'{proj}。辞書のデータにまだなかった語 {len(new_words)}（検索数つき {len(new_kw)}）。48か月に満たず入れなかった keyword_info {short}件')
+    print(f'取り込んだ：検索語{len(kw)}語（新しい{len(new_kw)}）・intent {len(intent)}・経路{len(paths)}。辞書のデータになかった語 {len(new_words)}。'
+          f'このあと python3 tools/context.py apply {c} で語の出どころを付け直す')
 
 
 def export_kw(c, proj, fmt, out):
@@ -371,7 +415,8 @@ def export_kw(c, proj, fmt, out):
     elif fmt == 'seeds-tsv':
         cols = ['区分', '軸', 'KW', '必須KW', '経路の起点', '備考']
         for s in d.get('kw_seeds', []):
-            rows.append(['カテゴリ', s.get('軸', ''), s['KW'], '', s.get('経路の起点', ''), f"辞書（{s.get('出どころ', '')}）"])
+            if s.get('区分', 'カテゴリ') == 'カテゴリ':
+                rows.append(['カテゴリ', s.get('軸', ''), s['KW'], '', s.get('経路の起点', ''), f"辞書（{s.get('出どころ', '')}）"])
         if not d.get('kw_seeds'):
             for s in d.get('seeds', []):
                 rows.append(['カテゴリ', '中心', s, '', '', '辞書（seeds）'])
@@ -384,11 +429,17 @@ def export_kw(c, proj, fmt, out):
                 for e in b.get('own_entries', []):
                     if e.get('kind') == '自社':
                         rows.append(['自社', '', (e.get('names') or [e['name']])[0], '', '', f"辞書（{proj}/{e.get('id', '')}）"])
+        comp_seeds = [s for s in d.get('kw_seeds', []) if s.get('区分') == '競合']   # 前の案件で確定した競合のシードを先に使う
+        for s in comp_seeds:
+            rows.append(['競合', s.get('軸', ''), s['KW'], '', s.get('経路の起点', ''), f"辞書（{s.get('出どころ', '')}）"])
         for k, v in d.get('brands', {}).items():
             if isinstance(v, dict) and v.get('rival_type') in ('直接競合', '量販'):
                 if proj and any(_n(x) in {_n(y) for e in b.get('own_entries', []) for y in [e['name']] + e.get('names', [])} for x in [k] + v.get('names', [])):
                     continue
-                rows.append(['競合', '', (v.get('words') or [k])[0], '', '', f"辞書（{c}/{v.get('id', '')}・{v['rival_type']}）"])
+                ns = {_n(x) for x in [k] + v.get('names', []) + v.get('words', []) if len(_n(x)) >= 2}
+                if any(any(x in _n(s['KW']) for x in ns) for s in comp_seeds):
+                    continue   # 前の案件のシードにある競合
+                rows.append(['競合', '', (v.get('words') or [k])[0], '', '', f"辞書（{c}/{v.get('id', '')}・{v['rival_type']}。新しい競合）"])
     with open(out, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, delimiter='\t', quoting=csv.QUOTE_NONE, escapechar='\\'); w.writerow(cols); w.writerows(rows)
     print(out, len(rows), '行')
@@ -438,4 +489,5 @@ if __name__ == '__main__':
     {'find': lambda: find(a[1]), 'new': lambda: new(a[1], a[2]), 'compose': lambda: compose(a[1], a[2] if len(a) > 2 else None),
      'add': lambda: print('足した' if add(a[1], a[2], a[3], a[4]) else 'すでにある'), 'from-lmq': lambda: from_lmq(a[1], a[2], a[3]),
      'metric': lambda: metric(a[1], a[2], a[3], a[4] if len(a) > 4 else ''), 'status': lambda: status(a[1]), 'export': lambda: export(a[1], a[2], a[3], a[4]),
-     'ids': lambda: ids(), 'brand': lambda: brand(a[1]), 'from-kwdb': lambda: from_kwdb(a[1], a[2], a[3], a[4] if len(a) > 4 else None)}[a[0]]()
+     'ids': lambda: ids(), 'brand': lambda: brand(a[1]), 'from-kwdb': lambda: from_kwdb(a[1], a[2], a[3], a[4] if len(a) > 4 else None),
+     'from-kwdb-data': lambda: from_kwdb_data(a[1], a[2], a[3])}[a[0]]()

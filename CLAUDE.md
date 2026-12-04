@@ -47,7 +47,7 @@ LPとサービス名 → 候補の抽出 → **自社・競合の確認（ここ
 - **育ち具合**：context.py apply・autojudge.py --apply が metrics.json に毎回記録する。
 - **1文字の語は辞書に入れない**：部分一致で別の語に当たる（「味」が「意味ない」に当たる）。実際の検索語を拾える2文字以上の言い換えにする。context.py の報告の最後に1文字の語が出る。
 - カテゴリをまたぐ共通の層は作らない。
-- **プロセス1（lm_kit kw_db）との連携**（2026-12-04 利用者が決定）：同じカテゴリの案件が終わったら、確定した p1/conf を `python3 tools/dictionary.py from-kwdb <カテゴリ> <p1/conf か 基本DB.xlsx> <出どころ> <案件>` で取り込む（①-bのタグ→`kw_tags`、⑤ルール→`kw_rules`、カテゴリのシード→`kw_seeds`。「要確認→対象外／有効」は「要確認」に戻す。自社に関わるルール・シードは projects/<案件>/brand.json の `kw_rules`・`kw_seeds`）。次の案件は `export <カテゴリ> <案件> brands-tsv／seeds-tsv／rules-tsv／tags-tsv` で conf の初版を作り、LPとの差分だけを足す。lm-cases の案件フォルダ名と projects/ の案件名が違うことがある（lepeel-mametetsu＝lepeel-mamatetsu、iore-gpu-server＝eole-gpu）。
+- **プロセス1（lm_kit kw_db）との連携**（2026-12-04 利用者が決定）：同じカテゴリの案件が終わったら、確定した p1/conf を `python3 tools/dictionary.py from-kwdb <カテゴリ> <p1/conf か 基本DB.xlsx> <出どころ> <案件>` で取り込む（①-bのタグ→`kw_tags`、⑤ルール→`kw_rules`、カテゴリのシード→`kw_seeds`。「要確認→対象外／有効」は「要確認」に戻す。自社に関わるルール・シードは projects/<案件>/brand.json の `kw_rules`・`kw_seeds`）。次の案件は `export <カテゴリ> <案件> brands-tsv／seeds-tsv／rules-tsv／tags-tsv` で conf の初版を作り、LPとの差分だけを足す。案件の取得データ（前の案件からのコピー・取り直しを含む）は `from-kwdb-data <カテゴリ> <p1/st> <案件>` で data/kwdb_*_YYYY-MM.json に取り込み（keyword_info は48か月の月別があるものだけ。辞書になかった語の数を metrics に残す）、続けて `context.py apply <カテゴリ>` で語の出どころを付け直す（2026-12-04 利用者が決定：新しいものは辞書にも返す）。競合のシードも kw_seeds に持ち、書き出しでは前の案件の競合のシードを先に使う。lm-cases の案件フォルダ名と projects/ の案件名が違うことがある（lepeel-mametetsu＝lepeel-mamatetsu、iore-gpu-server＝eole-gpu）。
 
 ## 決めてよいこと・人に聞くこと
 
