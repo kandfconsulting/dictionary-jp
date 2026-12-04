@@ -26,6 +26,15 @@ KINDS = [
 ]
 KIND_ORDER = [k for _, k in KINDS] + ["調査デスク"]
 
+# dictionary-jp の案件名 → lm-cases の案件フォルダ（違うものだけ。None＝なし）
+LM_CASES = {
+    "lepeel-mamatetsu": "lepeel-mametetsu",
+    "eole-gpu": "iore-gpu-server",
+    "shiseido-prior": None,
+    "ladire": None,
+    "ps-hoken": None,
+}
+
 
 def load(path):
     with open(path, encoding="utf-8") as f:
@@ -90,6 +99,7 @@ def projects():
             "own": br.get("own_brand", "—"),
             "cat": br.get("category", "—"),
             "has": "・".join(has) or "自社ブランドのみ",
+            "lmc": LM_CASES.get(key, key) or "—",
         })
     return rows
 
@@ -109,16 +119,17 @@ def main():
          "| 検索数・経路などの数値 | categories/<カテゴリ>/data/ |",
          "| ブランド1件 | `python3 tools/dictionary.py brand <カテゴリ or 案件>/<id>` |",
          "| 案件の辞書（自社を含む） | `python3 tools/dictionary.py compose <カテゴリ> <案件>` |",
-         "| 決めたことの記録 | reviews/ |", "",
+         "| 決めたことの記録 | reviews/ |",
+         "| 案件のペルソナ・CEP・施策などの出力物 | lm-cases の INDEX.md |", "",
          f"## 取得データのあるカテゴリ（{len(with_data)}／{len(cats)}）", "",
          "| カテゴリ | 名前 | ブランド数 | 取得データ | 最終取得 |", "|---|---|---|---|---|"]
     for c in sorted(with_data, key=lambda c: c["latest"], reverse=True):
         L.append(f"| {c['key']} | {c['name']} | {c['brands']} | {c['kinds']} | {c['latest']} |")
 
     L += ["", f"## 案件（{len(projs)}）", "",
-          "| 案件 | 自社 | カテゴリ | 置いてあるもの |", "|---|---|---|---|"]
+          "| 案件 | 自社 | カテゴリ | 置いてあるもの | lm-cases の案件 |", "|---|---|---|---|---|"]
     for p in projs:
-        L.append(f"| {p['key']} | {p['own']} | {p['cat']} | {p['has']} |")
+        L.append(f"| {p['key']} | {p['own']} | {p['cat']} | {p['has']} | {p['lmc']} |")
 
     L += ["", f"## 定義だけのカテゴリ（{len(cats) - len(with_data)}）", "",
           "取得データはまだありません。大カテゴリごとに並べます。", ""]

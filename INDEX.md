@@ -11,6 +11,7 @@
 | ブランド1件 | `python3 tools/dictionary.py brand <カテゴリ or 案件>/<id>` |
 | 案件の辞書（自社を含む） | `python3 tools/dictionary.py compose <カテゴリ> <案件>` |
 | 決めたことの記録 | reviews/ |
+| 案件のペルソナ・CEP・施策などの出力物 | lm-cases の INDEX.md |
 
 ## 取得データのあるカテゴリ（6／51）
 
@@ -25,14 +26,14 @@
 
 ## 案件（6）
 
-| 案件 | 自社 | カテゴリ | 置いてあるもの |
-|---|---|---|---|
-| eole-gpu | イオレ | gpu-server-tax | プロセス1の設定・問いの設定 |
-| glamorous-pats | グラマラスパッツ | compression-leggings | プロセス1の設定 |
-| ladire | ドクターリセラ | serum-cream | 自社ブランドのみ |
-| lepeel-mamatetsu | レピール まめ鉄 | iron-supplement | 自社語・プロセス1の設定・問いの設定 |
-| ps-hoken | PS保険 | pet-insurance | 調査ページ・問いの設定 |
-| shiseido-prior | プリオール | allinone-skincare | 問いの設定 |
+| 案件 | 自社 | カテゴリ | 置いてあるもの | lm-cases の案件 |
+|---|---|---|---|---|
+| eole-gpu | イオレ | gpu-server-tax | プロセス1の設定・問いの設定 | iore-gpu-server |
+| glamorous-pats | グラマラスパッツ | compression-leggings | プロセス1の設定 | glamorous-pats |
+| ladire | ドクターリセラ | serum-cream | 自社ブランドのみ | — |
+| lepeel-mamatetsu | レピール まめ鉄 | iron-supplement | 自社語・プロセス1の設定・問いの設定 | lepeel-mametetsu |
+| ps-hoken | PS保険 | pet-insurance | 調査ページ・問いの設定 | — |
+| shiseido-prior | プリオール | allinone-skincare | 問いの設定 | — |
 
 ## 定義だけのカテゴリ（45）
 
