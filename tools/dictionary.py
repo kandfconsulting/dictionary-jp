@@ -528,14 +528,14 @@ def export(c, proj, fmt, out):
 def from_p2(c, xlsx, source, link=None):
     """案件で確定したプロセス2（lm_kit persona_cep）の定義を辞書の p2_defs に取り込む。数値（規模・割合）は入れない。
     cep：CEP・選び方・手段・価値の言葉・未接続（名前・種別・含むタグ）／conditions：条件の区分（必須寄り・優先寄り・不明と確度）／
-    segments：購買セグメントと選び方のタイプ（名前・必須の条件・優先の条件）。旧ペルソナは取り込まない（2026-12-05 利用者が決定）。
+    segments：購買セグメントと選び方のタイプ（名前・必須の条件・優先の条件）／personas：旧ペルソナ（ID・名前・タグと基準。参考。分ける単位は購買セグメント）。
     link（p1/link.tsv、lm_kit kw_db/link.py）を渡すと、kw_tags の各タグに つながり（出どころ→区分）を付ける。
     同じ出どころの行は入れ替える（やり直してよい）。"""
     import pandas as pd
     C = cat_dir(c); p = C + '/dict.json'; d = json.load(open(p))
     x = pd.ExcelFile(xlsx); rd = lambda s: x.parse(s, dtype=str).fillna('') if s in x.sheet_names else pd.DataFrame()
     P = d.setdefault('p2_defs', {})
-    for k in ('cep', 'conditions', 'segments'):
+    for k in ('cep', 'conditions', 'segments', 'personas'):
         P[k] = [r for r in P.get(k, []) if r.get('出どころ') != source]
     n = collections.Counter()
     for sheet, kind in (('CEP', 'CEP'), ('選び方・手段の入口', None), ('価値の言葉・未接続', None)):
@@ -547,7 +547,13 @@ def from_p2(c, xlsx, source, link=None):
         for _, r in rd(sheet).iterrows():
             P['segments'].append(dict(層=r['層'], 名前=r['名前'], 必須の条件=r.get('必須の条件', ''), 優先の条件=r.get('優先の条件', ''),
                                       下限未満=r.get('下限未満', ''), 出どころ=source)); n['segments'] += 1
-    P['rule'] = 'lm-cases のプロセス2で確定した定義だけ（数値なし）。案件ごとに出どころを付け、案件をまたいで混ぜない。from-p2 で取り込む'
+    pd_ = rd('ペルソナ辞書')
+    tags_of = {}
+    for _, r in pd_.iterrows():
+        if r.get('ペルソナ'): tags_of.setdefault(r['ペルソナ'], []).append(f"{r['タグ']}（{r.get('基準', '')}）")
+    for _, r in rd('ペルソナ一覧').iterrows():
+        P['personas'].append(dict(ID=r['ペルソナ'], 名前=r.get('名前', ''), タグと基準='／'.join(tags_of.get(r['ペルソナ'], [])), 出どころ=source)); n['personas'] += 1
+    P['rule'] = 'lm-cases のプロセス2で確定した定義だけ（数値なし）。personas は旧ペルソナで参考（分ける単位は購買セグメント）。案件ごとに出どころを付け、案件をまたいで混ぜない。from-p2 で取り込む'
     if link:
         L = pd.read_csv(link, sep='\t', dtype=str).fillna('')
         k2 = {r['タグ']: r['区分'] for _, r in L.iterrows()}
@@ -557,7 +563,7 @@ def from_p2(c, xlsx, source, link=None):
         miss = sorted(set(k2) - {t['タグ'] for t in d.get('kw_tags', [])})
         if miss: print('kw_tags にないタグ（先に from-kwdb で取り込む）：' + '・'.join(miss))
     jsave(p, d)
-    print(f'取り込んだ：CEP・選び方{n["cep"]}・条件{n["conditions"]}・セグメントとタイプ{n["segments"]}・つながり{n["link"]}（出どころ {source}）')
+    print(f'取り込んだ：CEP・選び方{n["cep"]}・条件{n["conditions"]}・セグメントとタイプ{n["segments"]}・旧ペルソナ{n["personas"]}・つながり{n["link"]}（出どころ {source}）')
 
 
 if __name__ == '__main__':
