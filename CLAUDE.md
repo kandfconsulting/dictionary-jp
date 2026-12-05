@@ -49,6 +49,8 @@ LPとサービス名 → 候補の抽出 → **自社・競合の確認（ここ
 - カテゴリをまたぐ共通の層は作らない。
 - **プロセス1（lm_kit kw_db）との連携**（2026-12-04 利用者が決定）：同じカテゴリの案件が終わったら、確定した p1/conf を `python3 tools/dictionary.py from-kwdb <カテゴリ> <p1/conf か 基本DB.xlsx> <出どころ> <案件>` で取り込む（①-bのタグ→`kw_tags`、⑤ルール→`kw_rules`、カテゴリのシード→`kw_seeds`。「要確認→対象外／有効」は「要確認」に戻す。自社に関わるルール・シードは projects/<案件>/brand.json の `kw_rules`・`kw_seeds`）。次の案件は `export <カテゴリ> <案件> brands-tsv／seeds-tsv／rules-tsv／tags-tsv` で conf の初版を作り、LPとの差分だけを足す。案件の取得データ（前の案件からのコピー・取り直しを含む）は `from-kwdb-data <カテゴリ> <p1/st か 基本DB.xlsx> <案件>`（p1/st が残っていない古い案件は基本DBのExcelの KW_RAW・経路_RAW・全KW一覧から読む） で data/kwdb_*_YYYY-MM.json に取り込み（keyword_info は48か月の月別があるものだけ。辞書になかった語の数を metrics に残す）、続けて `context.py apply <カテゴリ>` で語の出どころを付け直す（2026-12-04 利用者が決定：新しいものは辞書にも返す）。カテゴリ名の決まり（`category_rx`）がないカテゴリは、from-kwdb が案件の case.tsv の商品語・カテゴリ語から作る（`category_rx_source` に記録。直してよい）。ないまま context.py を動かすと警告が出る（seeds だけで判定するので甘くなる）。競合のシードも kw_seeds に持ち、書き出しでは前の案件の競合のシードを先に使う。lm-cases の案件フォルダ名と projects/ の案件名が違うことがある（lepeel-mametetsu＝lepeel-mamatetsu、iore-gpu-server＝eole-gpu）。
 
+- **プロセス2（lm_kit persona_cep）との連携**（2026-12-05 利用者が決定。reviews/2026-12-05.md）：同じカテゴリの案件のプロセス2が確定したら、`python3 tools/dictionary.py from-p2 <カテゴリ> <p2/ペルソナCEP.xlsx> <出どころ> [<p1/link.tsv>]` で定義だけを取り込む（dict.json の `p2_defs`：CEP・選び方・価値の言葉・未接続の名前と含むタグ、条件の区分（必須寄り・優先寄り・不明と確度）、購買セグメントと選び方のタイプ。数値は入れない）。p1/link.tsv（つながりの判定）を渡すと `kw_tags` の各タグに `つながり`（出どころ→区分）を付ける。旧ペルソナは取り込まない。案件ごとに出どころを付け、案件をまたいで混ぜない（同じ出どころはやり直すと入れ替わる）。つながりの判定より前のプロセス2（2026-12-05 より前）は、作り直してから取り込む。
+
 ## 決めてよいこと・人に聞くこと
 
 - candidates.json への追加、data/ の追加、metrics.json の記録、work/ の作業：Claudeが行ってよい。

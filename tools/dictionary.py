@@ -10,6 +10,7 @@
   python3 tools/dictionary.py status <カテゴリ>                    未確認の候補と記録の要約
   python3 tools/dictionary.py from-kwdb <カテゴリ> <p1/conf か 基本DB.xlsx> <出どころ> [<案件>]  案件で確定したプロセス1の設定を辞書に取り込む（自社のルール・シードは案件へ）
   python3 tools/dictionary.py from-kwdb-data <カテゴリ> <p1/st か 基本DB.xlsx> <案件>  案件のプロセス1の取得データ（コピー・取り直しを含む）を data/ に取り込む
+  python3 tools/dictionary.py from-p2 <カテゴリ> <ペルソナCEP.xlsx> <出どころ> [<p1/link.tsv>]  案件で確定したプロセス2の定義（CEP・条件の区分・購買セグメント・タイプ。数値なし）と、つながりの判定を辞書の p2_defs・kw_tags に取り込む
   python3 tools/dictionary.py ids                                 ブランドにIDを付ける（カテゴリ b001…・案件の自社 own01…）
   python3 tools/dictionary.py brand <カテゴリ|案件>/<ID>            キーでブランドを呼び出す（案件なら brand_terms も出す）
   python3 tools/dictionary.py export <カテゴリ> <案件|-> <形式> <出力>  ブランドを各スキルの形で書き出す
@@ -524,6 +525,41 @@ def export(c, proj, fmt, out):
     print(out, len(rows), '行')
 
 
+def from_p2(c, xlsx, source, link=None):
+    """案件で確定したプロセス2（lm_kit persona_cep）の定義を辞書の p2_defs に取り込む。数値（規模・割合）は入れない。
+    cep：CEP・選び方・手段・価値の言葉・未接続（名前・種別・含むタグ）／conditions：条件の区分（必須寄り・優先寄り・不明と確度）／
+    segments：購買セグメントと選び方のタイプ（名前・必須の条件・優先の条件）。旧ペルソナは取り込まない（2026-12-05 利用者が決定）。
+    link（p1/link.tsv、lm_kit kw_db/link.py）を渡すと、kw_tags の各タグに つながり（出どころ→区分）を付ける。
+    同じ出どころの行は入れ替える（やり直してよい）。"""
+    import pandas as pd
+    C = cat_dir(c); p = C + '/dict.json'; d = json.load(open(p))
+    x = pd.ExcelFile(xlsx); rd = lambda s: x.parse(s, dtype=str).fillna('') if s in x.sheet_names else pd.DataFrame()
+    P = d.setdefault('p2_defs', {})
+    for k in ('cep', 'conditions', 'segments'):
+        P[k] = [r for r in P.get(k, []) if r.get('出どころ') != source]
+    n = collections.Counter()
+    for sheet, kind in (('CEP', 'CEP'), ('選び方・手段の入口', None), ('価値の言葉・未接続', None)):
+        for _, r in rd(sheet).iterrows():
+            P['cep'].append(dict(種別=kind or r.get('種別', ''), 名前=r['名前'], 含むタグ=r.get('含むタグ', ''), 出どころ=source)); n['cep'] += 1
+    for _, r in rd('条件の区分').iterrows():
+        P['conditions'].append(dict(条件=r['条件'], 区分=r['区分'], 確度=r.get('確度', ''), 出どころ=source)); n['conditions'] += 1
+    for sheet in ('購買セグメント一覧', '選び方のタイプ'):
+        for _, r in rd(sheet).iterrows():
+            P['segments'].append(dict(層=r['層'], 名前=r['名前'], 必須の条件=r.get('必須の条件', ''), 優先の条件=r.get('優先の条件', ''),
+                                      下限未満=r.get('下限未満', ''), 出どころ=source)); n['segments'] += 1
+    P['rule'] = 'lm-cases のプロセス2で確定した定義だけ（数値なし）。案件ごとに出どころを付け、案件をまたいで混ぜない。from-p2 で取り込む'
+    if link:
+        L = pd.read_csv(link, sep='\t', dtype=str).fillna('')
+        k2 = {r['タグ']: r['区分'] for _, r in L.iterrows()}
+        for t in d.get('kw_tags', []):
+            if t['タグ'] in k2:
+                t.setdefault('つながり', {})[source] = k2[t['タグ']]; n['link'] += 1
+        miss = sorted(set(k2) - {t['タグ'] for t in d.get('kw_tags', [])})
+        if miss: print('kw_tags にないタグ（先に from-kwdb で取り込む）：' + '・'.join(miss))
+    jsave(p, d)
+    print(f'取り込んだ：CEP・選び方{n["cep"]}・条件{n["conditions"]}・セグメントとタイプ{n["segments"]}・つながり{n["link"]}（出どころ {source}）')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a:
@@ -532,4 +568,5 @@ if __name__ == '__main__':
      'add': lambda: print('足した' if add(a[1], a[2], a[3], a[4]) else 'すでにある'), 'from-lmq': lambda: from_lmq(a[1], a[2], a[3]),
      'metric': lambda: metric(a[1], a[2], a[3], a[4] if len(a) > 4 else ''), 'status': lambda: status(a[1]), 'export': lambda: export(a[1], a[2], a[3], a[4]),
      'ids': lambda: ids(), 'brand': lambda: brand(a[1]), 'from-kwdb': lambda: from_kwdb(a[1], a[2], a[3], a[4] if len(a) > 4 else None),
-     'from-kwdb-data': lambda: from_kwdb_data(a[1], a[2], a[3])}[a[0]]()
+     'from-kwdb-data': lambda: from_kwdb_data(a[1], a[2], a[3]),
+     'from-p2': lambda: from_p2(a[1], a[2], a[3], a[4] if len(a) > 4 else None)}[a[0]]()
